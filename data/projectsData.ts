@@ -8,6 +8,8 @@ export interface Project {
   href?: string
   demoHref?: string
   imgSrc?: string
+  /** 浅色主题封面；缺省时明暗主题都用 imgSrc。 */
+  imgSrcLight?: string
   /** 封面替代文本：说明截图里的证据，不重复项目标题 */
   imgAlt?: string
   stack?: string[]
@@ -23,11 +25,12 @@ export interface Project {
 const projectsData: Project[] = [
   {
     title: 'ai-graph',
-    imgAlt: 'AI 生成的 SVG 场景：平面图被逐层挤出，最上层墙面正在抬起',
+    imgAlt: '一枚火箭从代码窗口升起，薄荷青轨迹延伸到太空',
     description: `把一段文案变成可控、可复现的 SVG 场景插画：Prompt → SceneSpec(JSON) → 静态 SVG，装饰永不给人物和文字让位。`,
     href: 'https://github.com/leongaooo/ai-graph',
     demoHref: 'http://154.8.178.202/ai-graph/',
-    imgSrc: '/static/images/ai-graph-scene.svg',
+    imgSrc: '/static/images/projects/ai-graph.png',
+    imgSrcLight: '/static/images/projects/ai-graph-light.png',
     stack: ['JavaScript'],
     badge: 'DEMO',
     demoLabel: '打开演示',
@@ -47,39 +50,46 @@ const projectsData: Project[] = [
   },
   {
     title: 'obscura-ocr',
+    imgAlt: '图片上传卡片经口令门形轮廓连到识别结果面板',
     description: `PaddleOCR 工作台，自托管部署、口令制访问。演示入口与当日口令请加微信 Mintopia_ 获取。`,
     demoHref: '/demo',
     badge: '口令',
     demoLabel: '申请口令',
     href: 'https://github.com/leongaooo/obscura-ocr',
+    imgSrc: '/static/images/projects/obscura-ocr.png',
+    imgSrcLight: '/static/images/projects/obscura-ocr-light.png',
     stack: ['PaddleOCR', 'systemd', 'HTTP API'],
     highlight: '把 OCR 能力做成可控、可交付的在线工作台。',
-    coverMeta: 'PaddleOCR · systemd · 口令制',
     caseHref: '/blog/agent-delivered-gate-service',
   },
   {
     title: 'cesium-kit',
-    imgAlt: 'Cesium 地图上叠加的蓝色模型与圆形标注',
+    imgAlt: '三维地图面板上的立方体、虚线路线与两枚标注图钉',
     description: `cesium-kit 是一个开源的 Cesium 组件工具库，基于 TypeScript 开发，提供一系列即插即用的函数与工具，帮助开发者在 Cesium 场景中快速绘制、标注和交互。`,
-    imgSrc: '/static/images/cesium-kit.png',
+    imgSrc: '/static/images/projects/cesium-kit.png',
+    imgSrcLight: '/static/images/projects/cesium-kit-light.png',
     href: 'https://github.com/leongaooo/cesium-kit',
     stack: ['TypeScript', 'Cesium'],
     highlight: 'Cesium 能力封装，已发 npm。',
   },
   {
     title: 'LexiLoop（词回环）',
+    imgAlt: '桌面窗口内三张文字卡片，两侧回环箭头表示内容轮流出现',
     description: `取自 Lexis (词汇) + Loop (循环)，寓意为一个循环记忆的文字练习伴侣。技术栈：Electron + React + TypeScript + Vite。主要功能目标：极简、专注文本轮播记忆工具，可记忆单词、句子、短语或语料。`,
     href: 'https://github.com/leongaooo/LexiLoop',
+    imgSrc: '/static/images/projects/lexiloop.png',
+    imgSrcLight: '/static/images/projects/lexiloop-light.png',
     stack: ['Electron', 'React', 'TypeScript', 'Vite'],
     highlight: '循环记忆的文字练习伴侣。',
-    coverMeta: 'Electron · React · 循环记忆',
   },
   {
     title: 'mind-pilot',
+    imgAlt: '任务清单连线到三个行动项卡片，右侧一面目标旗',
     description: `AI 驱动的任务清单与个人成长系统，把每天要做的事和长期目标接起来。`,
     href: 'https://github.com/Amzing-Ai/mind-pilot',
+    imgSrc: '/static/images/projects/mindpilot.png',
+    imgSrcLight: '/static/images/projects/mindpilot-light.png',
     highlight: 'AI 驱动的任务清单与成长辅助系统。',
-    coverMeta: '任务清单 · 成长辅助',
   },
 ]
 

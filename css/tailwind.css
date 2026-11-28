@@ -1196,6 +1196,23 @@ input:-webkit-autofill:focus {
   filter: saturate(0.92);
 }
 
+/* 双主题封面：亮色主题显示 light 版，.dark 切换到 dark 版；只有单张封面的卡片不受影响 */
+.proj-media img.cover-light {
+  display: block;
+}
+
+.proj-media img.cover-dark {
+  display: none;
+}
+
+.dark .proj-media img.cover-light {
+  display: none;
+}
+
+.dark .proj-media img.cover-dark {
+  display: block;
+}
+
 /* 封面本身不是链接：以前悬停整张卡会放图，暗示「点了会进详情」，实际只有下面的
    按钮能点。去掉这个假交互，鼠标移到卡片上不再有承诺。 */
 
