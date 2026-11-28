@@ -54,6 +54,82 @@ const LAYERS = [
   ['texture', '肌理', '半调与墨点，压住整体色调'],
 ]
 
+const LIBRARY = [
+  {
+    no: '01',
+    title: '从代码到部署',
+    img: '/static/images/ai-graph/illustration-launch.svg',
+    note: '一次发布从代码离开本机到生产环境的瞬间。火箭沿着轨迹升空，背后的屏幕还在滚动行号。',
+  },
+  {
+    no: '02',
+    title: '一起审阅改动',
+    img: '/static/images/ai-graph/illustration-team-review.svg',
+    note: '评审页上两条改动被圈出来，一个人指着屏幕，另一个人点头。',
+  },
+  {
+    no: '03',
+    title: '付款成功',
+    img: '/static/images/ai-graph/illustration-finance-payment.svg',
+    note: '卡片扣款、手机弹出对勾，右侧的收据还没合上。',
+  },
+  {
+    no: '04',
+    title: '包裹在路上',
+    img: '/static/images/ai-graph/illustration-logistics-route.svg',
+    note: '一辆货车在路线中间，起点是仓库，终点是门口。',
+  },
+  {
+    no: '05',
+    title: '从标本读懂叶脉',
+    img: '/static/images/ai-graph/illustration-learning-field-guide.svg',
+    note: '一本摊开的图鉴，放大镜停在叶脉上，旁边的标注指向结构。',
+  },
+]
+
+const DOCS = [
+  {
+    title: 'README · 流水线与用法',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/README.md',
+    note: 'Brief → SceneSpec → SVG 的完整路径与命令。',
+  },
+  {
+    title: '快速上手',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/docs/quickstart.md',
+    note: '第一次跑通需要的最小步骤。',
+  },
+  {
+    title: '插画引擎计划',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/docs/illustration-engine-plan.md',
+    note: '风格、导出与上手验证的后续工作。',
+  },
+  {
+    title: '场景库验收记录',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/docs/illustration-showcase-review.md',
+    note: '五张插画的实际截图与已知边界。',
+  },
+  {
+    title: '证据式视觉协议 v0.2',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/docs/visual-spec-v0.2.md',
+    note: 'source → 语义 → 视图 → 编译 的约束。',
+  },
+  {
+    title: '阶段总结',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/STAGE_SUMMARY.md',
+    note: '已完成的能力、边界与下一阶段建议。',
+  },
+  {
+    title: '给 AI Agent 的使用说明',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/.agents/skills/ai-graph-illustration/SKILL.md',
+    note: '外部 Agent 调用这条流程的入口。',
+  },
+  {
+    title: '示例 Brief',
+    href: 'https://github.com/leongaooo/ai-graph/blob/main/examples/launch/launch.brief.json',
+    note: '复制一份改成自己的文案和配色。',
+  },
+]
+
 export default function AiGraphCase() {
   return (
     <div className="ag-page">
@@ -263,6 +339,73 @@ node tools/art-lint.mjs art/spec-to-scene.art.json`}</code>
             <p>门禁只拦几何问题：遮挡、裁切、预算、溢出。构图好不好看，仍然要人看图说话。</p>
           </li>
         </ul>
+      </section>
+
+      <section className="ag-section" aria-labelledby="ag-library">
+        <p className="ag-kicker">LIBRARY</p>
+        <h2 className="ag-h2" id="ag-library">
+          五个能直接套用的场景
+        </h2>
+        <p className="ag-body">
+          同一套制图链，换成五种业务叙事：上线、评审、支付、物流、学习。这一批换了配色：暗底加荧光绿，用于产品页、文档封面和演示；色值写在
+          Brief 里，换一个 seed 就是另一版。
+        </p>
+        <div className="ag-grid">
+          {LIBRARY.map((s) => (
+            <article className="ag-figure" key={s.no}>
+              <img src={s.img} alt={s.title} width={960} height={600} loading="lazy" />
+              <div className="ag-caption">
+                <div className="ag-caption-head">
+                  <span className="ag-no">{s.no}</span>
+                  <h2>{s.title}</h2>
+                </div>
+                <p>{s.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="ag-actions">
+          <a
+            className="proj-link proj-link--primary"
+            href={`${process.env.BASE_PATH || ''}/ai-graph`}
+          >
+            打开场景库与工作台 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section className="ag-section" aria-labelledby="ag-docs">
+        <p className="ag-kicker">DOCS &amp; TOOLS</p>
+        <h2 className="ag-h2" id="ag-docs">
+          资料与工具都在仓库里
+        </h2>
+        <div className="ag-gate-grid">
+          <ul className="ag-gate-list">
+            {DOCS.map((d, i) => (
+              <li key={d.href}>
+                <a href={d.href} target="_blank" rel="noreferrer">
+                  {d.title} ↗
+                </a>
+                <p className="ag-hint">{d.note}</p>
+              </li>
+            ))}
+          </ul>
+          <pre className="ag-code">
+            <code>{`# 生成一张插画并导出 SVG
+npm run illustrate \
+  --brief examples/launch/launch.brief.json
+
+# 重建场景库页面
+npm run showcase:build
+npm run showcase:check
+
+# 运行时三工具与 MCP
+npm run runtime:validate
+npm run runtime:compile
+npm run runtime:query
+npm run mcp:start`}</code>
+          </pre>
+        </div>
       </section>
 
       <section className="ag-foot" aria-label="入口">

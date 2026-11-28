@@ -83,7 +83,11 @@ module.exports = () => {
       unoptimized,
     },
     async rewrites() {
-      return [{ source: '/favicon.ico', destination: '/static/favicons/favicon.ico' }]
+      return [
+        { source: '/favicon.ico', destination: '/static/favicons/favicon.ico' },
+        { source: '/ai-graph', destination: '/ai-graph/index.html' },
+        { source: '/ai-graph/', destination: '/ai-graph/index.html' },
+      ]
     },
     async headers() {
       return [
