@@ -1,8 +1,7 @@
 import { Suspense } from 'react'
 import Link from '@/components/Link'
 import HeroStream from '@/components/home/HeroStream'
-import HeroScene from '@/components/home/HeroScene'
-import HeroSceneV2, { HeroScenePoster, HeroSceneVersion } from '@/components/home/HeroSceneV2'
+import HeroSceneV2, { HeroScenePoster } from '@/components/home/HeroSceneV2'
 import EntryGrid from '@/components/home/EntryGrid'
 import FeaturedProjects from '@/components/home/FeaturedProjects'
 import PostsRail from '@/components/home/PostsRail'
@@ -28,7 +27,7 @@ export default function Home({ posts }) {
           </div>
           <div className="hero2-view min-w-0 md:order-last">
             <Suspense fallback={<HeroScenePoster />}>
-              <HeroSceneVersion v1={<HeroScene />} v2={<HeroSceneV2 />} />
+              <HeroSceneV2 />
             </Suspense>
           </div>
         </div>

@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import type { BufferAttribute, PerspectiveCamera, Vector3 } from 'three'
 import GenerativeArt from './GenerativeArt'
@@ -896,10 +895,6 @@ const PIPELINE = [
   ['渲染', '四层推理使用 4 个层板实例、1 组点和 1 组线段，共 3 次绘制。'],
   ['交付', '在线 OCR 演示由 systemd 托管，门禁口令有效期 1 小时。'],
 ] as const
-
-export function HeroSceneVersion({ v1, v2 }: { v1: ReactNode; v2: ReactNode }) {
-  return useSearchParams()?.get('hero') === 'v1' ? v1 : v2
-}
 
 export function HeroScenePoster() {
   return (
