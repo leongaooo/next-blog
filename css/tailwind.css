@@ -1077,16 +1077,16 @@ input:-webkit-autofill:focus {
   }
   .proj-seal {
     position: absolute;
-    top: -18px;
-    right: -34px;
+    top: 2px;
+    right: 10px;
     display: block;
     width: 248px;
     height: 248px;
     --lion-ink-alpha: 0.14;
     pointer-events: none;
     user-select: none;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 80%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 80%);
   }
 }
 
