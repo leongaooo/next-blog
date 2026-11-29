@@ -4,7 +4,11 @@ import WeChatCopy from '@/components/WeChatCopy'
 import { genPageMetadata } from 'app/seo'
 import LionMarkTrad from '@/components/layout/LionMarkTrad'
 
-export const metadata = genPageMetadata({ title: '作品与服务交付', canonicalPath: '/projects' })
+export const metadata = genPageMetadata({
+  title: '作品与服务交付',
+  canonicalPath: '/projects',
+  image: '/static/images/projects/ai-graph.png',
+})
 
 export default function Projects() {
   const featured = projectsData.filter((p) => FEATURED_PROJECTS.includes(p.title))

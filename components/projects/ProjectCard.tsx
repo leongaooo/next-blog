@@ -29,6 +29,8 @@ export default function ProjectCard({ project, index, featured = false, wide = f
                 className="cover-dark"
                 src={project.imgSrc}
                 alt={project.imgAlt ?? ''}
+                width={1200}
+                height={675}
                 loading="lazy"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -36,6 +38,8 @@ export default function ProjectCard({ project, index, featured = false, wide = f
                 className="cover-light"
                 src={project.imgSrcLight}
                 alt={project.imgAlt ?? ''}
+                width={1200}
+                height={675}
                 loading="lazy"
               />
             </>
@@ -95,6 +99,11 @@ export default function ProjectCard({ project, index, featured = false, wide = f
           {project.href && (
             <a className="proj-link" href={project.href} aria-label={`${project.title}：源码仓库`}>
               源码 <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {project.npmHref && (
+            <a className="proj-link" href={project.npmHref} aria-label={`${project.title}：npm 包`}>
+              npm <span aria-hidden="true">↗</span>
             </a>
           )}
           {project.caseHref && (

@@ -7,6 +7,8 @@ export interface Project {
   description: string
   href?: string
   demoHref?: string
+  /** npm 包主页链接（已发布到 npm 的项目填写） */
+  npmHref?: string
   imgSrc?: string
   /** 浅色主题封面；缺省时明暗主题都用 imgSrc。 */
   imgSrcLight?: string
@@ -69,6 +71,7 @@ const projectsData: Project[] = [
     imgSrc: '/static/images/projects/cesium-kit.png',
     imgSrcLight: '/static/images/projects/cesium-kit-light.png',
     href: 'https://github.com/leongaooo/cesium-kit',
+    npmHref: 'https://www.npmjs.com/package/cesium-kit',
     stack: ['TypeScript', 'Cesium'],
     highlight: 'Cesium 能力封装，已发 npm。',
   },
@@ -85,7 +88,7 @@ const projectsData: Project[] = [
   {
     title: 'mind-pilot',
     imgAlt: '任务清单连线到三个行动项卡片，右侧一面目标旗',
-    description: `AI 驱动的任务清单与个人成长系统，把每天要做的事和长期目标接起来。`,
+    description: `AI 驱动的任务清单与个人成长系统，把每天要做的事和长期目标接起来。本人为主要作者，代码托管在组织仓库。`,
     href: 'https://github.com/Amzing-Ai/mind-pilot',
     imgSrc: '/static/images/projects/mindpilot.png',
     imgSrcLight: '/static/images/projects/mindpilot-light.png',

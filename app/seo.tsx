@@ -23,7 +23,14 @@ export function genPageMetadata({
     : siteUrl
   const bannerAlt = `${siteMetadata.headerTitle}｜${siteMetadata.description}`
   const ogImages = image
-    ? [{ url: image, alt: `${title} | ${siteMetadata.headerTitle}` }]
+    ? [
+        {
+          url: image,
+          width: siteMetadata.socialBannerWidth,
+          height: siteMetadata.socialBannerHeight,
+          alt: `${title} | ${siteMetadata.headerTitle}`,
+        },
+      ]
     : [
         {
           url: siteMetadata.socialBanner,

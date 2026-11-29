@@ -13,17 +13,11 @@ const siteMetadata = {
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.png`,
   socialBannerWidth: 1200,
   socialBannerHeight: 600,
-  mastodon: 'https://mastodon.social/@mastodonuser',
   email: 'gaolimin88@gmail.com',
   github: 'https://github.com/leongaooo',
   x: 'https://x.com/Leongaooo',
   // twitter: 'https://twitter.com/Twitter',
-  facebook: 'https://facebook.com',
-  youtube: 'https://youtube.com',
   linkedin: 'https://www.linkedin.com/in/%E7%AB%8B%E6%B0%91-%E9%AB%98-099073384/',
-  threads: 'https://www.threads.net',
-  instagram: 'https://www.instagram.com',
-  medium: 'https://medium.com',
   bluesky: 'https://bsky.app/profile/leongao.bsky.social',
   wechat: undefined, // 微信号只在 About 里以复制入口呈现，不做外链
   juejin: 'https://juejin.cn/user/3976252950591149',
@@ -54,11 +48,6 @@ const siteMetadata = {
     //   googleAnalyticsId: '', // e.g. G-XXXXXXX
     // },
   },
-  newsletter: {
-    // supports mailchimp, buttondown, convertkit, klaviyo, revue, emailoctopus, beehive
-    // Please add your .env file and modify it according to your selection
-    provider: null,
-  },
   comments: {
     // If you want to use an analytics provider you have to add it to the
     // content security policy in the `next.config.js` file.
@@ -85,8 +74,8 @@ const siteMetadata = {
       // please provide a link below to your custom theme css file.
       // example: https://giscus.app/themes/custom_example.css
       themeURL: '',
-      // This corresponds to the `data-lang="en"` in giscus's configurations
-      lang: 'en',
+      // This corresponds to the `data-lang` in giscus's configurations
+      lang: 'zh-CN',
     },
   },
   search: {
