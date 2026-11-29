@@ -42,13 +42,14 @@ const projectsData: Project[] = [
   },
   {
     title: 'SvgToThreeModel',
-    imgAlt: 'SVG 户型图转换为可旋转的 2.5D 墙体模型',
-    description: `SVG to 2.5D Converter 是一个基于 Vue 3 和 Three.js 的工具，能够将 SVG 平面图转换为具有高度的 2.5D 墙体模型，并保留原始文本元素。该项目特别适用于建筑平面图的可视化展示。`,
+    imgAlt: '可自由旋转的实体 3D 户型场景，墙体、房间编号与昼夜灯光',
+    description: `基于 Vue 3 + Three.js，把 DWG 转出的消防平面图渲染成可旋转的实体 3D 户型：立体墙体、分层室内地坪、房间编号标注，内置日光 / 夜景两套灯光与氛围光影。`,
     imgSrc: '/static/images/svg-converter.png',
     href: 'https://github.com/leongaooo/SvgToThreeModel',
     stack: ['Vue 3', 'Three.js'],
-    highlight: 'SVG 转 2.5D 拉伸模型，Three.js 参数化生成。',
-    // Demo 待部署，暂不挂未验证地址。
+    highlight: 'SVG 平面 → 实体墙体与氛围场景，OrbitControls 可自由旋转查看。',
+    demoHref: 'https://leongaooo.github.io/SvgToThreeModel/',
+    demoLabel: '打开演示',
   },
   {
     title: 'obscura-ocr',
