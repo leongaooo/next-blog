@@ -415,7 +415,7 @@ npm run mcp:start`}</code>
           就是另一版制图。
         </p>
         <div className="ag-actions">
-          <a className="proj-link proj-link--primary" href="http://154.8.178.202/ai-graph/">
+          <a className="proj-link proj-link--primary" href="https://ai-graph.leongao.me/">
             打开自托管演示 <span aria-hidden="true">↗</span>
           </a>
           <a className="proj-link" href="https://github.com/leongaooo/ai-graph">

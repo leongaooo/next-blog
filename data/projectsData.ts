@@ -43,7 +43,7 @@ const projectsData: Project[] = [
     imgAlt: '一枚火箭从代码窗口升起，薄荷青轨迹延伸到太空',
     description: `把一段文案变成可控、可复现的 SVG 场景插画：Prompt → SceneSpec(JSON) → 静态 SVG，装饰永不给人物和文字让位。`,
     href: 'https://github.com/leongaooo/ai-graph',
-    demoHref: 'http://154.8.178.202/ai-graph/',
+    demoHref: 'https://ai-graph.leongao.me/',
     imgSrc: '/static/images/projects/ai-graph.png',
     imgSrcLight: '/static/images/projects/ai-graph-light.png',
     stack: ['JavaScript'],

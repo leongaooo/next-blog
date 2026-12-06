@@ -1,25 +1,34 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 /**
- * 子域入口：codedigger.leongao.me/* 一律交给 /codedigger 反代处理。
+ * 项目子域入口。
  *
- * 码探服务跑在国内自建服务器上，域名未备案不能直连 80/443，
- * 所以子域只做 CNAME 到本站在 Vercel 的入口，由这里转一道。
+ * 服务跑在国内自建服务器、域名又备案不了，所以子域一律 CNAME 到本站（Vercel），
+ * 由这里按 host 转给对应的项目：
+ * - codedigger：动态服务（本地模型 + SSE），转给 /codedigger 的同源反代
+ * - ai-graph  ：单文件静态站，站内就有同一份构建，直接吐 /ai-graph/index.html
  */
-const SUBDOMAIN = 'codedigger.leongao.me'
+const SUBDOMAIN_ROUTES: Record<string, string> = {
+  'codedigger.leongao.me': '/codedigger',
+  'ai-graph.leongao.me': '/ai-graph/index.html',
+}
 
 export function middleware(req: NextRequest) {
   const host = (req.headers.get('host') ?? '').split(':')[0]
-  if (host !== SUBDOMAIN) return NextResponse.next()
+  const target = SUBDOMAIN_ROUTES[host]
+  if (!target) return NextResponse.next()
 
   const url = req.nextUrl.clone()
-  // 子域下也可能带 /codedigger 前缀（旧链接），别再加一次
-  if (url.pathname === '/codedigger' || url.pathname.startsWith('/codedigger/')) {
+
+  // 子域下也可能带着原来的路径前缀（旧链接），别再加一次
+  if (
+    target === '/codedigger' &&
+    (url.pathname === '/codedigger' || url.pathname.startsWith('/codedigger/'))
+  ) {
     return NextResponse.next()
   }
 
-  const rest = url.pathname === '/' ? '/' : url.pathname
-  url.pathname = `/codedigger${rest}`
+  url.pathname = target
   return NextResponse.rewrite(url)
 }
 
