@@ -29,7 +29,9 @@ export function middleware(req: NextRequest) {
     return NextResponse.next()
   }
 
-  url.pathname = target
+  // 动态服务要保留子路径（/api/map、/style.css 都在根下），
+  // 单文件静态站则任何路径都吐同一份 HTML（hash 路由由前端处理）
+  url.pathname = target.endsWith('.html') ? target : `${target}${url.pathname}`
   return NextResponse.rewrite(url)
 }
 
