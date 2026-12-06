@@ -69,6 +69,9 @@ module.exports = () => {
     basePath,
     reactStrictMode: true,
     trailingSlash: false,
+    // 码探反代需要保留 /codedigger/ 的尾斜杠（页面内资源是相对路径）。
+    // 关掉全局自动重定向，由反代自己处理，其余路由仍按 Next 的宽容匹配工作。
+    skipTrailingSlashRedirect: true,
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
     eslint: {
       dirs: ['app', 'components', 'layouts', 'scripts'],
