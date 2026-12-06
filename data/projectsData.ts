@@ -95,6 +95,19 @@ const projectsData: Project[] = [
     imgSrcLight: '/static/images/projects/mindpilot-light.png',
     highlight: 'AI 驱动的任务清单与成长辅助系统。',
   },
+  {
+    title: '循迹 TraceLoop',
+    imgAlt:
+      '两台 Android 界面并排：左侧是任务卡片列表与权限状态，右侧是浮在计算器上的手势录制轨迹和滚动距离标注',
+    description: `把几笔点击和滑动录成任务，让它在手机上一直循环执行。手势走系统无障碍通道注入，不 root、不连电脑，应用本身没有联网权限。`,
+    href: 'https://github.com/leongaooo/tapflow',
+    demoHref: 'https://github.com/leongaooo/tapflow/releases/latest',
+    demoLabel: '下载 APK',
+    badge: 'APK',
+    imgSrc: '/static/images/projects/tapflow.png',
+    stack: ['Kotlin', 'Accessibility', 'Android'],
+    highlight: '录完即可循环，落点统一抬到系统手势区之上，全程离线。',
+  },
 ]
 
 /** 首页精选与 /projects 主推共用同一顺序：ai-graph 在前，obscura-ocr 在后。 */
