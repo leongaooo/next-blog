@@ -30,7 +30,7 @@ const projectsData: Project[] = [
     imgAlt: '问句气泡经箭头穿过代码窗口，指向代码文件里被框住的一行与定位图钉',
     description: `只读的代码仓库理解 Agent：对公开 GitHub 仓库用中文提问，每条结论都回到文件与行号，答不出就明确拒答，不编出处。`,
     href: 'https://github.com/leongaooo/codedigger',
-    demoHref: 'https://www.leongao.me/codedigger/',
+    demoHref: 'https://codedigger.leongao.me/',
     demoLabel: '打开演示',
     badge: 'DEMO',
     imgSrc: '/static/images/projects/codedigger.jpg',
