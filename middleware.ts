@@ -13,6 +13,11 @@ export function middleware(req: NextRequest) {
   if (host !== SUBDOMAIN) return NextResponse.next()
 
   const url = req.nextUrl.clone()
+  // 子域下也可能带 /codedigger 前缀（旧链接），别再加一次
+  if (url.pathname === '/codedigger' || url.pathname.startsWith('/codedigger/')) {
+    return NextResponse.next()
+  }
+
   const rest = url.pathname === '/' ? '/' : url.pathname
   url.pathname = `/codedigger${rest}`
   return NextResponse.rewrite(url)

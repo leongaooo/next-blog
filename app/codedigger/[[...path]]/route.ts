@@ -68,10 +68,13 @@ async function forward(req: NextRequest, ctx: Ctx) {
     outHeaders.append(key, value)
   })
 
-  // 上游以为自己在根路径，cookie 写成 Path=/；挂到子路径后要收窄，
-  // 否则 cd_sid 会被发到整站每个请求里。
+  // 上游以为自己在根路径，cookie 写成 Path=/。
+  // 走 www 的子路径时收窄到 /codedigger，避免 sid 被整站带上；
+  // 走子域时浏览器看到的就是根路径，必须保持 Path=/，否则浏览器根本不会回传它。
+  const host = (req.headers.get('host') ?? '').split(':')[0]
+  const cookiePath = host === 'codedigger.leongao.me' ? '/' : '/codedigger'
   for (const cookie of upstream.headers.getSetCookie?.() ?? []) {
-    outHeaders.append('set-cookie', cookie.replace(/;\s*Path=\//i, '; Path=/codedigger'))
+    outHeaders.append('set-cookie', cookie.replace(/;\s*Path=\//i, `; Path=${cookiePath}`))
   }
 
   return new Response(upstream.body, { status: upstream.status, headers: outHeaders })
