@@ -1418,6 +1418,15 @@ input:-webkit-autofill:focus {
   -webkit-line-clamp: 3;
   font-size: 14px;
 }
+/* 浅色主题下，宽卡封面用 contain 显示时露出的 letterbox 底色应与封面同色系，
+   否则 16:9 封面装进更宽的容器会在上下露出深色补丁。 */
+:root:not(.dark) .proj-card--wide .proj-media {
+  background: #f2efe9;
+}
+
+:root:not(.dark) .proj-card--wide .proj-media--img::before {
+  background: rgba(242, 239, 233, 0.5);
+}
 
 .proj-foot {
   display: flex;

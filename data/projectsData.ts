@@ -26,6 +26,19 @@ export interface Project {
 
 const projectsData: Project[] = [
   {
+    title: '码探 CodeDigger',
+    imgAlt: '问句气泡经箭头穿过代码窗口，指向代码文件里被框住的一行与定位图钉',
+    description: `只读的代码仓库理解 Agent：对公开 GitHub 仓库用中文提问，每条结论都回到文件与行号。位置全部来自检索命中、再回读文件核对，答不出就明确拒答。零运行时依赖，措辞交给本机 llama.cpp 上的小模型。`,
+    href: 'https://github.com/leongaooo/codedigger',
+    demoHref: 'http://154.8.178.202/codedigger/',
+    demoLabel: '打开演示',
+    badge: 'DEMO',
+    imgSrc: '/static/images/projects/codedigger.jpg',
+    imgSrcLight: '/static/images/projects/codedigger-light.jpg',
+    stack: ['TypeScript', 'SQLite FTS5', 'llama.cpp'],
+    highlight: '先定位再措辞：出处校验不过的结论不上卡片，14 条评估用例全过。',
+  },
+  {
     title: 'ai-graph',
     imgAlt: '一枚火箭从代码窗口升起，薄荷青轨迹延伸到太空',
     description: `把一段文案变成可控、可复现的 SVG 场景插画：Prompt → SceneSpec(JSON) → 静态 SVG，装饰永不给人物和文字让位。`,
@@ -110,7 +123,7 @@ const projectsData: Project[] = [
   },
 ]
 
-/** 首页精选与 /projects 主推共用同一顺序：ai-graph 在前，obscura-ocr 在后。 */
-export const FEATURED_PROJECTS = ['ai-graph', 'obscura-ocr']
+/** 首页精选与 /projects 主推共用同一顺序：码探 CodeDigger 在前，ai-graph 在后。 */
+export const FEATURED_PROJECTS = ['码探 CodeDigger', 'ai-graph']
 
 export default projectsData
