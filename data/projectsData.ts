@@ -28,7 +28,7 @@ const projectsData: Project[] = [
   {
     title: '码探 CodeDigger',
     imgAlt: '问句气泡经箭头穿过代码窗口，指向代码文件里被框住的一行与定位图钉',
-    description: `只读的代码仓库理解 Agent：对公开 GitHub 仓库用中文提问，每条结论都回到文件与行号。位置全部来自检索命中、再回读文件核对，答不出就明确拒答。零运行时依赖，措辞交给本机 llama.cpp 上的小模型。`,
+    description: `只读的代码仓库理解 Agent：对公开 GitHub 仓库用中文提问，每条结论都回到文件与行号，答不出就明确拒答，不编出处。`,
     href: 'https://github.com/leongaooo/codedigger',
     demoHref: 'http://154.8.178.202/codedigger/',
     demoLabel: '打开演示',
