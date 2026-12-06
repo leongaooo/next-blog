@@ -6,10 +6,11 @@ import { NextResponse, type NextRequest } from 'next/server'
  * 服务跑在国内自建服务器、域名又备案不了，所以子域一律 CNAME 到本站（Vercel），
  * 由这里按 host 转给对应的项目：
  * - codedigger：动态服务（本地模型 + SSE），转给 /codedigger 的同源反代
- * - ai-graph  ：单文件静态站，站内就有同一份构建，直接吐 /ai-graph/index.html
+ * - aigraph   ：单文件静态站，站内就有同一份构建，直接吐 /ai-graph/index.html（带连字符的旧写法也兼容）
  */
 const SUBDOMAIN_ROUTES: Record<string, string> = {
   'codedigger.leongao.me': '/codedigger',
+  'aigraph.leongao.me': '/ai-graph/index.html',
   'ai-graph.leongao.me': '/ai-graph/index.html',
 }
 
