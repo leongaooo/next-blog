@@ -28,7 +28,7 @@ const projectsData: Project[] = [
   {
     title: '码探 CodeDigger',
     imgAlt: '问句气泡经箭头穿过代码窗口，指向代码文件里被框住的一行与定位图钉',
-    description: `只读的代码仓库理解 Agent：对公开 GitHub 仓库用中文提问，每条结论都回到文件与行号，答不出就明确拒答，不编出处。`,
+    description: `只读的代码仓库理解 Agent：中文提问，每条结论都回到文件与行号，答不出就明确拒答。结构图把仓库画成可点开的剖面，一层层点到模块和源码行。`,
     href: 'https://github.com/leongaooo/codedigger',
     demoHref: 'https://codedigger.leongao.me/',
     demoLabel: '打开演示',
@@ -41,7 +41,7 @@ const projectsData: Project[] = [
   {
     title: 'ai-graph',
     imgAlt: '一枚火箭从代码窗口升起，薄荷青轨迹延伸到太空',
-    description: `把一段文案变成可控、可复现的 SVG 场景插画：Prompt → SceneSpec(JSON) → 静态 SVG，装饰永不给人物和文字让位。`,
+    description: `AI 时代的视觉基建：把意图编译成可复现、可校验、能进仓库的静态视觉产物。场景插画与代码结构剖面共用同一条 Prompt → Spec → 产物流水线。`,
     href: 'https://github.com/leongaooo/ai-graph',
     demoHref: 'https://aigraph.leongao.me/',
     imgSrc: '/static/images/projects/ai-graph.png',
