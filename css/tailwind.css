@@ -445,6 +445,182 @@ input:-webkit-autofill:focus {
   --home-hero-glow: rgba(91, 225, 201, 0.14);
 }
 
+/* ── 全站页面顶部氛围层：字形矩阵 ───────────────────────────────
+   每个路由的顶端铺一屏字形底纹，随页面滚走；hero 面板再叠一层半透明
+   磨砂，让底下这层透上来但不抢正文。 */
+.page-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: min(86vh, 900px);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-atmosphere-canvas {
+  position: absolute;
+  inset: -12%;
+  opacity: 0.5;
+  filter: blur(0.9px);
+  transform: perspective(900px) rotateX(13deg) scale(1.06);
+  transform-origin: 50% 0%;
+  -webkit-mask-image: radial-gradient(
+    ellipse 108% 72% at 50% -4%,
+    #000 0%,
+    rgba(0, 0, 0, 0.66) 34%,
+    rgba(0, 0, 0, 0.16) 60%,
+    transparent 84%
+  );
+  mask-image: radial-gradient(
+    ellipse 108% 72% at 50% -4%,
+    #000 0%,
+    rgba(0, 0, 0, 0.66) 34%,
+    rgba(0, 0, 0, 0.16) 60%,
+    transparent 84%
+  );
+}
+
+.dark .page-atmosphere-canvas {
+  opacity: 0.72;
+}
+
+/* 手机上可视宽度更窄，同样的浓度会显得很吵，压一档让位给正文 */
+@media (max-width: 640px) {
+  .page-atmosphere {
+    height: min(74vh, 620px);
+  }
+
+  .page-atmosphere-canvas {
+    opacity: 0.34;
+  }
+
+  .dark .page-atmosphere-canvas {
+    opacity: 0.5;
+  }
+}
+
+/* 顶部一层极淡的暖光，把字形压到正文后面 */
+.page-atmosphere-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 42% at 18% 0%, var(--home-hero-glow), transparent 72%),
+    linear-gradient(to bottom, transparent 46%, var(--home-bg) 97%);
+  opacity: 0.55;
+}
+
+.home-hero-panel {
+  background: color-mix(in oklab, var(--home-hero) 46%, transparent);
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  backdrop-filter: blur(7px) saturate(1.1);
+}
+
+/* 面板内的字形层：贴着顶边往下渗，正文区之前化开 */
+.hero-glyph-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.26;
+  filter: blur(1.6px);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 52% at 50% -8%,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.22) 34%,
+    rgba(0, 0, 0, 0.05) 58%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 52% at 50% -8%,
+    rgba(0, 0, 0, 0.6) 0%,
+    rgba(0, 0, 0, 0.22) 34%,
+    rgba(0, 0, 0, 0.05) 58%,
+    transparent 74%
+  );
+}
+
+.dark .hero-glyph-canvas {
+  opacity: 0.4;
+}
+
+/* ── 项目封面：像素块显影 ────────────────────────────────────── */
+.pixel-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--home-card);
+}
+
+/* contain 模式下上下/左右会留边，用同一张图放大模糊铺底，而不是一块近黑底 */
+.pixel-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  filter: blur(20px) saturate(0.9);
+  transform: scale(1.18);
+  opacity: 0.6;
+}
+
+.pixel-media .pixel-blur.cover-light {
+  display: block;
+}
+
+.pixel-media .pixel-blur.cover-dark {
+  display: none;
+}
+
+.dark .pixel-media .pixel-blur.cover-light {
+  display: none;
+}
+
+.dark .pixel-media .pixel-blur.cover-dark {
+  display: block;
+  opacity: 0.45;
+}
+
+.pixel-media .pixel-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* canvas 画的是全彩色，切回整图时保持同一饱和度，避免交叉淡出时色差 */
+  filter: none;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 动画真正开始的那一刻才收整图：之前（尚未进入视口）整图照常显示。
+   淡出用 260ms，让「整图 → 灰阶像素」不是硬切；收尾时同图交叉淡入。 */
+.pixel-media[data-started='true'][data-settled='false'] .pixel-base {
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pixel-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 收尾不硬切：像素层淡出、整图淡入，同一张图，视觉上只是一次对焦 */
+.pixel-media[data-settled='true'] .pixel-canvas {
+  opacity: 0;
+}
+
+/* 深色主题的整图本来就有 .88 透明，canvas 需一致，否则交回时亮度跳一下 */
+.dark .pixel-media .pixel-canvas {
+  opacity: 0.88;
+}
+
 /* 无障碍：用户要求减少动效时，入场动画直接呈现终态，避免内容长时间半透明 */
 @media (prefers-reduced-motion: reduce) {
   [data-framer-motion] {
@@ -1391,12 +1567,7 @@ input:-webkit-autofill:focus {
 /* 主推卡媒体区是近似方形的，宽幅横图（如 2:1 的品牌横幅）用 cover 会把标题文字裁掉。
    改为：同一张图做磨砂底（铺满），上层 contain 完整显示原图。 */
 .proj-card--wide .proj-media--img::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(11, 16, 23, 0.45);
-  -webkit-backdrop-filter: blur(18px) saturate(0.85);
-  backdrop-filter: blur(18px) saturate(0.85);
+  display: none;
 }
 
 .proj-card--wide .proj-media--img img {

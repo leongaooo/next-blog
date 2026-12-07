@@ -7,8 +7,7 @@ import Link from 'next/link'
 import { SlideInFromLeft, SlideInFromRight, FadeInUp } from './animations'
 
 const Header = () => {
-  let headerClass =
-    'site-header relative flex items-center w-full bg-[var(--home-bg)] justify-between py-6 sm:py-8'
+  let headerClass = 'site-header relative flex items-center w-full justify-between py-6 sm:py-8'
   if (siteMetadata.stickyNav) {
     headerClass += ' sticky top-0 z-50'
   }

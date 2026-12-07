@@ -1,4 +1,5 @@
 import type { Project } from '@/data/projectsData'
+import { PixelImage } from '@/components/ui/pixel-image'
 
 type Props = {
   project: Project
@@ -22,31 +23,13 @@ export default function ProjectCard({ project, index, featured = false, wide = f
     >
       <div className={project.imgSrc ? 'proj-media proj-media--img' : 'proj-media'}>
         {project.imgSrc ? (
-          project.imgSrcLight ? (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="cover-dark"
-                src={project.imgSrc}
-                alt={project.imgAlt ?? ''}
-                width={1200}
-                height={675}
-                loading="lazy"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="cover-light"
-                src={project.imgSrcLight}
-                alt={project.imgAlt ?? ''}
-                width={1200}
-                height={675}
-                loading="lazy"
-              />
-            </>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.imgSrc} alt={project.imgAlt ?? ''} loading="lazy" />
-          )
+          <PixelImage
+            src={project.imgSrc}
+            srcLight={project.imgSrcLight}
+            alt={project.imgAlt ?? ''}
+            grid="8x5"
+            fit={featured || wide ? 'contain' : 'cover'}
+          />
         ) : (
           <div className="proj-cover" aria-hidden="true">
             <span className="proj-cover-ghost">{no}</span>

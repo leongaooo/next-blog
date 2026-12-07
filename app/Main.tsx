@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import Link from '@/components/Link'
 import HeroStream from '@/components/home/HeroStream'
 import HeroSceneV2, { HeroScenePoster } from '@/components/home/HeroSceneV2'
+import HeroGlyph from '@/components/home/HeroGlyph'
 import EntryGrid from '@/components/home/EntryGrid'
 import FeaturedProjects from '@/components/home/FeaturedProjects'
 import PostsRail from '@/components/home/PostsRail'
@@ -15,9 +16,10 @@ export default function Home({ posts }) {
 
   return (
     <div className="text-[var(--home-text)]">
-      <section className="relative mt-6 overflow-hidden rounded-2xl border border-[var(--home-border)] bg-[var(--home-hero)] px-4 pt-10 pb-12 sm:px-6 md:px-10 md:pt-14">
+      <section className="home-hero-panel relative mt-6 overflow-hidden rounded-2xl border border-[var(--home-border)] px-4 pt-10 pb-12 sm:px-6 md:px-10 md:pt-14">
+        <HeroGlyph />
         <div
-          className="hero-grid pointer-events-none absolute inset-0 opacity-60"
+          className="hero-grid pointer-events-none absolute inset-0 opacity-25"
           aria-hidden="true"
         />
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />

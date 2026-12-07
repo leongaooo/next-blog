@@ -11,6 +11,7 @@ import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
 import ThemeColorSync from '@/components/ThemeColorSync'
+import GlyphBackdrop from '@/components/GlyphBackdrop'
 import { Metadata } from 'next'
 import { PageTransition } from '@/components/animations'
 
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         <ThemeProviders>
+          <GlyphBackdrop />
           <ThemeColorSync />
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <a href="#main-content" className="skip-link">
