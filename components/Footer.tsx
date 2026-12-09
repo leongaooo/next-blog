@@ -21,6 +21,7 @@ export default function Footer() {
         </div>
         <p className="site-footer-meta">
           {siteMetadata.author} · © {new Date().getFullYear()} · <Link href="/">leongao.me</Link>
+          <Link href="/s" className="gate-dot" aria-label="口令入口" title="" />
         </p>
       </div>
       <p className="site-footer-note">
