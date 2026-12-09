@@ -18,7 +18,7 @@ export default function FeaturedProjects() {
                 {project.title}
               </h3>
               <span
-                className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider"
+                className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-xs tracking-wider"
                 style={{
                   color: 'var(--home-accent)',
                   borderColor: 'color-mix(in srgb, var(--home-accent) 38%, transparent)',
@@ -43,7 +43,7 @@ export default function FeaturedProjects() {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded border border-[var(--home-border)] px-2 py-0.5 font-mono text-[10px] text-[var(--home-muted)]"
+                    className="rounded border border-[var(--home-border)] px-2 py-0.5 font-mono text-xs text-[var(--home-muted)]"
                   >
                     {item}
                   </span>

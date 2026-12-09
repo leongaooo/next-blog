@@ -46,7 +46,7 @@ export default function HeroStream() {
 
   return (
     <div className="relative">
-      <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--home-accent)] uppercase">
+      <p className="font-mono text-xs tracking-[0.22em] text-[var(--home-accent)] uppercase">
         AI Native · Design Engineer
       </p>
 
@@ -69,7 +69,7 @@ export default function HeroStream() {
           <span className="bg-accent-500/70 h-2 w-2 rounded-full" />
           <span className="h-2 w-2 rounded-full bg-white/20" />
           <span className="h-2 w-2 rounded-full bg-white/10" />
-          <span className="text-mist-300 ml-2 font-mono text-[11px]">delivery.log</span>
+          <span className="text-mist-300 ml-2 font-mono text-xs">delivery.log</span>
         </div>
         <div className="px-4 py-3 font-mono text-[12.5px] leading-6">
           {LINES.map((line, index) => {
@@ -99,7 +99,7 @@ export default function HeroStream() {
                   {!complete && <span className="stream-caret ml-0.5" aria-hidden="true" />}
                 </span>
                 {complete && line.meta && (
-                  <span className="text-mist-300 ml-auto font-mono text-[11px] tabular-nums">
+                  <span className="text-mist-300 ml-auto font-mono text-xs tabular-nums">
                     {line.meta}
                   </span>
                 )}
@@ -108,7 +108,7 @@ export default function HeroStream() {
           })}
         </div>
         <div className="border-t border-white/5 px-4 py-2">
-          <p className="text-mist-300 text-[11px]">示意动画 · 数据取自一次真实的构建与交付记录</p>
+          <p className="text-mist-300 text-xs">示意动画 · 数据取自一次真实的构建与交付记录</p>
         </div>
       </div>
 
@@ -120,10 +120,10 @@ export default function HeroStream() {
           进入作品墙 →
         </Link>
         <Link
-          href="/demo"
+          href="/projects#access"
           className="hero-cta rounded-full border border-[var(--home-border)] px-6 py-2.5 text-sm font-medium text-[var(--home-text)] transition-colors hover:border-[var(--home-accent)] hover:text-[var(--home-accent)]"
         >
-          看在线 Demo
+          申请演示入口
         </Link>
       </div>
     </div>

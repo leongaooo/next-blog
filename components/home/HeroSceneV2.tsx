@@ -90,6 +90,106 @@ const pointFragment = `
   }
 `
 
+// 节点外圈柔光：同一份几何再画一遍放大版，暗色走叠加、亮色走正常混合
+const haloVertex = `
+  attribute vec4 aVisual;
+  attribute float aRadius;
+  uniform float uPixelRatio;
+  uniform float uHeight;
+  varying vec4 vVisual;
+  varying float vDepth;
+  void main() {
+    vec4 view = modelViewMatrix * vec4(position, 1.0);
+    vVisual = vec4(aVisual.rgb, abs(aVisual.a));
+    vDepth = -view.z;
+    float diameter = aRadius * projectionMatrix[1][1] * uHeight / vDepth;
+    float hover = aVisual.a < 0.0 ? ${HOVER_SCALE} : 1.0;
+    gl_PointSize = clamp(diameter * 3.0, 8.0, 88.0) * hover * uPixelRatio;
+    gl_Position = projectionMatrix * view;
+  }
+`
+
+const haloFragment = `
+  uniform float uOpacity;
+  varying vec4 vVisual;
+  varying float vDepth;
+  ${fog}
+  void main() {
+    float r = length(gl_PointCoord * 2.0 - 1.0);
+    if (r > 1.0) discard;
+    float glow = pow(1.0 - smoothstep(0.0, 1.0, r), 2.2);
+    gl_FragColor = vec4(fogged(vVisual.rgb), glow * vVisual.a * uOpacity * fade());
+    #include <colorspace_fragment>
+  }
+`
+
+// 全息地面：网格 + 一道缓慢扫过的扫描线，给场景一个落地的纵深
+const gridVertex = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+
+const gridFragment = `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  uniform float uHalfSize;
+  uniform float uCell;
+  uniform float uScan;
+  varying vec2 vUv;
+  void main() {
+    vec2 p = (vUv - 0.5) * 2.0 * uHalfSize;
+    vec2 coord = p / uCell;
+    vec2 gv = abs(fract(coord) - 0.5);
+    float line = smoothstep(0.465, 0.5, max(gv.x, gv.y));
+    float dist = length(vUv - 0.5) * 2.0;
+    float radial = 1.0 - smoothstep(0.05, 0.62, dist);
+    float scan = exp(-pow((vUv.y - uScan) * 18.0, 2.0)) * 0.9;
+    float alpha = (line * 0.75 + scan * 0.3) * radial * uOpacity;
+    if (alpha < 0.002) discard;
+    gl_FragColor = vec4(uColor, alpha);
+    #include <colorspace_fragment>
+  }
+`
+
+// 环境尘埃：缓慢上浮的微粒，增加体积感
+const dustVertex = `
+  attribute vec3 aSeed;
+  attribute float aSize;
+  uniform float uTime;
+  uniform float uRadius;
+  uniform float uPixelRatio;
+  varying float vFade;
+  void main() {
+    float span = 2.0 * uRadius;
+    vec3 p = position * uRadius;
+    float speed = 0.25 + aSeed.x * 0.5;
+    p.y = mod(position.y * uRadius + uRadius + uTime * 0.0016 * speed, span) - uRadius;
+    p.x += sin(uTime * 0.00035 + aSeed.y * 6.283) * uRadius * 0.04;
+    p.z += cos(uTime * 0.00028 + aSeed.z * 6.283) * uRadius * 0.04;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    float depth = max(-mv.z, 0.001);
+    vFade = 1.0 - smoothstep(uRadius * 0.55, uRadius, length(p));
+    gl_PointSize = aSize * uPixelRatio * (26.0 / depth);
+    gl_Position = projectionMatrix * mv;
+  }
+`
+
+const dustFragment = `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  varying float vFade;
+  void main() {
+    float r = length(gl_PointCoord * 2.0 - 1.0);
+    if (r > 1.0) discard;
+    float mask = pow(1.0 - r, 2.0);
+    gl_FragColor = vec4(uColor, mask * vFade * uOpacity);
+    #include <colorspace_fragment>
+  }
+`
+
 const lineVertex = `
   attribute vec4 aEdge;
   attribute float aParam;
@@ -238,6 +338,21 @@ function createScene(
     transparent: true,
     depthWrite: false,
   })
+  const light = palette.bg === SCENE_PALETTES.light.bg
+  const haloMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      ...fogUniforms,
+      uPixelRatio: { value: 1 },
+      uHeight: { value: 1 },
+      // 亮色底上没有叠加发光的空间，改用低透明度染色，暗色才做真正的辉光
+      uOpacity: { value: light ? 0.17 : 0.32 },
+    },
+    vertexShader: haloVertex,
+    fragmentShader: haloFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+  })
   const lineMaterial = new THREE.ShaderMaterial({
     uniforms: {
       ...fogUniforms,
@@ -268,6 +383,9 @@ function createScene(
   const points = new THREE.Points(pointsGeometry, pointMaterial)
   points.frustumCulled = false
   points.renderOrder = 2
+  const halo = new THREE.Points(pointsGeometry, haloMaterial)
+  halo.frustumCulled = false
+  halo.renderOrder = 1.5
 
   const linePosition = attribute(MAX_SEGMENTS * 2, 3)
   const lineParams = attribute(MAX_SEGMENTS * 2, 1)
@@ -289,7 +407,70 @@ function createScene(
   })
   const plates = new THREE.InstancedMesh(plateGeometry, plateMaterial, 4)
   plates.frustumCulled = false
-  scene.add(plates, lines, points)
+
+  const gridUniforms = {
+    uColor: { value: new THREE.Color(palette.streaming) },
+    uOpacity: { value: light ? 0.06 : 0.22 },
+    uHalfSize: { value: 1 },
+    uCell: { value: 0.2 },
+    uScan: { value: 0 },
+  }
+  const gridMaterial = new THREE.ShaderMaterial({
+    uniforms: gridUniforms,
+    vertexShader: gridVertex,
+    fragmentShader: gridFragment,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+  })
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), gridMaterial)
+  grid.rotation.x = -Math.PI / 2
+  grid.frustumCulled = false
+  grid.renderOrder = 0
+
+  // 尘埃的位置一次生成好，动画只靠 uniform 走，切场景不需要重建缓冲
+  const DUST_COUNT = 120
+  const dustPosition = new Float32Array(DUST_COUNT * 3)
+  const dustSeed = new Float32Array(DUST_COUNT * 3)
+  const dustSize = new Float32Array(DUST_COUNT)
+  let random = 20261209
+  const nextRandom = () => {
+    random = (random * 1664525 + 1013904223) >>> 0
+    return random / 4294967296
+  }
+  for (let i = 0; i < DUST_COUNT; i++) {
+    dustPosition[i * 3] = nextRandom() * 2 - 1
+    dustPosition[i * 3 + 1] = nextRandom() * 2 - 1
+    dustPosition[i * 3 + 2] = nextRandom() * 2 - 1
+    dustSeed[i * 3] = nextRandom()
+    dustSeed[i * 3 + 1] = nextRandom()
+    dustSeed[i * 3 + 2] = nextRandom()
+    dustSize[i] = 0.8 + nextRandom() * 1.6
+  }
+  const dustGeometry = new THREE.BufferGeometry()
+  dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPosition, 3))
+  dustGeometry.setAttribute('aSeed', new THREE.BufferAttribute(dustSeed, 3))
+  dustGeometry.setAttribute('aSize', new THREE.BufferAttribute(dustSize, 1))
+  const dustMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uRadius: { value: 1 },
+      uPixelRatio: { value: 1 },
+      uColor: { value: new THREE.Color(light ? palette.streaming : palette.partial) },
+      uOpacity: { value: light ? 0.2 : 0.3 },
+    },
+    vertexShader: dustVertex,
+    fragmentShader: dustFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
+  })
+  const dust = new THREE.Points(dustGeometry, dustMaterial)
+  dust.frustumCulled = false
+  dust.renderOrder = 1.7
+
+  scene.add(plates, grid, lines, halo, dust, points)
 
   const center = new THREE.Vector3()
   const direction = new THREE.Vector3()
@@ -339,6 +520,7 @@ function createScene(
   let hover = -1
   let tooltip = ''
   let time = 0
+  let revealStart = 0
   let lastFrame: number | null = null
   let raf = 0
   let visible = true
@@ -357,10 +539,21 @@ function createScene(
   }
 
   function updateCamera() {
+    // 待机时轻微呼吸，鼠标移动再给一点视差；拖拽中让位给手势本身
+    const swayX =
+      motion.matches || drag
+        ? 0
+        : Math.sin(time * 0.00014) * 0.03 + (pointer ? (pointer.x / width - 0.5) * 0.06 : 0)
+    const swayY =
+      motion.matches || drag
+        ? 0
+        : Math.sin(time * 0.0001 + 1.7) * 0.02 - (pointer ? (pointer.y / height - 0.5) * 0.05 : 0)
+    const azimuthNow = azimuth + swayX
+    const elevationNow = THREE.MathUtils.clamp(elevation + swayY, -1.45, 1.45)
     direction.set(
-      Math.sin(azimuth) * Math.cos(elevation),
-      Math.sin(elevation),
-      Math.cos(azimuth) * Math.cos(elevation)
+      Math.sin(azimuthNow) * Math.cos(elevationNow),
+      Math.sin(elevationNow),
+      Math.cos(azimuthNow) * Math.cos(elevationNow)
     )
     right.set(direction.z, 0, -direction.x).normalize()
     up.crossVectors(direction, right)
@@ -394,6 +587,9 @@ function createScene(
     camera.updateProjectionMatrix()
     pointMaterial.uniforms.uHeight.value = height
     pointMaterial.uniforms.uPixelRatio.value = pixelRatio
+    haloMaterial.uniforms.uHeight.value = height
+    haloMaterial.uniforms.uPixelRatio.value = pixelRatio
+    dustMaterial.uniforms.uPixelRatio.value = pixelRatio
     cameraDirty = true
   }
 
@@ -461,6 +657,18 @@ function createScene(
         }
       }
     }
+    // 地面网格与尘埃跟着当前场景的包围盒重新摆位
+    const gridSize = boundsRadius * 2.9
+    grid.position.set(center.x, bounds.min.y - Math.max(0.035, boundsRadius * 0.015), center.z)
+    grid.scale.set(gridSize, gridSize, 1)
+    gridUniforms.uHalfSize.value = gridSize / 2
+    gridUniforms.uCell.value = Math.max(0.24, boundsRadius * 0.42)
+    dust.position.copy(center)
+    dustMaterial.uniforms.uRadius.value = boundsRadius * 1.25
+    // 换版时轻微推近再收回，配合透明度做一次「重新装配」
+    revealStart = time
+    zoom = sceneZoomStart * 1.12
+    cameraDirty = true
   }
 
   function growth(group: Group) {
@@ -503,24 +711,24 @@ function createScene(
     return edges
   }
 
-  function writePoints() {
+  function writePoints(reveal: number) {
     machine.nodes.forEach((node, i) => {
       const fraction = Math.min(1, (time - node.changedAt) / STATE_COLOR_MS)
       color.copy(colors[node.previous]).lerp(colors[node.state], fraction)
-      const opacity = selected < 0 || i === selected ? 1 : 0.3
+      const opacity = (selected < 0 || i === selected ? 1 : 0.3) * reveal
       pointVisual.setXYZW(i, color.r, color.g, color.b, hover === i ? -opacity : opacity)
     })
     pointVisual.needsUpdate = true
   }
 
-  function writeLines(edges: VisibleEdge[]) {
+  function writeLines(edges: VisibleEdge[], reveal: number) {
     let vertex = 0
     const pickable = pointer !== null && !drag
     for (const { edge, progress, pinned } of edges) {
       const attention = spec.id === 'latent' && hover >= 0
       const incident = edge.from === hover || edge.to === hover
       const emphasis = attention ? (incident ? 1 : 0.25) : 1
-      const fade = (selected < 0 ? 1 : 0.3) * emphasis
+      const fade = (selected < 0 ? 1 : 0.3) * emphasis * reveal
       const receiver = machine.nodes[edge.to]
       const streamingSince = receiver.state === 'streaming' ? receiver.changedAt / 1000 : -1
       const count = edge.path.length - 1
@@ -619,6 +827,13 @@ function createScene(
     const elapsed = lastFrame === null ? 0 : now - lastFrame
     lastFrame = now
     time += elapsed
+    const reveal = motion.matches ? 1 : Math.min(1, (time - revealStart) / 700)
+    const eased = 1 - Math.pow(1 - reveal, 3)
+    if (!drag && !motion.matches) cameraDirty = true
+    if (reveal < 1) {
+      zoom = sceneZoomStart * (1 + 0.12 * (1 - eased))
+      cameraDirty = true
+    }
     if (!drag && !motion.matches && now - releasedAt < 400 && (velocityX || velocityY)) {
       const decay = Math.exp(-(now - releasedAt) / 78)
       rotate(velocityX * Math.min(elapsed, 33) * decay, velocityY * Math.min(elapsed, 33) * decay)
@@ -635,9 +850,9 @@ function createScene(
     const hoverBefore = hover
     const nextHover = pointer && !drag?.moved ? pickNode(pointer.x, pointer.y) : -1
     setHover(nextHover)
-    writePoints()
+    writePoints(reveal)
     const edges = visibleEdges()
-    const screenSegments = writeLines(edges)
+    const screenSegments = writeLines(edges, reveal)
     const nextTooltip =
       nextHover >= 0
         ? '层 ' + spec.nodes[nextHover].layer + ' · 节点 ' + String(nextHover + 1).padStart(2, '0')
@@ -649,7 +864,12 @@ function createScene(
     canvas.style.cursor = drag?.moved ? 'grabbing' : tooltip ? 'pointer' : 'grab'
     lineMaterial.uniforms.uTime.value = time / 1000
     lineMaterial.uniforms.uMotion.value = !motion.matches
-    plateMaterial.opacity = 0.16 * (selected < 0 ? 1 : 0.3)
+    haloMaterial.uniforms.uOpacity.value = (light ? 0.17 : 0.32) * eased
+    gridUniforms.uOpacity.value = (light ? 0.06 : 0.22) * eased
+    gridUniforms.uScan.value = ((time * 0.00006) % 1.4) - 0.2
+    dustMaterial.uniforms.uTime.value = time
+    dustMaterial.uniforms.uOpacity.value = (light ? 0.2 : 0.3) * eased
+    plateMaterial.opacity = 0.16 * (selected < 0 ? 1 : 0.3) * eased
     renderer.render(scene, camera)
     if (!ready) {
       ready = true
@@ -880,9 +1100,14 @@ function createScene(
       pointsGeometry.dispose()
       lineGeometry.dispose()
       plateGeometry.dispose()
+      grid.geometry.dispose()
+      dustGeometry.dispose()
       pointMaterial.dispose()
+      haloMaterial.dispose()
       lineMaterial.dispose()
       plateMaterial.dispose()
+      gridMaterial.dispose()
+      dustMaterial.dispose()
       plates.dispose()
       renderer.dispose()
     },
@@ -892,7 +1117,7 @@ function createScene(
 const PIPELINE = [
   ['规格', '本页把 3 套场景的节点、边和状态规则放进同一份 Inference Spec。'],
   ['代码', '流程规则和 WebGL 绘制分在 2 个文件，3 套场景共用缓冲与着色器。'],
-  ['渲染', '四层推理使用 4 个层板实例、1 组点和 1 组线段，共 3 次绘制。'],
+  ['渲染', '四层推理使用 4 个层板实例、1 组点、1 组线段，再加辉光、全息网格与尘埃，共 6 次绘制。'],
   ['交付', '在线 OCR 演示由 systemd 托管，门禁口令有效期 1 小时。'],
 ] as const
 
@@ -1121,6 +1346,7 @@ export default function HeroSceneV2() {
           tabIndex={ready && !fallback ? 0 : -1}
           aria-label={spec.label + '。方向键旋转，正负键缩放，Home 复位，Escape 取消聚焦。'}
         />
+        {!fallback && ready && <span className="hero2-vignette" aria-hidden="true" />}
         {!fallback && hud?.tooltip && (
           <span className="hero2-tooltip" role="tooltip">
             {hud.tooltip}

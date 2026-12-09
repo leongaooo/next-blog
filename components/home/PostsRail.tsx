@@ -21,7 +21,7 @@ export default function PostsRail({ posts }: { posts: PostItem[] }) {
             <span className="text-base font-medium text-[var(--home-text)] transition-colors group-hover:text-[var(--home-accent)]">
               {post.title}
             </span>
-            <span className="flex items-center gap-3 font-mono text-[11px] text-[var(--home-subtle)] tabular-nums">
+            <span className="flex items-center gap-3 font-mono text-xs text-[var(--home-subtle)] tabular-nums">
               <time dateTime={post.date}>{editorialDate(post.date)}</time>
               {post.readingTime?.minutes ? (
                 <span>约 {readingMinutes(post.readingTime.minutes)} 分钟</span>

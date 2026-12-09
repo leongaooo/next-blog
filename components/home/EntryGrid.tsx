@@ -19,7 +19,7 @@ export default function EntryGrid({ entries }: { entries: Entry[] }) {
         >
           <div className="flex items-baseline justify-between">
             <span className="text-sm font-semibold text-[var(--home-text)]">{entry.label}</span>
-            <span className="font-mono text-[11px] tracking-wide text-[var(--home-accent)]">
+            <span className="font-mono text-xs tracking-wide text-[var(--home-accent)]">
               {entry.count}
             </span>
           </div>

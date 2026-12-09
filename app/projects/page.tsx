@@ -1,4 +1,6 @@
 import projectsData, { FEATURED_PROJECTS } from '@/data/projectsData'
+import siteMetadata from '@/data/siteMetadata'
+import Link from '@/components/Link'
 import ProjectCard from '@/components/projects/ProjectCard'
 import WeChatCopy from '@/components/WeChatCopy'
 import { genPageMetadata } from 'app/seo'
@@ -72,10 +74,14 @@ export default function Projects() {
         </section>
       )}
 
-      <section className="proj-foot">
+      <section className="proj-foot" id="access">
         <div className="proj-foot-text">
           <p className="proj-kicker">需要看现场</p>
-          <p>在线演示带口令，加微信拿当日入口；也可以直接约一次 20 分钟的代码走查。</p>
+          <p>
+            演示都跑在我自己运维的云主机上：口令单次有效一小时，不开放公开注册。加微信说明要试哪个项目，我把入口和当日口令发你；也可以
+            <Link href={`mailto:${siteMetadata.email}`}>发邮件</Link>
+            ，或约一次 20 分钟的代码走查。
+          </p>
         </div>
         <WeChatCopy />
       </section>

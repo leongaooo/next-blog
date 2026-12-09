@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import Link from '@/components/Link'
 import HeroStream from '@/components/home/HeroStream'
-import HeroSceneV2, { HeroScenePoster } from '@/components/home/HeroSceneV2'
+import HeroAtlas from '@/components/home/HeroAtlas'
 import HeroGlyph from '@/components/home/HeroGlyph'
 import EntryGrid from '@/components/home/EntryGrid'
 import FeaturedProjects from '@/components/home/FeaturedProjects'
@@ -12,8 +12,6 @@ import projectsData from '@/data/projectsData'
 const MAX_DISPLAY = 3
 
 export default function Home({ posts }) {
-  const demoCount = projectsData.filter((project) => Boolean(project.demoHref)).length
-
   return (
     <div className="text-[var(--home-text)]">
       <section className="home-hero-panel relative mt-6 overflow-hidden rounded-2xl border border-[var(--home-border)] px-4 pt-10 pb-12 sm:px-6 md:px-10 md:pt-14">
@@ -28,8 +26,8 @@ export default function Home({ posts }) {
             <HeroStream />
           </div>
           <div className="hero2-view min-w-0 md:order-last">
-            <Suspense fallback={<HeroScenePoster />}>
-              <HeroSceneV2 />
+            <Suspense fallback={<div className="hero2-poster atlas-poster" />}>
+              <HeroAtlas />
             </Suspense>
           </div>
         </div>
@@ -42,7 +40,7 @@ export default function Home({ posts }) {
             ['最近交付', '门禁 + OCR'],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="font-mono text-[10px] tracking-[0.18em] text-[var(--home-muted)] uppercase">
+              <dt className="font-mono text-xs tracking-[0.18em] text-[var(--home-muted)] uppercase">
                 {k}
               </dt>
               <dd className="mt-1 text-[13px] font-medium text-[var(--home-strong)]">{v}</dd>
@@ -61,10 +59,10 @@ export default function Home({ posts }) {
               detail: '3D 建模工具、OCR 工作台、Cesium 组件库 —— 能点开的优先。',
             },
             {
-              href: '/demo',
-              label: '演示',
-              count: demoCount > 0 ? `${demoCount} 个入口` : '口令制',
-              detail: '跑在自运维服务器上，口令按需发放，一小时有效。',
+              href: '/about',
+              label: '关于',
+              count: '经历与做法',
+              detail: '前端工程师出身，3D 交互、AI 编排到自运维交付，一个人跑完整条链路。',
             },
             {
               href: '/blog',

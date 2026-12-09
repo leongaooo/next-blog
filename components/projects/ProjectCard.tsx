@@ -48,7 +48,7 @@ export default function ProjectCard({ project, index, featured = false, wide = f
           <span aria-hidden="true">{no}</span>
           {project.year && <span>{project.year}</span>}
           {(project.demoHref || project.badge) && (
-            <span className="proj-badge font-mono text-[10px] tracking-wider">
+            <span className="proj-badge font-mono text-xs tracking-wider">
               {/* 角标只写入口类型（DEMO / 口令），不替服务健康背书 */}
               {project.badge ?? (project.demoHref ? 'DEMO' : null)}
             </span>

@@ -85,6 +85,9 @@ module.exports = () => {
       ],
       unoptimized,
     },
+    async redirects() {
+      return [{ source: '/demo', destination: '/projects#access', permanent: true }]
+    },
     async rewrites() {
       return [
         { source: '/favicon.ico', destination: '/static/favicons/favicon.ico' },

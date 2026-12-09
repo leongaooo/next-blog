@@ -200,13 +200,11 @@ export default function GenerativeArt() {
       </svg>
 
       <div className="absolute top-3 right-3 flex items-center gap-2">
-        <span className="text-mist-400 text-[11px] tracking-wide">
-          示意动画 · 场景 {scene.name}
-        </span>
+        <span className="text-mist-400 text-xs tracking-wide">示意动画 · 场景 {scene.name}</span>
         <button
           type="button"
           onClick={() => setIndex((prev) => (prev + 1) % scenes.length)}
-          className="text-mist-300 hover:border-accent-500 hover:text-accent-400 rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium transition-colors"
+          className="text-mist-300 hover:border-accent-500 hover:text-accent-400 rounded-full border border-white/15 px-3 py-1 text-xs font-medium transition-colors"
           aria-label="切换插画场景"
         >
           {ready ? '换一版' : '换一版'}
