@@ -25,11 +25,13 @@ export const SCENE_PALETTES = {
   light: {
     bg: '#f4f8f7',
     fog: '#e8f1ee',
-    idle: '#93a9a2',
-    pending: '#4d6a63',
-    streaming: '#0b6156',
-    partial: '#1f8d7f',
-    committed: '#7d5a10',
+    idle: '#a7bdb6',
+    pending: '#3f8f80',
+    // 亮色底上的点阵、海岸线、航线都取这一档：先用明亮青绿，
+    // 深墨绿在浅底上缩到 1px 就会被看成黑色
+    streaming: '#12c4a8',
+    partial: '#5be1c9',
+    committed: '#0e9c86',
     failed: '#b5432c',
   },
 } as const

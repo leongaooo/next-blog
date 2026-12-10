@@ -7,6 +7,17 @@ import { SCENE_PALETTES, type ScenePalette } from '@/data/inferenceSpecs'
 import { ATLAS_COAST, ATLAS_DOT_COUNT, ATLAS_DOTS, ATLAS_SEGMENT_COUNT } from '@/data/worldAtlas'
 
 const RADIUS = 2.3
+
+/** three r152+ 会把 Color 转成线性空间，而自定义 ShaderMaterial 的片元不再自动做
+ *  sRGB 编码：线性值被当成 sRGB 显示，浅底上的青绿会被压到接近黑色。
+ *  这里补一次编码，让着色器颜色和设计稿上的十六进制对得上。 */
+const SRGB_ENCODE = `
+vec3 encodeSRGB(vec3 c) {
+  vec3 v = max(c, vec3(0.0));
+  return mix(v * 12.92, 1.055 * pow(v, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, v));
+}
+`
+
 const DUST_COUNT = 220
 
 type City = { name: string; code: string; lon: number; lat: number }
@@ -73,7 +84,7 @@ const dotVertex = `
   }
 `
 
-const dotFragment = `
+const dotFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   uniform float uOpacity;
   varying float vAlpha;
@@ -81,7 +92,7 @@ const dotFragment = `
     float r = length(gl_PointCoord * 2.0 - 1.0);
     if (r > 1.0) discard;
     float mask = 1.0 - smoothstep(0.55, 1.0, r);
-    gl_FragColor = vec4(uColor, mask * vAlpha * uOpacity);
+    gl_FragColor = vec4(encodeSRGB(uColor), mask * vAlpha * uOpacity);
   }
 `
 
@@ -95,14 +106,14 @@ const haloVertex = `
   }
 `
 
-const haloFragment = `
+const haloFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   uniform float uOpacity;
   void main() {
     float r = length(gl_PointCoord * 2.0 - 1.0);
     if (r > 1.0) discard;
     float glow = pow(1.0 - smoothstep(0.0, 1.0, r), 2.0);
-    gl_FragColor = vec4(uColor, glow * uOpacity);
+    gl_FragColor = vec4(encodeSRGB(uColor), glow * uOpacity);
   }
 `
 
@@ -121,14 +132,14 @@ const pulseVertex = `
   }
 `
 
-const pulseFragment = `
+const pulseFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   varying float vProgress;
   void main() {
     float r = length(gl_PointCoord * 2.0 - 1.0);
     if (r > 1.0) discard;
     float ring = smoothstep(0.58, 0.8, r) * (1.0 - smoothstep(0.92, 1.0, r));
-    gl_FragColor = vec4(uColor, ring * (1.0 - vProgress) * 0.55);
+    gl_FragColor = vec4(encodeSRGB(uColor), ring * (1.0 - vProgress) * 0.55);
   }
 `
 
@@ -144,7 +155,7 @@ const routeVertex = `
   }
 `
 
-const routeFragment = `
+const routeFragment = `${SRGB_ENCODE}
   uniform vec3 uBase;
   uniform vec3 uHead;
   uniform float uTime;
@@ -156,7 +167,7 @@ const routeFragment = `
     float delta = head - vParam;
     float comet = smoothstep(0.0, 0.02, delta) * (1.0 - smoothstep(0.0, 0.18, delta));
     float lit = 0.16 + 0.84 * comet;
-    gl_FragColor = vec4(mix(uBase, uHead, comet), lit * uOpacity);
+    gl_FragColor = vec4(encodeSRGB(mix(uBase, uHead, comet)), lit * uOpacity);
   }
 `
 
@@ -177,7 +188,7 @@ const railVertex = `
   }
 `
 
-const railFragment = `
+const railFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   uniform float uOpacity;
   varying float vGlow;
@@ -185,7 +196,7 @@ const railFragment = `
     float r = length(gl_PointCoord * 2.0 - 1.0);
     if (r > 1.0) discard;
     float mask = 1.0 - smoothstep(0.3, 1.0, r);
-    gl_FragColor = vec4(uColor, mask * vGlow * uOpacity);
+    gl_FragColor = vec4(encodeSRGB(uColor), mask * vGlow * uOpacity);
   }
 `
 
@@ -201,14 +212,14 @@ const dustVertex = `
   }
 `
 
-const dustFragment = `
+const dustFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   uniform float uOpacity;
   varying float vAlpha;
   void main() {
     float r = length(gl_PointCoord * 2.0 - 1.0);
     if (r > 1.0) discard;
-    gl_FragColor = vec4(uColor, (1.0 - smoothstep(0.2, 1.0, r)) * vAlpha * uOpacity);
+    gl_FragColor = vec4(encodeSRGB(uColor), (1.0 - smoothstep(0.2, 1.0, r)) * vAlpha * uOpacity);
   }
 `
 
@@ -223,14 +234,14 @@ const atmosphereVertex = `
   }
 `
 
-const atmosphereFragment = `
+const atmosphereFragment = `${SRGB_ENCODE}
   uniform vec3 uColor;
   uniform float uStrength;
   varying vec3 vNormal;
   varying vec3 vView;
   void main() {
     float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 2.6);
-    gl_FragColor = vec4(uColor, rim * uStrength);
+    gl_FragColor = vec4(encodeSRGB(uColor), rim * uStrength);
   }
 `
 
@@ -306,7 +317,7 @@ function createAtlasScene(
   const dotMaterial = new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: new THREE.Color(palette.streaming) },
-      uOpacity: { value: light ? 0.62 : 0.62 },
+      uOpacity: { value: light ? 0.9 : 0.62 },
       uPixelRatio: { value: 1 },
     },
     vertexShader: dotVertex,
@@ -487,7 +498,7 @@ function createAtlasScene(
   const routeMaterial = new THREE.ShaderMaterial({
     uniforms: {
       uBase: { value: new THREE.Color(palette.streaming) },
-      uHead: { value: new THREE.Color(light ? '#0b6156' : palette.partial) },
+      uHead: { value: new THREE.Color(light ? palette.streaming : palette.partial) },
       uTime: { value: 0 },
       uOpacity: { value: light ? 0.9 : 0.85 },
     },
@@ -962,8 +973,8 @@ function AtlasFallback() {
       // 兜底球也得跟着主题走：暗色页面上留一颗奶白球，比没有 WebGL 更显眼
       const dark = document.documentElement.classList.contains('dark')
       const glow = ctx.createRadialGradient(cx, cy, radius * 0.6, cx, cy, radius * 1.4)
-      glow.addColorStop(0, dark ? 'rgba(52, 211, 190, 0.10)' : 'rgba(11, 97, 86, 0.05)')
-      glow.addColorStop(1, dark ? 'rgba(52, 211, 190, 0)' : 'rgba(11, 97, 86, 0)')
+      glow.addColorStop(0, dark ? 'rgba(52, 211, 190, 0.10)' : 'rgba(31, 214, 185, 0.10)')
+      glow.addColorStop(1, dark ? 'rgba(52, 211, 190, 0)' : 'rgba(31, 214, 185, 0)')
       ctx.fillStyle = glow
       ctx.beginPath()
       ctx.arc(cx, cy, radius * 1.4, 0, Math.PI * 2)
@@ -989,21 +1000,21 @@ function AtlasFallback() {
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
       ctx.fill()
 
-      ctx.strokeStyle = dark ? 'rgba(120, 232, 210, 0.28)' : 'rgba(11, 97, 86, 0.25)'
+      ctx.strokeStyle = dark ? 'rgba(120, 232, 210, 0.28)' : 'rgba(31, 214, 185, 0.32)'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
       ctx.stroke()
 
       const dots = decodeInt16(ATLAS_DOTS)
-      ctx.fillStyle = dark ? 'rgba(126, 234, 214, 0.5)' : 'rgba(15, 107, 94, 0.6)'
+      ctx.fillStyle = dark ? 'rgba(126, 234, 214, 0.5)' : 'rgba(31, 214, 185, 0.62)'
       for (let i = 0; i < dots.length; i += 2) {
         const point = projectPoint(dots[i] / 10, dots[i + 1] / 10)
         if (!point.visible) continue
         ctx.fillRect(point.x, point.y, 1.1, 1.1)
       }
       const segments = decodeInt16(ATLAS_COAST)
-      ctx.strokeStyle = dark ? 'rgba(126, 234, 214, 0.26)' : 'rgba(15, 107, 94, 0.3)'
+      ctx.strokeStyle = dark ? 'rgba(126, 234, 214, 0.26)' : 'rgba(14, 156, 134, 0.34)'
       ctx.beginPath()
       for (let i = 0; i < segments.length; i += 4) {
         const a = projectPoint(segments[i] / 10, segments[i + 1] / 10)
@@ -1017,7 +1028,7 @@ function AtlasFallback() {
       CITIES.forEach((city) => {
         const point = projectPoint(city.lon, city.lat)
         if (!point.visible) return
-        ctx.fillStyle = dark ? 'rgba(140, 240, 222, 0.92)' : 'rgba(11, 97, 86, 0.9)'
+        ctx.fillStyle = dark ? 'rgba(140, 240, 222, 0.92)' : 'rgba(14, 156, 134, 0.92)'
         ctx.beginPath()
         ctx.arc(point.x, point.y, 2, 0, Math.PI * 2)
         ctx.fill()
