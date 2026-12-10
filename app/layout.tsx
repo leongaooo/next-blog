@@ -121,6 +121,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       />
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" content="#ffffff" />
+      <meta name="color-scheme" content="light dark" />
+      <meta name="supported-color-schemes" content="light dark" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-[var(--home-bg)] pl-[calc(100vw-100%)] text-[var(--home-strong)] antialiased">
         <script

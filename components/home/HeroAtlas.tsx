@@ -1035,16 +1035,25 @@ function AtlasFallback() {
       })
     }
     draw()
-    const observer = new ResizeObserver(draw)
-    observer.observe(canvas)
+    // 老内核没有 ResizeObserver，退回 window.resize，别让整个 effect 抛错后不再重绘
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(draw) : null
+    if (observer) observer.observe(canvas)
+    else window.addEventListener('resize', draw)
     const themeObserver = new MutationObserver(draw)
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['class', 'style'],
     })
+    // 系统明暗切换、页面从 bfcache 恢复时也重绘，避免兜底球停在旧主题
+    const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
+    if (media && media.addEventListener) media.addEventListener('change', draw)
+    window.addEventListener('pageshow', draw)
     return () => {
-      observer.disconnect()
+      if (observer) observer.disconnect()
+      else window.removeEventListener('resize', draw)
       themeObserver.disconnect()
+      if (media && media.removeEventListener) media.removeEventListener('change', draw)
+      window.removeEventListener('pageshow', draw)
     }
   }, [])
   return <canvas ref={ref} className="atlas-fallback" aria-hidden="true" />
