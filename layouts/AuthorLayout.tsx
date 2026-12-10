@@ -3,6 +3,7 @@ import type { Authors } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
 import IdentityLinks from '@/components/IdentityLinks'
+import { components } from '@/components/MDXComponents'
 
 interface Props {
   children: ReactNode

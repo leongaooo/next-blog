@@ -17,29 +17,38 @@ body {
 
   /* Colors */
   /* Copied from https://tailwindcss.com/docs/theme#default-theme-variable-reference */
-  --color-primary-50: oklch(0.971 0.014 343.198);
-  --color-primary-100: oklch(0.948 0.028 342.258);
-  --color-primary-200: oklch(0.899 0.061 343.231);
-  --color-primary-300: oklch(0.823 0.12 346.018);
-  --color-primary-400: oklch(0.718 0.202 349.761);
-  --color-primary-500: oklch(0.656 0.241 354.308);
-  --color-primary-600: oklch(0.592 0.249 0.584);
-  --color-primary-700: oklch(0.525 0.223 3.958);
-  --color-primary-800: oklch(0.459 0.187 3.815);
-  --color-primary-900: oklch(0.408 0.153 2.432);
-  --color-primary-950: oklch(0.284 0.109 3.907);
+  --color-primary-50: #fdf2f8;
+  --color-primary-100: #fce7f3;
+  --color-primary-200: #fccee8;
+  --color-primary-300: #fda5d5;
+  --color-primary-400: #fb64b6;
+  --color-primary-500: #f6339a;
+  --color-primary-600: #e60076;
+  --color-primary-700: #c6005c;
+  --color-primary-800: #a3004c;
+  --color-primary-900: #861043;
+  --color-primary-950: #510424;
 
-  --color-gray-50: oklch(0.985 0.002 247.839);
-  --color-gray-100: oklch(0.967 0.003 264.542);
-  --color-gray-200: oklch(0.928 0.006 264.531);
-  --color-gray-300: oklch(0.872 0.01 258.338);
-  --color-gray-400: oklch(0.707 0.022 261.325);
-  --color-gray-500: oklch(0.551 0.027 264.364);
-  --color-gray-600: oklch(0.446 0.03 256.802);
-  --color-gray-700: oklch(0.373 0.034 259.733);
-  --color-gray-800: oklch(0.278 0.033 256.848);
-  --color-gray-900: oklch(0.21 0.034 264.665);
-  --color-gray-950: oklch(0.13 0.028 261.692);
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5dc;
+  --color-gray-400: #99a1af;
+  --color-gray-500: #6a7282;
+  --color-gray-600: #4a5565;
+  --color-gray-700: #364153;
+  --color-gray-800: #1e2939;
+  --color-gray-900: #101828;
+  --color-gray-950: #030712;
+
+  /* 默认调色板里还有几个 Tailwind 自带 oklch 色（红/绿/蓝/黑白）：
+     写成 hex，老内核上 focus ring、表单与强调色才不会整条丢 */
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-green-400: #4ade80;
+  --color-blue-500: #3b82f6;
+  --color-white: #ffffff;
+  --color-black: #000000;
 
   /* 首页改版色板：仪器感青绿 + 少量暖色标记，暗色优先 */
   --color-ink-950: #0b0d10;
@@ -134,7 +143,7 @@ body {
          两个多余的反引号。 */
       padding: 0.08em 0.3em;
       border-radius: 3px;
-      background: color-mix(in oklab, var(--home-strong) 7%, transparent);
+      background: var(--a-strong-07);
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       &::before,
@@ -422,6 +431,23 @@ input:-webkit-autofill:focus {
   --home-hero: #f6f8f6;
   --home-hero-grid: rgba(15, 107, 94, 0.09);
   --home-hero-glow: rgba(47, 167, 154, 0.16);
+
+  /* 半透明色阶预先算好，不再依赖 color-mix()（Chrome 111 / iOS 16.2 起才有） */
+  --a-accent-11: rgba(15, 107, 94, 0.11);
+  --a-accent-12: rgba(15, 107, 94, 0.12);
+  --a-accent-24: rgba(15, 107, 94, 0.24);
+  --a-accent-30: rgba(15, 107, 94, 0.3);
+  --a-accent-38: rgba(15, 107, 94, 0.38);
+  --a-accent-45: rgba(15, 107, 94, 0.45);
+  --a-accent-55: rgba(15, 107, 94, 0.55);
+  --a-accent-08: rgba(15, 107, 94, 0.08);
+  --a-bg-82: rgba(255, 255, 255, 0.82);
+  --a-border-60: rgba(15, 23, 42, 0.072);
+  --a-hero-46: rgba(246, 248, 246, 0.46);
+  --a-muted-55: rgba(75, 85, 99, 0.55);
+  --a-strong-16: rgba(11, 16, 23, 0.16);
+  --a-strong-22: rgba(11, 16, 23, 0.22);
+  --a-strong-07: rgba(11, 16, 23, 0.07);
 }
 
 .dark {
@@ -443,6 +469,21 @@ input:-webkit-autofill:focus {
   --home-hero: #0a1116;
   --home-hero-grid: rgba(154, 164, 178, 0.08);
   --home-hero-glow: rgba(91, 225, 201, 0.14);
+  --a-accent-11: rgba(91, 225, 201, 0.11);
+  --a-accent-12: rgba(91, 225, 201, 0.12);
+  --a-accent-24: rgba(91, 225, 201, 0.24);
+  --a-accent-30: rgba(91, 225, 201, 0.3);
+  --a-accent-38: rgba(91, 225, 201, 0.38);
+  --a-accent-45: rgba(91, 225, 201, 0.45);
+  --a-accent-55: rgba(91, 225, 201, 0.55);
+  --a-accent-08: rgba(91, 225, 201, 0.08);
+  --a-bg-82: rgba(10, 17, 22, 0.82);
+  --a-border-60: rgba(255, 255, 255, 0.06);
+  --a-hero-46: rgba(10, 17, 22, 0.46);
+  --a-muted-55: rgba(154, 164, 178, 0.55);
+  --a-strong-16: rgba(232, 236, 241, 0.16);
+  --a-strong-22: rgba(232, 236, 241, 0.22);
+  --a-strong-07: rgba(232, 236, 241, 0.07);
 }
 
 /* ── 全站页面顶部氛围层：字形矩阵 ───────────────────────────────
@@ -512,7 +553,7 @@ input:-webkit-autofill:focus {
 }
 
 .home-hero-panel {
-  background: color-mix(in oklab, var(--home-hero) 46%, transparent);
+  background: var(--a-hero-46);
   -webkit-backdrop-filter: blur(7px) saturate(1.1);
   backdrop-filter: blur(7px) saturate(1.1);
 }
@@ -1399,12 +1440,12 @@ input:-webkit-autofill:focus {
   padding: 2px 9px;
   border-radius: 999px;
   color: var(--home-accent);
-  border: 1px solid color-mix(in srgb, var(--home-accent) 38%, transparent);
-  background: color-mix(in srgb, var(--home-accent) 8%, transparent);
+  border: 1px solid var(--a-accent-38);
+  background: var(--a-accent-08);
 }
 
 .proj-card:hover {
-  border-color: color-mix(in srgb, var(--home-accent) 55%, transparent);
+  border-color: var(--a-accent-55);
   background: var(--home-card-hover);
 }
 
@@ -2150,6 +2191,71 @@ input:-webkit-autofill:focus {
   font-size: 12.5px;
 }
 
+/* 项目清单：一件一块，名字 + 类型 + 一句说明，读起来不再是一堵粗体墙 */
+.about-projects {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-project {
+  padding: 14px 16px 15px;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: var(--home-card);
+}
+
+.about-project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-copy .about-project-name,
+.about-project-name {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--home-strong);
+  text-decoration: none;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* .about-copy a 会给所有链接加下划线，项目名在卡片里不需要 */
+.about-copy a.about-project-name {
+  border-bottom: 0;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+
+a.about-project-name:hover,
+.about-copy a.about-project-name:hover {
+  color: var(--home-accent);
+}
+
+.about-project-meta {
+  flex: 0 1 auto;
+  margin-left: auto;
+  padding-left: 14px;
+  text-align: right;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--home-subtle);
+  white-space: nowrap;
+}
+
+.about-project-desc > p {
+  margin: 7px 0 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--home-muted);
+}
+
 /* 阅读列按「中文一行 40–45 字」收窄，避免整段铺满 800px */
 .about-copy {
   max-width: 43em;
@@ -2203,25 +2309,137 @@ input:-webkit-autofill:focus {
   font-weight: 600;
 }
 
+/* 竖屏：侧栏不再挂在左边，改成一整张居中的名片；正文接在下面单独成列 */
 @media (max-width: 767px) {
+  .about-hero {
+    padding: 16px 0 15px;
+  }
+
   .about-body {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding-top: 22px;
+    gap: 18px;
+    padding: 16px 0 30px;
   }
+
   .about-side {
     position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 22px 18px 16px;
+    border: 1px solid var(--home-border);
+    border-radius: 16px;
+    background: var(--home-card);
+    text-align: center;
   }
+
   .about-avatar {
-    width: 72px;
-    height: 72px;
+    width: 82px;
+    height: 82px;
+    box-shadow:
+      0 0 0 3px var(--home-bg),
+      0 0 0 4px var(--home-border);
   }
+
+  .about-name {
+    margin: 14px 0 6px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* 两行职位在窄屏并成一行：AI Native 前端工程师 · Design Engineer */
+  .about-role-line {
+    display: inline;
+  }
+
+  .about-role-line + .about-role-line::before {
+    content: ' · ';
+    color: var(--home-subtle);
+  }
+
+  .about-org {
+    margin-top: 5px;
+  }
+
+  .about-icons {
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .about-links {
+    width: 100%;
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .about-links nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 16px;
+  }
+
+  .about-links nav > div {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .about-copy {
+    max-width: none;
+  }
+
+  /* 小节之间用一小道青绿短线起头，比整条虚线更像「章节」 */
   .about-copy h2 {
-    margin-top: 32px;
+    margin: 24px 0 10px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 19px;
   }
+
+  .about-copy h2::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 2px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+    background: var(--home-accent);
+  }
+
+  .about-copy h2:first-child {
+    margin-top: 0;
+  }
+
   .about-copy p,
   .about-copy li {
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  .about-copy p {
+    margin-bottom: 12px;
+  }
+
+  .about-projects {
+    gap: 8px;
+  }
+
+  .about-project {
+    padding: 13px 14px 14px;
+  }
+
+  .about-copy .about-project-name,
+  .about-project-name {
     font-size: 15px;
+  }
+
+  .about-project-desc > p {
+    font-size: 14.5px;
+    line-height: 1.8;
   }
 }
 
@@ -2286,7 +2504,7 @@ input:-webkit-autofill:focus {
 
 .tag-row-dots {
   flex: 1;
-  border-bottom: 1px dotted color-mix(in srgb, var(--home-muted) 55%, transparent);
+  border-bottom: 1px dotted var(--a-muted-55);
   transform: translateY(-3px);
 }
 
@@ -3095,7 +3313,7 @@ input:-webkit-autofill:focus {
 }
 
 .search-item-on {
-  background: color-mix(in srgb, var(--home-accent) 12%, transparent);
+  background: var(--a-accent-12);
 }
 
 .search-item-title {
@@ -3514,7 +3732,7 @@ input:-webkit-autofill:focus {
 
 .scroll-cue:hover {
   color: var(--home-strong);
-  border-color: color-mix(in srgb, var(--home-accent) 45%, transparent);
+  border-color: var(--a-accent-45);
 }
 
 .scroll-cue:focus-visible {
@@ -3787,12 +4005,12 @@ input:-webkit-autofill:focus {
 
 /* 选区高亮：浏览器默认蓝 #accef7 与纸面/墨色体系冲突，换成低饱和青绿。 */
 ::selection {
-  background: color-mix(in oklab, var(--home-accent) 24%, transparent);
+  background: var(--a-accent-24);
   color: inherit;
 }
 
 .dark ::selection {
-  background: color-mix(in oklab, var(--home-accent) 30%, transparent);
+  background: var(--a-accent-30);
   color: inherit;
 }
 
@@ -3914,7 +4132,7 @@ input:-webkit-autofill:focus {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid color-mix(in srgb, var(--home-strong) 16%, transparent);
+  border: 1px solid var(--a-strong-16);
   border-radius: 10px;
   background: #f7f6f1;
 }
@@ -4049,7 +4267,7 @@ input:-webkit-autofill:focus {
 .ag-palette code {
   padding: 0.1em 0.34em;
   border-radius: 4px;
-  background: color-mix(in oklab, var(--home-accent) 11%, transparent);
+  background: var(--a-accent-11);
   color: var(--home-accent);
   font-size: 0.94em;
   overflow-wrap: anywhere;
@@ -4106,7 +4324,7 @@ input:-webkit-autofill:focus {
   flex: none;
   width: 18px;
   height: 18px;
-  border: 1px solid color-mix(in srgb, var(--home-strong) 22%, transparent);
+  border: 1px solid var(--a-strong-22);
   border-radius: 3px;
 }
 
@@ -4500,10 +4718,10 @@ input:-webkit-autofill:focus {
     position: absolute;
     inset: 0 -16px;
     z-index: -1;
-    background: color-mix(in oklab, var(--home-bg) 82%, transparent);
+    background: var(--a-bg-82);
     -webkit-backdrop-filter: blur(12px) saturate(1.1);
     backdrop-filter: blur(12px) saturate(1.1);
-    border-bottom: 1px solid color-mix(in oklab, var(--home-border) 60%, transparent);
+    border-bottom: 1px solid var(--a-border-60);
   }
 
   /* 首屏：内边距与间距收紧，让标题、按钮、地球在第一屏内同框 */
@@ -4647,4 +4865,40 @@ input:-webkit-autofill:focus {
   .entry-grid .entry-cta {
     margin-top: 14px;
   }
+}
+
+/* ---------- 老内核兜底：typography 插件的 oklch 变量换成 hex ----------
+   oklch 在 Chromium < 111 / iOS < 16.2 上整条声明作废，正文标题、加粗、
+   列表点会一起退回继承色。这里把同一组变量用 hex 重写一遍，rules 不变。 */
+.prose {
+  --tw-prose-body: #364153;
+  --tw-prose-headings: #101828;
+  --tw-prose-lead: #4a5565;
+  --tw-prose-links: #101828;
+  --tw-prose-bold: #101828;
+  --tw-prose-counters: #6a7282;
+  --tw-prose-bullets: #d1d5dc;
+  --tw-prose-hr: #e5e7eb;
+  --tw-prose-quotes: #101828;
+  --tw-prose-quote-borders: #e5e7eb;
+  --tw-prose-captions: #6a7282;
+  --tw-prose-code: #101828;
+  --tw-prose-pre-code: #f3f4f6;
+  --tw-prose-pre-bg: #1e2939;
+  --tw-prose-th-borders: #d1d5dc;
+  --tw-prose-td-borders: #e5e7eb;
+  --tw-prose-invert-body: #d1d5dc;
+  --tw-prose-invert-headings: #ffffff;
+  --tw-prose-invert-lead: #99a1af;
+  --tw-prose-invert-links: #ffffff;
+  --tw-prose-invert-bold: #ffffff;
+  --tw-prose-invert-counters: #99a1af;
+  --tw-prose-invert-bullets: #4a5565;
+  --tw-prose-invert-hr: #364153;
+  --tw-prose-invert-quotes: #f3f4f6;
+  --tw-prose-invert-quote-borders: #364153;
+  --tw-prose-invert-captions: #99a1af;
+  --tw-prose-invert-code: #ffffff;
+  --tw-prose-invert-pre-code: #d1d5dc;
+  --tw-prose-invert-pre-bg: rgba(0, 0, 0, 0.5);
 }

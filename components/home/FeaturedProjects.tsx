@@ -21,8 +21,8 @@ export default function FeaturedProjects() {
                 className="shrink-0 rounded-full border px-2.5 py-1 font-mono text-xs tracking-wider"
                 style={{
                   color: 'var(--home-accent)',
-                  borderColor: 'color-mix(in srgb, var(--home-accent) 38%, transparent)',
-                  background: 'color-mix(in srgb, var(--home-accent) 8%, transparent)',
+                  borderColor: 'var(--a-accent-38)',
+                  background: 'var(--a-accent-08)',
                 }}
               >
                 {project.badge ?? (live ? 'DEMO' : 'SOON')}
