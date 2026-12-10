@@ -91,7 +91,7 @@ export default function WeChatCopy({
       </div>
       {withHint && (
         <p className={ink ? 'text-xs text-white/50' : 'text-xs text-gray-500 dark:text-gray-400'}>
-          添加时请备注「leongao.me」，我会把入口与当日口令发给你。
+          添加时请备注「leongao.me」，我会把入口与口令发给你，一小时有效。
         </p>
       )}
     </div>

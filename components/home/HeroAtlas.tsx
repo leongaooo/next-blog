@@ -959,9 +959,11 @@ function AtlasFallback() {
         return { x: cx + x * radius, y: cy - Math.cos(phi) * radius, visible: z > 0 }
       }
 
+      // 兜底球也得跟着主题走：暗色页面上留一颗奶白球，比没有 WebGL 更显眼
+      const dark = document.documentElement.classList.contains('dark')
       const glow = ctx.createRadialGradient(cx, cy, radius * 0.6, cx, cy, radius * 1.4)
-      glow.addColorStop(0, 'rgba(11, 97, 86, 0.05)')
-      glow.addColorStop(1, 'rgba(11, 97, 86, 0)')
+      glow.addColorStop(0, dark ? 'rgba(52, 211, 190, 0.10)' : 'rgba(11, 97, 86, 0.05)')
+      glow.addColorStop(1, dark ? 'rgba(52, 211, 190, 0)' : 'rgba(11, 97, 86, 0)')
       ctx.fillStyle = glow
       ctx.beginPath()
       ctx.arc(cx, cy, radius * 1.4, 0, Math.PI * 2)
@@ -975,28 +977,33 @@ function AtlasFallback() {
         cy,
         radius
       )
-      shell.addColorStop(0, 'rgba(255, 255, 255, 0.95)')
-      shell.addColorStop(1, 'rgba(238, 246, 243, 0.95)')
+      if (dark) {
+        shell.addColorStop(0, 'rgba(46, 62, 58, 0.95)')
+        shell.addColorStop(1, 'rgba(16, 26, 24, 0.95)')
+      } else {
+        shell.addColorStop(0, 'rgba(255, 255, 255, 0.95)')
+        shell.addColorStop(1, 'rgba(238, 246, 243, 0.95)')
+      }
       ctx.fillStyle = shell
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
       ctx.fill()
 
-      ctx.strokeStyle = 'rgba(11, 97, 86, 0.25)'
+      ctx.strokeStyle = dark ? 'rgba(120, 232, 210, 0.28)' : 'rgba(11, 97, 86, 0.25)'
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
       ctx.stroke()
 
       const dots = decodeInt16(ATLAS_DOTS)
-      ctx.fillStyle = 'rgba(15, 107, 94, 0.6)'
+      ctx.fillStyle = dark ? 'rgba(126, 234, 214, 0.5)' : 'rgba(15, 107, 94, 0.6)'
       for (let i = 0; i < dots.length; i += 2) {
         const point = projectPoint(dots[i] / 10, dots[i + 1] / 10)
         if (!point.visible) continue
         ctx.fillRect(point.x, point.y, 1.1, 1.1)
       }
       const segments = decodeInt16(ATLAS_COAST)
-      ctx.strokeStyle = 'rgba(15, 107, 94, 0.3)'
+      ctx.strokeStyle = dark ? 'rgba(126, 234, 214, 0.26)' : 'rgba(15, 107, 94, 0.3)'
       ctx.beginPath()
       for (let i = 0; i < segments.length; i += 4) {
         const a = projectPoint(segments[i] / 10, segments[i + 1] / 10)
@@ -1010,7 +1017,7 @@ function AtlasFallback() {
       CITIES.forEach((city) => {
         const point = projectPoint(city.lon, city.lat)
         if (!point.visible) return
-        ctx.fillStyle = 'rgba(11, 97, 86, 0.9)'
+        ctx.fillStyle = dark ? 'rgba(140, 240, 222, 0.92)' : 'rgba(11, 97, 86, 0.9)'
         ctx.beginPath()
         ctx.arc(point.x, point.y, 2, 0, Math.PI * 2)
         ctx.fill()
@@ -1019,7 +1026,15 @@ function AtlasFallback() {
     draw()
     const observer = new ResizeObserver(draw)
     observer.observe(canvas)
-    return () => observer.disconnect()
+    const themeObserver = new MutationObserver(draw)
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
+    return () => {
+      observer.disconnect()
+      themeObserver.disconnect()
+    }
   }, [])
   return <canvas ref={ref} className="atlas-fallback" aria-hidden="true" />
 }
@@ -1126,7 +1141,10 @@ export default function HeroAtlas() {
       <div className="hero2-stage">
         {(!ready || fallback) && <AtlasFallback />}
         {!fallback && ready && hinted && (
-          <span className="hero2-gesture">拖拽旋转 · 滚轮缩放 · 点城市看坐标</span>
+          <span className="hero2-gesture">
+            <span className="only-pointer">拖拽旋转 · 滚轮缩放 · 点城市看坐标</span>
+            <span className="only-touch">单指旋转 · 双指缩放</span>
+          </span>
         )}
         {!fallback && ready && (
           <button

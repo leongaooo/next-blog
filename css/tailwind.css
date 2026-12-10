@@ -4487,3 +4487,164 @@ input:-webkit-autofill:focus {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: rgba(232, 250, 246, 0.9);
 }
+
+/* ---------- 移动端整体收紧（≤767px） ---------- */
+@media (max-width: 767px) {
+  /* 页头：高度从 92 收到 64，同时保留 44 命中区，滚动时带毛玻璃底 */
+  .site-header {
+    padding-block: 10px;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 0 -16px;
+    z-index: -1;
+    background: color-mix(in oklab, var(--home-bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
+    border-bottom: 1px solid color-mix(in oklab, var(--home-border) 60%, transparent);
+  }
+
+  /* 首屏：内边距与间距收紧，让标题、按钮、地球在第一屏内同框 */
+  .home-hero-panel {
+    margin-top: 12px;
+    padding-top: 26px;
+    padding-bottom: 30px;
+  }
+
+  .hero2-layout {
+    row-gap: 22px;
+  }
+
+  .hero2-layout:has(.hero2-panel) {
+    gap: 0;
+  }
+
+  /* 画布下方那两行技术读数在手机上属于噪音，留着工具栏与说明就够 */
+  .hero2-hud,
+  .hero2-vignette {
+    display: none;
+  }
+
+  /* 16:10 在 390 宽只剩 224px 高，球体偏小；竖屏给到 4:3，画面立起来 */
+  .hero2-layout .hero2-stage {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .hero2-caption {
+    margin-top: 8px;
+  }
+
+  /* 主 CTA 撑满一行，双按钮等宽，命中高度 48 */
+  .hero2-actions,
+  .hero2-actions > div {
+    gap: 8px;
+  }
+
+  .home-hero-panel dl {
+    margin-top: 26px;
+    padding-top: 18px;
+    row-gap: 14px;
+  }
+
+  /* 区块节奏：64 → 44，避免每屏之间出现一整块空白 */
+  main .mt-16 {
+    margin-top: 44px;
+  }
+
+  main .mt-4 {
+    margin-top: 10px;
+  }
+
+  main section > .mb-5 {
+    margin-bottom: 14px;
+  }
+
+  /* 页脚：留白收紧，两行信息贴在一起 */
+  .site-footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    padding-bottom: 26px;
+  }
+
+  .site-footer-note {
+    margin-top: 10px;
+  }
+}
+
+/* 手机上标签条原来横向排到底，最后一个标签被裁半个字；
+   改成整行换行，标签不被压缩也不横向溢出 */
+@media (max-width: 767px) {
+  .blog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .blog-tag {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+}
+
+/* ---------- 移动端第二轮：设备语汇与可点区域 ---------- */
+
+/* 桌面说「滚轮」、手机说「双指」——同一块画布，提示语跟着输入方式走 */
+.only-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .only-pointer {
+    display: none;
+  }
+
+  .only-touch {
+    display: inline;
+  }
+
+  /* 触屏没有 hover 预览，点按瞬间的灰色高亮会和自家强调色打架 */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 正文里 16px 的字放在 326px 里读着偏挤；代码块吃满整宽，
+     横向可读区多出 32px，右缘渐隐仍然提示还能滑 */
+  .post-copy .code-block {
+    margin-inline: -16px;
+  }
+
+  .post-copy .code-block pre {
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .post-copy img,
+  .post-copy figure {
+    width: calc(100% + 32px);
+    max-width: none;
+    margin-inline: -16px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 入口卡片竖排后一行一张，24px 内边距会把三张卡撑成三屏；
+     收紧到 18px，留白给内容而不是给盒子 */
+  .entry-grid {
+    gap: 12px;
+  }
+
+  .entry-grid > a {
+    padding: 18px;
+  }
+
+  .entry-grid .entry-cta {
+    margin-top: 14px;
+  }
+}

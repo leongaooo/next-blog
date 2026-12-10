@@ -78,7 +78,7 @@ export default function Projects() {
         <div className="proj-foot-text">
           <p className="proj-kicker">需要看现场</p>
           <p>
-            演示都跑在我自己运维的云主机上：口令单次有效一小时，不开放公开注册。加微信说明要试哪个项目，我把入口和当日口令发你；也可以
+            演示都跑在我自己运维的云主机上：口令单次有效一小时，不开放公开注册。加微信说明要试哪个项目，我把入口和口令发你（一小时有效）；也可以
             <Link href={`mailto:${siteMetadata.email}`}>发邮件</Link>
             ，或约一次 20 分钟的代码走查。
           </p>

@@ -67,7 +67,7 @@ const projectsData: Project[] = [
   {
     title: 'obscura-ocr',
     imgAlt: '图片上传卡片经口令门形轮廓连到识别结果面板',
-    description: `PaddleOCR 工作台，自托管部署、口令制访问。演示入口与当日口令请加微信 Mintopia_ 获取。`,
+    description: `PaddleOCR 工作台，自托管部署、口令制访问。演示入口与口令请加微信 Mintopia_ 获取，口令一小时有效。`,
     demoHref: '/projects#access',
     badge: '口令',
     demoLabel: '申请口令',

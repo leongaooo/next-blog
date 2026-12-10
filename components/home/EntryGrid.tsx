@@ -10,7 +10,7 @@ type Entry = {
 
 export default function EntryGrid({ entries }: { entries: Entry[] }) {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div className="entry-grid grid grid-cols-1 gap-4 md:grid-cols-3">
       {entries.map((entry) => (
         <Link
           key={entry.href}
@@ -24,7 +24,7 @@ export default function EntryGrid({ entries }: { entries: Entry[] }) {
             </span>
           </div>
           <p className="mt-3 text-sm leading-6 text-[var(--home-subtle)]">{entry.detail}</p>
-          <span className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-[var(--home-muted)] transition-colors group-hover:text-[var(--home-accent)]">
+          <span className="entry-cta mt-5 inline-flex items-center gap-1 text-xs font-medium text-[var(--home-muted)] transition-colors group-hover:text-[var(--home-accent)]">
             查看 →
           </span>
         </Link>
