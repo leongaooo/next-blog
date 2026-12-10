@@ -4902,3 +4902,28 @@ a.about-project-name:hover,
   --tw-prose-invert-pre-code: #d1d5dc;
   --tw-prose-invert-pre-bg: rgba(0, 0, 0, 0.5);
 }
+
+/* ---------- 没有 aspect-ratio 的内核兜底（Chromium < 88 / Safari < 15） ----------
+   地球舞台和作品封面都靠 aspect-ratio 撑高度，老内核不认就会塌成 0 高，
+   整段内容跟着错位。这里用 padding-bottom 撑出同样比例。 */
+@supports not (aspect-ratio: 1 / 1) {
+  .hero2-stage {
+    height: 0;
+    padding-bottom: 62.5%; /* 16 / 10 */
+  }
+
+  .proj-media {
+    height: 0;
+    padding-bottom: 56.25%; /* 16 / 9 */
+  }
+
+  @media (max-width: 767px) {
+    .hero2-layout .hero2-stage {
+      padding-bottom: 75%; /* 4 / 3 */
+    }
+
+    .proj-card--wide .proj-media {
+      padding-bottom: 56.25%;
+    }
+  }
+}
