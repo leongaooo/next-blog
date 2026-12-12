@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>码探 CodeDigger</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iLjUiIHk9Ii41IiB3aWR0aD0iMjMiIGhlaWdodD0iMjMiIHJ4PSI2LjUiIGZpbGw9IiMwYzE3MTMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiwxMikgc2NhbGUoMS4xKSB0cmFuc2xhdGUoLTEyLC0xMikiPjxwYXRoIGQ9Ik0yLjIgMTloMTEuNCIgc3Ryb2tlPSIjM0FBMTg0IiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEzLjYgMTlxMy42IDIuOSA3LjIgMCIgc3Ryb2tlPSIjM0FBMTg0IiBzdHJva2Utd2lkdGg9IjEuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEzLjIgMTlxLjk1LTEuNiAyIDBaIiBmaWxsPSIjM0FBMTg0Ii8+PHBhdGggZD0iTTUuNCAxMy4zIDkuMiAxMy4zIDguNzUgMTkgOCAxNy4xIDcuMiAxOSA1LjkgMTlaIiBmaWxsPSIjM0REQzk3Ii8+PGNpcmNsZSBjeD0iNy4zIiBjeT0iMTEuNCIgcj0iMi4zIiBmaWxsPSIjRkZEOUE4Ii8+PHBhdGggZD0iTTQuMSA5LjI1YTMuMTUgMy4xNSAwIDAgMSA2LjMgMFpNMy44NSA5LjE1aDYuOHYxLjNoLTYuOFoiIGZpbGw9IiNGRkM5M0MiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgyNCA4LjggMTQuOCkiPjxsaW5lIHgxPSI4LjgiIHkxPSIxNC44IiB4Mj0iMTYuMiIgeTI9IjE0LjgiIHN0cm9rZT0iI0RDRThFMyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNS45IDEzLjc1IDE5LjggMTIuNTVRMjAuNzUgMTQuOCAxOS44IDE3LjA1TDE1LjkgMTUuODVaIiBmaWxsPSIjQ0RERUQ4Ii8+PHBhdGggZD0iTTE2LjggMTQuMTUgMTkuMTUgMTMuNFExOS43NSAxNC44IDE5LjE1IDE2LjJMMTYuOCAxNS40NVoiIGZpbGw9IiM4RkE4QTAiLz48L2c+PGNpcmNsZSBjeD0iOC44IiBjeT0iMTQuOCIgcj0iMS41IiBmaWxsPSIjRkZEOUE4Ii8+PC9nPjwvc3ZnPg==">
+<link rel="stylesheet" href="style.css?v=62">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+      <rect class="m-block" x=".5" y=".5" width="23" height="23" rx="6.5"/>
+      <g class="m-scale">
+      <path class="m-ground" d="M2.2 19h11.4"/>
+      <path class="m-crater" d="M13.6 19q3.6 2.9 7.2 0"/>
+      <path class="m-mound" d="M13.2 19q.95-1.6 2 0Z"/>
+      <g class="m-body">
+        <path class="m-torso" d="M5.4 13.3 9.2 13.3 8.75 19 8.0 17.1 7.2 19 5.9 19Z"/>
+                <circle class="m-face" cx="7.3" cy="11.4" r="2.3"/>
+        <path class="m-hat" d="M4.1 9.25a3.15 3.15 0 0 1 6.3 0Z"/>
+        <path class="m-hat" d="M3.85 9.15h6.8v1.3h-6.8Z"/>
+        <path class="m-hat-hi" d="M4.8 9a2.45 2.45 0 0 1 4.9 0Z"/>
+      </g>
+      <g class="m-arm">
+        <line class="m-shaft-o" x1="8.8" y1="14.8" x2="16.2" y2="14.8"/>
+        <line class="m-shaft" x1="8.8" y1="14.8" x2="16.2" y2="14.8"/>
+        <path class="m-blade" d="M15.9 13.75 19.8 12.55 Q20.75 14.8 19.8 17.05 L15.9 15.85Z"/>
+        <path class="m-blade-in" d="M16.8 14.15 19.15 13.4 Q19.75 14.8 19.15 16.2 L16.8 15.45Z"/>
+        <circle class="m-hand" cx="8.8" cy="14.8" r="1.5"/>
+      </g>
+      <g class="m-spark">
+        <circle cx="12.6" cy="16.9" r=".8" style="--dx:-1.6;--dy:-3.2"/>
+        <circle cx="15.2" cy="17.9" r=".95" style="--dx:.4;--dy:-4"/>
+        <circle cx="17.6" cy="17.2" r=".68" style="--dx:2.2;--dy:-2.6"/>
+      </g>
+      </g>
+    </svg>
+    <span class="name">码探</span>
+  </div>
+
+  <button class="repopick" id="repo-line" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="pick-dot" id="pick-dot"></span>
+    <span class="pick-name" id="repo-name">未选择仓库</span>
+    <span class="pick-rev" id="repo-rev"></span>
+    <span class="pick-caret">▾</span>
+  </button>
+
+  <button class="judge-btn" id="judge-open" type="button" title="给这个仓库出一张判定卡">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v6.1c0 4.2-2.9 7.3-7 8.7-4.1-1.4-7-4.5-7-8.7V6l7-2.8Z"/><path d="m8.9 12.2 2.2 2.2 4-4.3"/></svg>
+    <span>判定</span>
+  </button>
+
+  <div class="top-actions">
+    <a class="cards-link" href="/cards/" title="已经判过的仓库，每个五条判断">判定卡库</a>
+    <button class="icon" id="new-chat" type="button" title="新对话" aria-label="新对话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 12a8.4 8.4 0 1 1-2.46-5.94"/><path d="M20.4 3.9v5h-5"/></svg></button>
+    <button class="icon" id="map-btn" type="button" title="仓库结构" aria-label="仓库结构"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 20.6 8.1 12 12.6 3.4 8.1 12 3.6Z"/><path d="m3.8 12.5 8.2 4.1 8.2-4.1"/><path d="m3.8 16.7 8.2 4.1 8.2-4.1"/></svg></button>
+    <button class="icon" id="theme" type="button" title="切换主题" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<div class="pop" id="repopop" hidden>
+  <section class="pop-cur" id="pop-cur"></section>
+  <div class="pop-sec-title">我的仓库</div>
+  <div class="pop-list" id="pop-list"></div>
+  <form class="pop-add" id="repo-form">
+    <input id="repo-input" placeholder="owner/repo 或 GitHub 链接" autocomplete="off" spellcheck="false">
+    <button class="add" type="submit">添加</button>
+  </form>
+  <div class="pop-note">支持 JS/TS、Go、Python、Rust、Java（Maven / Gradle）。C/C++、Kotlin、Ruby、PHP、C# 能识别语言，但读不了代码——与其让你白等，不如先说清。</div>
+  <div class="pop-foot">
+    <span id="repo-quota"></span>
+    <span class="pop-err" id="repo-error"></span>
+  </div>
+</div>
+
+<main class="main" id="main">
+  <section class="stream" id="stream">
+    <div class="intro" id="intro">
+      <h1 id="intro-title">打开一个仓库，先出一份体检报告</h1>
+      <p>不用想问题。五条判断，每条都能点回代码。</p>
+      <div class="report" id="report" hidden></div>
+      <div class="jcard" id="jcard">
+        <div class="jcard-top">
+          <span class="jcard-kicker">还没选仓库</span>
+          <span class="jcard-repo" id="jcard-repo"></span>
+        </div>
+        <p class="jcard-line">选一个仓库，体检报告会自己出来。</p>
+        <ul class="jcard-spec">
+          <li><b>核心在哪</b><span>哪个文件被引用最多，该从哪读起</span></li>
+          <li><b>自述对照</b><span>README 说的，代码是否支持</span></li>
+          <li><b>能不能用</b><span>依赖、类型、维护活跃度、什么时候别选</span></li>
+        </ul>
+        <button class="jcard-go" id="jcard-go" type="button">
+          选仓库 / 出报告
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="samples" id="samples"></div>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="仓库结构">
+  <div class="drawer-head">
+    <span id="drawer-title">仓库结构</span>
+    <button class="icon small" id="map-close" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="drawer-body" id="map-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<figure class="lightbox" id="lightbox" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title">仓库结构图</span>
+    <button class="lb-dl" id="lb-view" type="button" hidden>剖面</button>
+    <button class="lb-dl" id="lb-flat" type="button" hidden>静态图</button>
+    <a class="lb-dl" id="lb-dl" download>下载 SVG</a>
+    <button class="icon small" id="lb-close" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="lb-stage"><img id="lb-img" alt="仓库结构图"><iframe id="lb-frame" class="lb-frame" title="仓库结构图" hidden></iframe></div>
+  <div class="lb-foot" id="lb-foot"></div>
+</figure>
+
+<section class="judge" id="judge" hidden aria-label="仓库判定卡">
+  <div class="judge-head">
+    <div class="judge-id">
+      <span class="judge-repo" id="judge-repo">仓库</span>
+      <span class="judge-shape" id="judge-shape"></span>
+    </div>
+    <div class="judge-acts">
+      <button class="icon small" id="judge-copy" type="button" title="复制 Markdown" aria-label="复制 Markdown">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.4H6.4A1.4 1.4 0 0 0 5 6.8v8.6"/></svg>
+      </button>
+      <button class="icon small" id="judge-close" type="button" aria-label="关闭">✕</button>
+    </div>
+  </div>
+  <div class="judge-body" id="judge-body"></div>
+  <div class="judge-foot" id="judge-foot">
+    <span class="lg"><i class="d-code"></i>代码事实</span>
+    <span class="lg"><i class="d-readme"></i>仓库自述</span>
+    <span class="lg"><i class="d-infer"></i>推断</span>
+  </div>
+</section>
+
+<form class="composer" id="composer">
+  <input id="question" placeholder="追问…（例如：改 tools/lib/ink.mjs 会影响谁）" autocomplete="off">
+  <button class="send" id="send" type="submit" disabled>追问</button>
+</form>
+
+<footer class="foot"><span id="foot-note">只读 · 不生成修改</span></footer>
+
+<script type="module" src="app.js?v=50"></script>
+</body>
+</html>

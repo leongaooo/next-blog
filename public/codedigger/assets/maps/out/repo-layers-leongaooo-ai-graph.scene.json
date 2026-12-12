@@ -1,0 +1,192 @@
+{
+  "version": 2,
+  "id": "repo-layers-leongaooo-ai-graph",
+  "grammar": "layers",
+  "seed": 20261206,
+  "canvas": {
+    "width": 1200,
+    "height": 675,
+    "viewBox": "0 0 1200 675"
+  },
+  "source": {
+    "path": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/ai-graph-compile-xmbtsw/source.txt",
+    "title": "RepoMap · leongaooo/ai-graph@b7706c6",
+    "date": "2026-12-06",
+    "sha256": "8dafc4cfc75024550b035efcae78e4911ceec70aca0d8a8b3534911331d68bd5"
+  },
+  "focus": "c-main",
+  "elements": [
+    {
+      "id": "node-eval",
+      "ref": "ent-eval",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [173, 154, 241, 520],
+      "viewElementId": "node-eval"
+    },
+    {
+      "id": "node-tools",
+      "ref": "ent-tools",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [255, 300.36, 323, 520],
+      "viewElementId": "node-tools"
+    },
+    {
+      "id": "node-schema",
+      "ref": "ent-schema",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "dashed",
+      "bbox": [345, 493.2, 413, 520],
+      "viewElementId": "node-schema"
+    },
+    {
+      "id": "node-demos",
+      "ref": "ent-demos",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [427, 363.08, 495, 520],
+      "viewElementId": "node-demos"
+    },
+    {
+      "id": "node-assets",
+      "ref": "ent-assets",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "dashed",
+      "bbox": [517, 391.23, 585, 520],
+      "viewElementId": "node-assets"
+    },
+    {
+      "id": "node-art",
+      "ref": "ent-art",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "dashed",
+      "bbox": [607, 426.93, 675, 520],
+      "viewElementId": "node-art"
+    },
+    {
+      "id": "node-showcase",
+      "ref": "ent-showcase",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "dashed",
+      "bbox": [697, 473.97, 765, 520],
+      "viewElementId": "node-showcase"
+    },
+    {
+      "id": "node-examples",
+      "ref": "ent-examples",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [787, 485.58, 855, 520],
+      "viewElementId": "node-examples"
+    },
+    {
+      "id": "node-templates",
+      "ref": "ent-templates",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [877, 509.3, 945, 520],
+      "viewElementId": "node-templates"
+    },
+    {
+      "id": "node-docs",
+      "ref": "ent-docs",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [959, 452.76, 1027, 520],
+      "viewElementId": "node-docs"
+    },
+    {
+      "id": "node-root",
+      "ref": "ent-root",
+      "kind": "node",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [1041, 441.87, 1109, 520],
+      "viewElementId": "node-root"
+    },
+    {
+      "id": "edge-demos-tools-0",
+      "ref": "r-demos-tools-0",
+      "kind": "edge",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [283, 260.36, 467, 361.08],
+      "label": "imports",
+      "viewElementId": "edge-demos-tools-0"
+    },
+    {
+      "id": "edge-eval-tools-1",
+      "ref": "r-eval-tools-1",
+      "kind": "edge",
+      "status": "supported",
+      "lineStyle": "solid",
+      "bbox": [201, 96, 295, 298.36],
+      "label": "imports",
+      "viewElementId": "edge-eval-tools-1"
+    }
+  ],
+  "bands": [
+    {
+      "id": "band-app",
+      "bbox": [173, 150, 241, 520]
+    },
+    {
+      "id": "band-core",
+      "bbox": [255, 150, 413, 520]
+    },
+    {
+      "id": "band-asset",
+      "bbox": [427, 150, 945, 520]
+    },
+    {
+      "id": "band-docs",
+      "bbox": [959, 150, 1027, 520]
+    },
+    {
+      "id": "band-other",
+      "bbox": [1041, 150, 1109, 520]
+    }
+  ],
+  "metrics": {
+    "textCount": 49,
+    "textOverflow": [],
+    "contrast": {
+      "ink": 16.21,
+      "tone": 8.55,
+      "teal": 5.91,
+      "amberText": 3.5
+    },
+    "bands": 5,
+    "nodes": 11,
+    "semanticChecks": {
+      "idUnique": true,
+      "edgeEndpoints": true,
+      "supportedEvidence": true,
+      "inferredReason": true,
+      "unknownNotSolid": true,
+      "visibleRefs": true,
+      "metricUnitsSources": true,
+      "focusClaim": true,
+      "acceptanceVisibleRefs": true,
+      "sourceSha256": true,
+      "grammarSupported": true,
+      "stateLayoutRefs": true
+    }
+  },
+  "svg": {
+    "file": "repo-layers-leongaooo-ai-graph.svg",
+    "bytes": 19138,
+    "sha1": "ef1e5b14f28b11149b2dad1da8c1ba4b5b26482f"
+  }
+}

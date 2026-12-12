@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1332" viewBox="0 0 390 1332" role="img" aria-labelledby="mobile-scene-title" xml:lang="zh-CN">
+  <title id="mobile-scene-title">leongaooo/ai-graph · eval 占全仓 54% 的行数</title>
+  <desc id="mobile-scene-desc"></desc>
+  <defs><filter id="paper-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.73" numOctaves="2" seed="173"/></filter></defs>
+    <g id="paper">
+    <rect width="390" height="2200" fill="#F7F6F1"/>
+    <rect width="390" height="1332" fill="#F7F6F1"/>
+  </g>
+  <g id="grid">
+
+  </g>
+  <g id="env">
+
+  </g>
+  <g id="subject">
+    <rect x="30" y="254" width="177.69" height="30" fill="#141A1F" opacity="0.88" data-ref="node-eval" data-status="supported" data-role="node"/>
+    <rect x="209.09" y="254" width="63.1" height="30" fill="#141A1F" opacity="0.22" data-ref="node-tools" data-status="supported" data-role="node"/>
+    <rect x="273.59" y="254" width="31.52" height="30" fill="#141A1F" opacity="0.22" data-ref="node-demos" data-status="supported" data-role="node"/>
+    <rect x="306.52" y="254" width="20.77" height="30" fill="#141A1F" opacity="0.22" data-ref="node-assets" data-status="supported" data-role="node"/>
+    <rect x="328.69" y="254" width="10.18" height="30" fill="#141A1F" opacity="0.22" data-ref="node-art" data-status="supported" data-role="node"/>
+    <rect x="340.27" y="254" width="18.33" height="30" fill="#141A1F" opacity="0.1" data-ref="band-rest" data-status="inferred" data-role="node"/>
+    <rect x="30" y="430" width="330" height="9" fill="#141A1F" opacity="0.78" data-ref="node-eval" data-status="supported" data-role="node"/>
+    <rect x="30" y="550" width="198.04" height="7" fill="#141A1F" opacity="0.38" data-ref="node-tools" data-status="supported" data-role="node"/>
+    <rect x="30" y="615.5" width="24.17" height="3.4" fill="#141A1F" opacity="0.1" data-ref="node-schema" data-status="supported" data-role="node"/>
+    <rect x="30" y="699.5" width="141.49" height="5" fill="#141A1F" opacity="0.24" data-ref="node-demos" data-status="supported" data-role="node"/>
+    <rect x="30" y="755.5" width="116.1" height="5" fill="#141A1F" opacity="0.24" data-ref="node-assets" data-status="supported" data-role="node"/>
+    <rect x="30" y="809.5" width="83.91" height="3.4" fill="#141A1F" opacity="0.15" data-ref="node-art" data-status="supported" data-role="node"/>
+    <rect x="30" y="855.5" width="41.5" height="3.4" fill="#141A1F" opacity="0.1" data-ref="node-showcase" data-status="supported" data-role="node"/>
+    <rect x="30" y="901.5" width="31.04" height="3.4" fill="#141A1F" opacity="0.1" data-ref="node-examples" data-status="supported" data-role="node"/>
+    <rect x="30" y="947.5" width="9.64" height="3.4" fill="#141A1F" opacity="0.1" data-ref="node-templates" data-status="supported" data-role="node"/>
+    <rect x="30" y="1029.5" width="60.62" height="3.4" fill="#141A1F" opacity="0.15" data-ref="node-docs" data-status="supported" data-role="node"/>
+    <rect x="30" y="1111.5" width="70.44" height="3.4" fill="#141A1F" opacity="0.15" data-ref="node-root" data-status="supported" data-role="node"/>
+  </g>
+  <g id="prop">
+    <line x1="30" y1="100" x2="360" y2="100" stroke="#8A948E" stroke-width="0.6"/>
+    <line x1="30" y1="352" x2="360" y2="352" stroke="#141A1F" stroke-width="0.8" opacity="0.5"/>
+    <line x1="30" y1="385" x2="40" y2="385" stroke="#141A1F" stroke-width="1.4" opacity="0.45"/>
+    <line x1="30" y1="479" x2="360" y2="479" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="509" x2="40" y2="509" stroke="#141A1F" stroke-width="1.4" opacity="0.45"/>
+    <line x1="30" y1="585" x2="360" y2="585" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="631" x2="360" y2="631" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="661" x2="40" y2="661" stroke="#141A1F" stroke-width="1.4" opacity="0.45"/>
+    <line x1="30" y1="723" x2="360" y2="723" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="779" x2="360" y2="779" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="825" x2="360" y2="825" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="871" x2="360" y2="871" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="917" x2="360" y2="917" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="963" x2="360" y2="963" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="993" x2="40" y2="993" stroke="#141A1F" stroke-width="1.4" opacity="0.45"/>
+    <line x1="30" y1="1045" x2="360" y2="1045" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="1075" x2="40" y2="1075" stroke="#141A1F" stroke-width="1.4" opacity="0.45"/>
+    <line x1="30" y1="1127" x2="360" y2="1127" stroke="#8A948E" stroke-width="0.5" opacity="0.55"/>
+    <line x1="30" y1="1158" x2="360" y2="1158" stroke="#141A1F" stroke-width="0.8" opacity="0.5"/>
+    <line x1="30" y1="1192" x2="30" y2="1201" stroke="#0F6B5E" stroke-width="2.2" opacity="0.85"/>
+    <line x1="30" y1="1211" x2="30" y2="1220" stroke="#0F6B5E" stroke-width="2.2" opacity="0.85"/>
+  </g>
+  <g id="type">
+    <text x="30" y="34" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="2">REPO STRUCTURE</text>
+    <text x="30" y="60" fill="#141A1F" font-family="Songti SC, Source Han Serif SC, serif" font-size="18" font-weight="600" letter-spacing="0">leongaooo/ai-graph</text>
+    <text x="30" y="80" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">206 文件 · 53.9k 行 · 11 模块</text>
+    <text x="30" y="172" fill="#141A1F" font-family="Songti SC, Source Han Serif SC, serif" font-size="74" font-weight="600" letter-spacing="0">54%</text>
+    <text x="30" y="206" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" letter-spacing="0">的代码都在 eval 里</text>
+    <text x="30" y="220" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">29.3k 行 / 68 个文件，第二名 tools 只有 20%</text>
+    <text x="35" y="271" fill="#F7F6F1" font-family="ui-monospace, Menlo, monospace" font-size="7.5" font-weight="400" letter-spacing="0">eval</text>
+    <text x="214.09" y="271" fill="#3D4A47" font-family="ui-monospace, Menlo, monospace" font-size="7.5" font-weight="400" letter-spacing="0">tools</text>
+    <text x="30" y="302" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">每一段的宽度 = 该模块占全仓行数的比例</text>
+    <text x="30" y="342" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" letter-spacing="1.2">按层看</text>
+    <text x="46" y="388" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="1.4">应用</text>
+    <text x="30" y="423" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="400" letter-spacing="0">eval</text>
+    <text x="299.45079999999996" y="423" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11.78" font-weight="400" letter-spacing="0">29.3k 行</text>
+    <text x="30" y="452" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10.64" font-weight="400" letter-spacing="0">68 文件 · 54%</text>
+    <text x="46" y="512" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="1.4">核心</text>
+    <text x="30" y="543" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="400" letter-spacing="0">tools</text>
+    <text x="312.198" y="543" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.3" font-weight="400" letter-spacing="0">10.5k 行</text>
+    <text x="30" y="570" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.4" font-weight="400" letter-spacing="0">44 文件 · 20%</text>
+    <text x="30" y="608.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">schema</text>
+    <text x="327.87" y="608.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">157 行</text>
+    <text x="30" y="631.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">1 文件 · &lt;1%</text>
+    <text x="46" y="664" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="1.4">素材</text>
+    <text x="30" y="692.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="400" letter-spacing="0">demos</text>
+    <text x="322.09" y="692.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">5382 行</text>
+    <text x="30" y="717.5" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">22 文件 · 10%</text>
+    <text x="30" y="748.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="400" letter-spacing="0">assets</text>
+    <text x="322.09" y="748.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">3624 行</text>
+    <text x="30" y="773.5" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">32 文件 · 7%</text>
+    <text x="30" y="802.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">art</text>
+    <text x="322.09" y="802.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">1893 行</text>
+    <text x="30" y="825.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">4 文件 · 4%</text>
+    <text x="30" y="848.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">showcase</text>
+    <text x="327.87" y="848.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">463 行</text>
+    <text x="30" y="871.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">7 文件 · 1%</text>
+    <text x="30" y="894.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">examples</text>
+    <text x="327.87" y="894.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">259 行</text>
+    <text x="30" y="917.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">8 文件 · &lt;1%</text>
+    <text x="30" y="940.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">templates</text>
+    <text x="333.65" y="940.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">25 行</text>
+    <text x="30" y="963.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">1 文件 · &lt;1%</text>
+    <text x="46" y="996" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="1.4">文档</text>
+    <text x="30" y="1022.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">docs</text>
+    <text x="327.87" y="1022.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">988 行</text>
+    <text x="30" y="1045.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">8 文件 · 2%</text>
+    <text x="46" y="1078" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="1.4">其他</text>
+    <text x="30" y="1104.5" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="400" letter-spacing="0">root</text>
+    <text x="322.09" y="1104.5" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="8.5" font-weight="400" letter-spacing="0">1334 行</text>
+    <text x="30" y="1127.9" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7.5" font-weight="400" letter-spacing="0">11 文件 · 2%</text>
+    <text x="30" y="1180" fill="#3D4A47" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" letter-spacing="1.2">依赖 · 2 条</text>
+    <text x="42" y="1200" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing="0">demos → tools</text>
+    <text x="42" y="1219" fill="#141A1F" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing="0">eval → tools</text>
+    <text x="30" y="1248" fill="#141A1F" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" letter-spacing="0">leongaooo/ai-graph 由 11 个模块组成：eval 体量最大</text>
+    <text x="30" y="1259.21" fill="#141A1F" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" letter-spacing="0">（68 文件 / 29277 行），依赖边集中在 demos、tools、</text>
+    <text x="30" y="1270.42" fill="#141A1F" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9.5" font-weight="400" letter-spacing="0">eval。</text>
+    <text x="30" y="1298" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7" font-weight="400" letter-spacing="0">条长按行数开方 · 模块与依赖均可回指 repomap.</text>
+    <text x="30" y="1306.26" fill="#8A948E" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="7" font-weight="400" letter-spacing="0">json</text>
+  </g>
+  <g id="texture">
+    <rect width="1200" height="675" fill="#F7F6F1" filter="url(#paper-grain)" opacity="0.032"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "spec": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/ai-graph-compile-xmbtsw/repo-layers-leongaooo-ai-graph.visual.json",
+  "source": {
+    "path": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/ai-graph-compile-xmbtsw/source.txt",
+    "expectedSha256": "8dafc4cfc75024550b035efcae78e4911ceec70aca0d8a8b3534911331d68bd5",
+    "actualSha256": "8dafc4cfc75024550b035efcae78e4911ceec70aca0d8a8b3534911331d68bd5"
+  },
+  "checks": {
+    "idUnique": true,
+    "edgeEndpoints": true,
+    "supportedEvidence": true,
+    "inferredReason": true,
+    "unknownNotSolid": true,
+    "visibleRefs": true,
+    "metricUnitsSources": true,
+    "focusClaim": true,
+    "acceptanceVisibleRefs": true,
+    "sourceSha256": true,
+    "grammarSupported": true,
+    "stateLayoutRefs": true
+  },
+  "errors": [],
+  "summary": {
+    "evidence": 14,
+    "entities": 11,
+    "relations": 2,
+    "claims": 2,
+    "metrics": 13,
+    "acceptance": 2
+  }
+}

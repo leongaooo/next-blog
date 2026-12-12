@@ -43,6 +43,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.next()
   }
 
+  // public 不做目录索引，根路径得显式补上 index.html，
+  // 这样首页是静态的，只有 /api/* 才走反代。
+  if (host === 'codedigger.leongao.me' && (url.pathname === '/' || url.pathname === '')) {
+    url.pathname = '/codedigger/index.html'
+    return NextResponse.rewrite(url)
+  }
+
   // 动态服务要保留子路径（/api/map、/style.css 都在根下），
   // 单文件静态站则任何路径都吐同一份 HTML（hash 路由由前端处理）
   url.pathname = target.endsWith('.html') ? target : `${target}${url.pathname}`

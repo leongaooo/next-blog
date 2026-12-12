@@ -14,7 +14,9 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: [],
+    // public 里放的是别的项目构建出来的成品（码探的前端、判定卡快照），
+    // 不是这个仓库的源码，别拿本仓库的 lint 规则去改它。
+    ignores: ['public/codedigger/**'],
   },
   js.configs.recommended,
   ...compat.extends(
