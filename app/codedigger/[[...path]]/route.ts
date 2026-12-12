@@ -8,7 +8,7 @@
  *
  * 2026-12-12：海外到广州的国际链路在晚高峰会间歇性握手失败（ConnectTimeout），
  * 一次失败就往前端吐空 500，用户只看到"添加失败"。这里补三件事：
- * 单次 15 秒超时、连接失败最多重试 2 次、彻底失败时返回可读 JSON。
+ * 单次 8 秒超时、连接失败最多重试 3 次、彻底失败时返回可读 JSON。
  */
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -20,8 +20,8 @@ export const maxDuration = 60
 
 const ORIGIN = 'http://154.8.178.202'
 const PREFIX = '/codedigger'
-const ATTEMPT_TIMEOUT_MS = 15000
-const MAX_RETRIES = 2
+const ATTEMPT_TIMEOUT_MS = 8000
+const MAX_RETRIES = 3
 
 const PASS_REQUEST_HEADERS = [
   'accept',
