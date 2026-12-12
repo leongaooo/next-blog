@@ -33,6 +33,15 @@ export function middleware(req: NextRequest) {
       url.pathname = `/codedigger${url.pathname}`
       return NextResponse.rewrite(url)
     }
+    // 实战记录页同理：三篇文章的索引，纯静态，不依赖源站
+    if (url.pathname === '/writing' || url.pathname === '/writing/') {
+      url.pathname = '/codedigger/writing/index.html'
+      return NextResponse.rewrite(url)
+    }
+    if (url.pathname.startsWith('/writing/')) {
+      url.pathname = `/codedigger${url.pathname}`
+      return NextResponse.rewrite(url)
+    }
   }
 
   // 子域下也可能带着原来的路径前缀（旧链接），别再加一次
