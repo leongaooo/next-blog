@@ -5,6 +5,10 @@
  * 让人在 leongao.me 域名下直接使用，不必跳到裸 IP。
  * 用 route handler 而不是 next.config 的 rewrite：需要保留尾斜杠、透传 cookie，
  * 并且让 SSE 流式响应原样往外吐，不被缓冲。
+ *
+ * 2026-12-12：海外到广州的国际链路在晚高峰会间歇性握手失败（ConnectTimeout），
+ * 一次失败就往前端吐空 500，用户只看到"添加失败"。这里补三件事：
+ * 单次 15 秒超时、连接失败最多重试 2 次、彻底失败时返回可读 JSON。
  */
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -16,6 +20,8 @@ export const maxDuration = 60
 
 const ORIGIN = 'http://154.8.178.202'
 const PREFIX = '/codedigger'
+const ATTEMPT_TIMEOUT_MS = 15000
+const MAX_RETRIES = 2
 
 const PASS_REQUEST_HEADERS = [
   'accept',
@@ -24,6 +30,8 @@ const PASS_REQUEST_HEADERS = [
   'cookie',
   'user-agent',
   'x-requested-with',
+  'x-forwarded-for',
+  'x-real-ip',
 ]
 
 // 这些由 fetch/代理层自己处理，透传反而会破坏流式与压缩
@@ -35,6 +43,8 @@ const SKIP_RESPONSE_HEADERS = [
 ]
 
 type Ctx = { params: Promise<{ path?: string[] }> }
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function forward(req: NextRequest, ctx: Ctx) {
   const { path } = await ctx.params
@@ -55,10 +65,31 @@ async function forward(req: NextRequest, ctx: Ctx) {
 
   const init: RequestInit = { method: req.method, headers, redirect: 'manual' }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
+    // 先读成 ArrayBuffer，重试时才能重放同一个 body
     init.body = await req.arrayBuffer()
   }
 
-  const upstream = await fetch(target, init)
+  let upstream: Response | undefined
+  let lastError = ''
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      upstream = await fetch(target, { ...init, signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
+      break
+    } catch (err) {
+      const cause = (err as { cause?: { code?: string; message?: string } })?.cause
+      lastError = cause?.code ?? cause?.message ?? (err as Error).message ?? 'unknown'
+      if (attempt < MAX_RETRIES) await sleep(300 * (attempt + 1))
+    }
+  }
+
+  // 连不上时明确告诉用户，而不是吐一个空 body 的 500
+  if (!upstream) {
+    return NextResponse.json(
+      { error: `源站暂时连不上（${lastError}），稍等十秒再点一次` },
+      { status: 502, headers: { 'cache-control': 'no-store' } }
+    )
+  }
 
   const outHeaders = new Headers()
   upstream.headers.forEach((value, key) => {
