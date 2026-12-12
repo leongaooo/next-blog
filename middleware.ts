@@ -21,6 +21,20 @@ export function middleware(req: NextRequest) {
 
   const url = req.nextUrl.clone()
 
+  // 判定卡是纯静态页（跑在 public 里，不碰源站）。
+  // 海外到国内源站的链路会整段断掉，内容页不该跟着一起死；
+  // 目录请求在这里补成 index.html，静态文件不必依赖函数反代。
+  if (host === 'codedigger.leongao.me') {
+    if (url.pathname === '/cards' || url.pathname === '/cards/') {
+      url.pathname = '/codedigger/cards/index.html'
+      return NextResponse.rewrite(url)
+    }
+    if (url.pathname.startsWith('/cards/')) {
+      url.pathname = `/codedigger${url.pathname}`
+      return NextResponse.rewrite(url)
+    }
+  }
+
   // 子域下也可能带着原来的路径前缀（旧链接），别再加一次
   if (
     target === '/codedigger' &&
