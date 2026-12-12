@@ -32,6 +32,7 @@ const PASS_REQUEST_HEADERS = [
   'x-requested-with',
   'x-forwarded-for',
   'x-real-ip',
+  'x-sid',
 ]
 
 // 这些由 fetch/代理层自己处理，透传反而会破坏流式与压缩
