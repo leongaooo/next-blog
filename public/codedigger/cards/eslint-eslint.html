@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eslint/eslint 值不值得读？5 条判断，每条都能回指源码 · 码探</title>
-<meta name="description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 72%（分母 107,105 行，只算代码，不含测试与文档）">
+<meta name="description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 73%（分母 105,078 行，只算代码，不含测试与文档）">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/eslint-eslint.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="码探 CodeDigger">
 <meta property="og:title" content="eslint/eslint 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 72%（分母 107,105 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 73%（分母 105,078 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/eslint-eslint.html">
 <meta property="og:image" content="https://codedigger.leongao.me/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="eslint/eslint 值不值得读？5 条判断，每条都能回指源码">
-<meta name="twitter:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 72%（分母 107,105 行，只算代码，不含测试与文档）">
+<meta name="twitter:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 73%（分母 105,078 行，只算代码，不含测试与文档）">
 <meta name="twitter:image" content="https://codedigger.leongao.me/og.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="eslint/eslint 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 72%（分母 107,105 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 lib/rules/，76,726 行。307 个文件 · 被 4 个模块引用 · 占全仓 73%（分母 105,078 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/eslint-eslint.html">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"eslint/eslint 值不值得读","about":{"@type":"SoftwareSourceCode","name":"eslint/eslint","codeRepository":"https://github.com/eslint/eslint"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
@@ -210,11 +210,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <header class="hero">
     <div class="reponame"><b>eslint/eslint</b> · 多包仓库</div>
     <h1 class="headline">eslint 值不值得读？</h1>
-    <p class="verdict">eslint/eslint 是多包仓库，主体在 lib/rules/，地基是 lib/rule-tester/rule-tester.js</p>
+    <p class="verdict">eslint/eslint 是多包仓库，主体在 lib/rules/，地基是 lib/rules/utils/ast-utils.js</p>
     <p class="about">Website Configure ESLint Rules Contribute to ESLint Report Bugs Code of Conduct X Discord Mastodon Bluesky ESLint is…</p>
     <div class="stats">
       <span class="stat"><b>1997</b> 文件</span>
-      <span class="stat"><b>107,105</b> 行代码</span>
+      <span class="stat"><b>105,078</b> 行代码</span>
       <span class="stat"><b>21</b> 模块</span>
       <span class="stat">修订 <b>85e7286</b></span>
       <span class="stat">判定于 <b>2026-12-13</b></span>
@@ -227,7 +227,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="num" aria-hidden="true">01</div>
         <div class="body">
           <h2 class="claim">主体在 lib/rules/，76,726 行</h2>
-          <p class="detail">307 个文件 · 被 4 个模块引用 · 占全仓 72%（分母 107,105 行，只算代码，不含测试与文档）</p>
+          <p class="detail">307 个文件 · 被 4 个模块引用 · 占全仓 73%（分母 105,078 行，只算代码，不含测试与文档）</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <span class="ev">lib/rules/</span>
@@ -237,74 +237,8 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">02</div>
         <div class="body">
-          <h2 class="claim">先读 lib/rule-tester/rule-tester.js：2019 行的地基</h2>
-          <p class="detail">全仓 293 处引用指向它，它一改，这些地方都要跟着动；它不在主体目录 lib/rules 里，是另一个自成一体的子系统</p>
-          <div class="meta">
-            <span class="basis">代码事实</span>
-            <a class="ev ev-go" href="https://github.com/eslint/eslint/blob/85e7286/lib/rule-tester/rule-tester.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/rule-tester/rule-tester.js ↗</a>
-          </div>
-            <details class="src">
-              <summary>看它读到的原文 · lib/rule-tester/rule-tester.js</summary>
-              <pre><code><span class="ln"> 1</span>/**
-<span class="ln"> 2</span> * @fileoverview Mocha/Jest test wrapper
-<span class="ln"> 3</span> * @author Ilya Volodin
-<span class="ln"> 4</span> */
-<span class="ln"> 5</span>&quot;use strict&quot;;
-<span class="ln"> 6</span>
-<span class="ln"> 7</span>/* globals describe, it -- Mocha globals */
-<span class="ln"> 8</span>
-<span class="ln"> 9</span>//------------------------------------------------------------------------------
-<span class="ln">10</span>// Requirements
-<span class="ln">11</span>//------------------------------------------------------------------------------
-<span class="ln">12</span>
-<span class="ln">13</span>const assert = require(&quot;node:assert&quot;),
-<span class="ln">14</span>	{ existsSync, readFileSync } = require(&quot;node:fs&quot;),
-<span class="ln">15</span>	util = require(&quot;node:util&quot;),
-<span class="ln">16</span>	path = require(&quot;node:path&quot;),
-<span class="ln">17</span>	equal = require(&quot;fast-deep-equal&quot;),
-<span class="ln">18</span>	Traverser = require(&quot;../shared/traverser&quot;),
-<span class="ln">19</span>	{ Config } = require(&quot;../config/config&quot;),
-<span class="ln">20</span>	{ Linter, SourceCodeFixer } = require(&quot;../linter&quot;),
-<span class="ln">21</span>	{ interpolate, getPlaceholderMatcher } = require(&quot;../linter/interpolate&quot;),
-<span class="ln">22</span>	stringify = require(&quot;json-stable-stringify-without-jsonify&quot;),
-<span class="ln">23</span>	{ isSerializable } = require(&quot;../shared/serialization&quot;);
-<span class="ln">24</span>
-<span class="ln">25</span>const { FlatConfigArray } = require(&quot;../config/flat-config-array&quot;);
-<span class="ln">26</span>const {
-<span class="ln">27</span>	defaultConfig,
-<span class="ln">28</span>	defaultRuleTesterConfig,
-<span class="ln">29</span>} = require(&quot;../config/default-config&quot;);
-<span class="ln">30</span></code></pre>
-            </details>
-        </div>
-      </article>
-      <article class="judge b-code">
-        <div class="num" aria-hidden="true">03</div>
-        <div class="body">
-          <h2 class="claim">2 个子包都有代码，最重的是 packages/eslint-config-eslint（542 行）</h2>
-          <p class="detail">运行环境 node ^20.19.0 || ^22.13.0 || &gt;=24 · 带类型声明 · 主要是 @eslint-community/eslint-utils / @eslint-community/regexpp / @eslint/config-array 等 30 个</p>
-          <div class="meta">
-            <span class="basis">代码事实</span>
-            <a class="ev ev-go" href="https://github.com/eslint/eslint/blob/85e7286/package.json#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">package.json ↗</a>
-          </div>
-        </div>
-      </article>
-      <article class="judge b-code">
-        <div class="num" aria-hidden="true">04</div>
-        <div class="body">
-          <h2 class="claim">27,716 star，昨天有推送</h2>
-          <p class="detail">5216 fork · 已存在 13.5 年 · 提交频率要完整 git 历史才算得出 · 最新版本 10.17.0（2 天前发布）</p>
-          <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
-          </div>
-        </div>
-      </article>
-      <article class="judge b-code">
-        <div class="num" aria-hidden="true">05</div>
-        <div class="body">
-          <h2 class="claim">改 lib/rules/utils/ast-utils.js 会连累 199 处</h2>
-          <p class="detail">3,100 行，是全仓最大的单文件；它被 199 个文件引用，动之前先看这 199 处能不能一起改</p>
+          <h2 class="claim">先读 lib/rules/utils/ast-utils.js：3100 行的地基</h2>
+          <p class="detail">全仓 199 处引用指向它，它一改，这些地方都要跟着动</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/eslint/eslint/blob/85e7286/lib/rules/utils/ast-utils.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/rules/utils/ast-utils.js ↗</a>
@@ -344,6 +278,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             </details>
         </div>
       </article>
+      <article class="judge b-code">
+        <div class="num" aria-hidden="true">03</div>
+        <div class="body">
+          <h2 class="claim">2 个子包都有代码，最重的是 packages/eslint-config-eslint（542 行）</h2>
+          <p class="detail">运行环境 node ^20.19.0 || ^22.13.0 || &gt;=24 · 带类型声明 · 主要是 @eslint-community/eslint-utils / @eslint-community/regexpp / @eslint/config-array 等 30 个</p>
+          <div class="meta">
+            <span class="basis">代码事实</span>
+            <a class="ev ev-go" href="https://github.com/eslint/eslint/blob/85e7286/package.json#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">package.json ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="judge b-code">
+        <div class="num" aria-hidden="true">04</div>
+        <div class="body">
+          <h2 class="claim">27,716 star，昨天有推送</h2>
+          <p class="detail">5216 fork · 已存在 13.5 年 · 提交频率要完整 git 历史才算得出 · 最新版本 10.17.0（2 天前发布）</p>
+          <div class="meta">
+            <span class="basis">代码事实</span>
+            <span class="ev">GitHub 元数据</span>
+          </div>
+        </div>
+      </article>
+      <article class="judge b-code">
+        <div class="num" aria-hidden="true">05</div>
+        <div class="body">
+          <h2 class="claim">改 lib/rules/utils/ast-utils.js 会连累 199 处</h2>
+          <p class="detail">3,100 行，是全仓最大的单文件；它被 199 个文件引用，动之前先看这 199 处能不能一起改</p>
+          <div class="meta">
+            <span class="basis">代码事实</span>
+            <a class="ev ev-go" href="https://github.com/eslint/eslint/blob/85e7286/lib/rules/utils/ast-utils.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/rules/utils/ast-utils.js ↗</a>
+          </div>
+        </div>
+      </article>
 
   <div class="sectitle">读完要多久 · 投入预算</div>
   <div class="route">
@@ -351,18 +318,18 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <div class="route-n">01</div>
       <div class="route-body">
         <div class="route-label">骨架</div>
-        <div class="route-path">lib/rule-tester/rule-tester.js</div>
-        <p class="route-note">全仓有 293 处引用指向它，先把这份读懂，后面几处才看得懂</p>
+        <div class="route-path">lib/rules/utils/ast-utils.js</div>
+        <p class="route-note">全仓有 199 处引用指向它，先把这份读懂，后面几处才看得懂</p>
       </div>
-      <div class="route-meta"><b>2,019</b> 行<br>约 50 分钟</div>
+      <div class="route-meta"><b>3,100</b> 行<br>约 1.3 小时</div>
     </div><div class="route-step" data-k="主线">
       <div class="route-n">02</div>
       <div class="route-body">
         <div class="route-label">主线</div>
         <div class="route-path">lib/rules/</div>
-        <p class="route-note">这一层 307 个文件、76,726 行，先啃最重的 3 份：utils/ast-utils.js（3100）、rules/indent.js（2333）、rules/no-unused-vars.js（1897）</p>
+        <p class="route-note">这一层 307 个文件、76,726 行，先啃最重的 3 份：rules/indent.js（2333）、rules/no-unused-vars.js（1897）、rules/no-extra-parens.js（1670）</p>
       </div>
-      <div class="route-meta"><b>7,330</b> 行<br>约 3.1 小时</div>
+      <div class="route-meta"><b>5,900</b> 行<br>约 2.5 小时</div>
     </div><div class="route-step" data-k="边界">
       <div class="route-n">03</div>
       <div class="route-body">
@@ -370,10 +337,10 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="route-path">其余全仓</div>
         <p class="route-note">测试、示例、类型与边角工具：不影响你回答&quot;它怎么工作&quot;，等你要改它的时候再看</p>
       </div>
-      <div class="route-meta"><b>97,756</b> 行<br>按需</div>
+      <div class="route-meta"><b>96,078</b> 行<br>按需</div>
     </div>
-    <p class="route-enough">读完前两步，9,349 行、占全仓 9%，约 3.9 小时——就够回答&quot;它怎么工作&quot;。剩下 97,756 行不影响这个答案，只在你要改它的时候才需要。</p>
-    <p class="route-foot">全仓读完 约 45 小时 · 时间按 40 行/分钟精读估算，行数是数出来的，分钟数是估的</p>
+    <p class="route-enough">读完前两步，9,000 行、占全仓 9%，约 3.8 小时——就够回答&quot;它怎么工作&quot;。剩下 96,078 行不影响这个答案，只在你要改它的时候才需要。</p>
+    <p class="route-foot">全仓读完 约 44 小时 · 时间按 40 行/分钟精读估算，行数是数出来的，分钟数是估的</p>
   </div>
 
   <div class="sectitle">边界</div><div class="unknowns">
@@ -385,12 +352,12 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <div class="sectitle">读完这张，下一步</div>
   <div class="nexts">
     <p>这几张的投入相近，顺手接着读不会打乱节奏：</p>
-    <a class="nx" href="./sveltejs-kit.html">
-      <span class="nxh">sveltejs/kit</span>
-      <span class="nxm">约 2.7 小时</span>
-    </a><a class="nx" href="./vuejs-core.html">
+    <a class="nx" href="./vuejs-core.html">
       <span class="nxh">vuejs/core</span>
       <span class="nxm">约 2.7 小时</span>
+    </a><a class="nx" href="./shadcn-ui-ui.html">
+      <span class="nxh">shadcn-ui/ui</span>
+      <span class="nxm">约 3 小时</span>
     </a><a class="nx" href="./sindresorhus-got.html">
       <span class="nxh">sindresorhus/got</span>
       <span class="nxm">约 4.1 小时</span>
