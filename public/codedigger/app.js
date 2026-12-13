@@ -274,7 +274,12 @@ function renderBrief(brief, host, intro) {
 
   const head = el('div', 'rp-head')
   head.append(el('span', 'rp-kicker', '体检报告'))
-  head.append(el('span', 'rp-repo', `${brief.repoId}@${brief.revision}`))
+  // 镜像仓库没有 .git，revision 会是 no-git：别把这个内部标记甩给访客看
+  const rev =
+    brief.revision && !/^(no-git|unknown)$/i.test(String(brief.revision))
+      ? `@${String(brief.revision).slice(0, 7)}`
+      : ''
+  head.append(el('span', 'rp-repo', `${brief.repoId}${rev}`))
   host.append(head)
   host.append(el('p', 'rp-headline', brief.headline))
   if (brief.about) host.append(el('p', 'rp-about', brief.about))
@@ -556,12 +561,12 @@ function renderCard(card, repo, followUp, agent) {
   )
   const sourceTag =
     source === 'gitcode' ? ' · 国内镜像' : source === 'gh-proxy' ? ' · 加速代理' : ''
+  const rev2 =
+    card.revision && !/^(no-git|unknown)$/i.test(String(card.revision))
+      ? `@${String(card.revision).slice(0, 7)}`
+      : ''
   head.append(
-    el(
-      'span',
-      'meta',
-      `${card.repoId}@${card.revision}${followUp ? ' · 结合上文' : ''}${sourceTag}`
-    )
+    el('span', 'meta', `${card.repoId}${rev2}${followUp ? ' · 结合上文' : ''}${sourceTag}`)
   )
   cardEl.append(head)
   // 跑完的轨迹留在卡里：这是 agent 真实做过的事，也是排查答案可信度的线索
