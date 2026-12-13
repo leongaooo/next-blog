@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>判定卡库 · 42 个仓库，每个都给五条判断 · 码探</title>
-<meta name="description" content="42 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
+<title>判定卡库 · 50 个仓库，每个都给五条判断 · 码探</title>
+<meta name="description" content="50 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/">
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
@@ -223,7 +223,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <header class="hero">
     <h1 class="headline">判定卡库</h1>
-    <p class="about">42 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
+    <p class="about">50 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
   </header>
   <div class="sectitle">对读 · 同类两个，先看哪个</div>
   <div class="duos"><a class="duo" href="./compare/expressjs-express-vs-fastify-fastify.html">
@@ -243,7 +243,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <span class="dn">Alpine<em>vs</em>jQuery</span>
     <span class="dq">体量、主体、五条判断放在一起比</span>
   </a></div>
-  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>42</b></button><button type="button" class="chip" data-k="library">库<b>17</b></button><button type="button" class="chip" data-k="monorepo">多包<b>21</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="cli">命令行<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
+  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>50</b></button><button type="button" class="chip" data-k="library">库<b>17</b></button><button type="button" class="chip" data-k="monorepo">多包<b>28</b></button><button type="button" class="chip" data-k="app">应用<b>2</b></button><button type="button" class="chip" data-k="cli">命令行<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
   <div class="sectitle">按收录顺序</div>
   <div class="list">
     <a class="row" data-shape="monorepo" data-q="vitejs/vite vitejs/vite 是多包仓库，主体在 packages/vite/，最重的是 packages/vite/src/node/plugins/css.ts" href="./vitejs-vite.html">
@@ -539,6 +539,62 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <span class="rside"><span class="rk">命令行</span><span class="rf">300 文件 · 120,913 行</span></span>
       </div>
       <div class="rh">evanw/esbuild 是命令行工具，主体在 internal/css_parser/，最重的是 scripts/end-to-end-tests.js</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="remix-run/react-router remix-run/react-router 是多包仓库，主体在 integration/，地基是 packages/react-router/lib/router/utils.ts" href="./remix-run-react-router.html">
+      <div class="rowhead">
+        <span class="rn">remix-run/<b>react-router</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">1131 文件 · 116,344 行</span></span>
+      </div>
+      <div class="rh">remix-run/react-router 是多包仓库，主体在 integration/，地基是 packages/react-router/lib/router/utils.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="tailwindlabs/headlessui tailwindlabs/headlessui 是多包仓库，主体在 packages/@headlessui-react/，最重的是 packages/@headlessui-react/src/test-utils/accessibility-assertions.ts" href="./tailwindlabs-headlessui.html">
+      <div class="rowhead">
+        <span class="rn">tailwindlabs/<b>headlessui</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">403 文件 · 40,703 行</span></span>
+      </div>
+      <div class="rh">tailwindlabs/headlessui 是多包仓库，主体在 packages/@headlessui-react/，最重的是 packages/@headlessui-react/src/test-utils/accessibility-assertions.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="vuejs/router vuejs/router 是多包仓库，主体在 packages/router/，最重的是 packages/router/src/experimental/router.ts" href="./vuejs-router.html">
+      <div class="rowhead">
+        <span class="rn">vuejs/<b>router</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">544 文件 · 29,541 行</span></span>
+      </div>
+      <div class="rh">vuejs/router 是多包仓库，主体在 packages/router/，最重的是 packages/router/src/experimental/router.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="sveltejs/kit sveltejs/kit 是多包仓库，主体在 packages/kit/，最重的是 packages/kit/src/runtime/client/client.js" href="./sveltejs-kit.html">
+      <div class="rowhead">
+        <span class="rn">sveltejs/<b>kit</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">1977 文件 · 50,644 行</span></span>
+      </div>
+      <div class="rh">sveltejs/kit 是多包仓库，主体在 packages/kit/，最重的是 packages/kit/src/runtime/client/client.js</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="unjs/nitro unjs/nitro 是多包仓库，主体在 src/，最重的是 src/presets/vercel/utils.ts" href="./unjs-nitro.html">
+      <div class="rowhead">
+        <span class="rn">unjs/<b>nitro</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">1025 文件 · 22,023 行</span></span>
+      </div>
+      <div class="rh">unjs/nitro 是多包仓库，主体在 src/，最重的是 src/presets/vercel/utils.ts</div>
+    </a>
+    <a class="row" data-shape="app" data-q="denoland/fresh denoland/fresh 是应用，主体在 packages/fresh/，最重的是 packages/fresh/src/fs_routes_test.tsx" href="./denoland-fresh.html">
+      <div class="rowhead">
+        <span class="rn">denoland/<b>fresh</b></span>
+        <span class="rside"><span class="rk">应用</span><span class="rf">516 文件 · 27,199 行</span></span>
+      </div>
+      <div class="rh">denoland/fresh 是应用，主体在 packages/fresh/，最重的是 packages/fresh/src/fs_routes_test.tsx</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="vitest-dev/vitest vitest-dev/vitest 是多包仓库，主体在 packages/browser/，最重的是 packages/expect/src/jest-expect.ts" href="./vitest-dev-vitest.html">
+      <div class="rowhead">
+        <span class="rn">vitest-dev/<b>vitest</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">2947 文件 · 41,323 行</span></span>
+      </div>
+      <div class="rh">vitest-dev/vitest 是多包仓库，主体在 packages/browser/，最重的是 packages/expect/src/jest-expect.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="mobxjs/mobx mobxjs/mobx 是多包仓库，主体在 packages/mobx/，最重的是 packages/mobx-react-plugin/src/transform.ts" href="./mobxjs-mobx.html">
+      <div class="rowhead">
+        <span class="rn">mobxjs/<b>mobx</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">286 文件 · 8,311 行</span></span>
+      </div>
+      <div class="rh">mobxjs/mobx 是多包仓库，主体在 packages/mobx/，最重的是 packages/mobx-react-plugin/src/transform.ts</div>
     </a></div>
   <div class="empty" id="none">没有匹配的仓库，换个词试试。</div>
   <div class="duos" style="margin:14px 0 22px">
@@ -549,7 +605,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </a>
   <a class="duo" href="./report.html">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 42 个仓库摆在一起看</span>
+    <span class="dn">把 50 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <a class="duo" href="./method.html">
@@ -560,7 +616,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <a class="duo" href="./report.html" style="display:none">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 42 个仓库摆在一起看</span>
+    <span class="dn">把 50 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <div class="cta">
