@@ -173,6 +173,18 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 .rf{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
 .rh{margin-top:7px;font-size:17px;font-weight:700;line-height:1.45}
 .empty{display:none;padding:26px 4px;color:var(--faint);font-size:13.5px}
+.duos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+.duo{
+  display:block;padding:15px 16px;border-radius:12px;border:1px solid var(--soft);color:inherit;
+  background:linear-gradient(140deg,rgba(61,220,151,.06),rgba(111,211,255,.03) 60%,transparent);
+  transition:border-color .2s,transform .2s;
+}
+.duo:hover{text-decoration:none;border-color:rgba(61,220,151,.45);transform:translateY(-1px)}
+.duo .dvs{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em}
+.duo .dn{font-size:15px;font-weight:700;margin:5px 0 3px;line-height:1.45}
+.duo .dn em{font-style:normal;color:var(--faint);font-weight:400;margin:0 6px}
+.duo .dq{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.duos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -186,6 +198,16 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <h1 class="headline">判定卡库</h1>
     <p class="about">18 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。</p>
   </header>
+  <div class="sectitle">对读 · 同类两个，先看哪个</div>
+  <div class="duos"><a class="duo" href="./compare/expressjs-express-vs-fastify-fastify.html">
+    <span class="dvs">并排对照</span>
+    <span class="dn">express<em>vs</em>fastify</span>
+    <span class="dq">体量、主体、五条判断放在一起比</span>
+  </a><a class="duo" href="./compare/lodash-lodash-vs-moment-moment.html">
+    <span class="dvs">并排对照</span>
+    <span class="dn">lodash<em>vs</em>moment</span>
+    <span class="dq">体量、主体、五条判断放在一起比</span>
+  </a></div>
   <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>18</b></button><button type="button" class="chip" data-k="library">库<b>10</b></button><button type="button" class="chip" data-k="monorepo">多包<b>5</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
   <div class="sectitle">按收录顺序</div>
   <div class="list">
