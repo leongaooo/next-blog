@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unocss/unocss 值不值得读？5 条判断，每条都能回指源码 · 码探</title>
-<meta name="description" content="主体在 packages-presets/，20,930 行。277 个文件 · 被 1 个模块引用 · 占全仓 48%（分母 43,579 行，只算代码，不含测试与文档）">
+<meta name="description" content="主体在 packages-presets/preset-wind4/，7,955 行。95 个文件 · 占全仓 18%（分母 43,579 行，只算代码，不含测试与文档）">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/unocss-unocss.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unocss/unocss 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 packages-presets/，20,930 行。277 个文件 · 被 1 个模块引用 · 占全仓 48%（分母 43,579 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 packages-presets/preset-wind4/，7,955 行。95 个文件 · 占全仓 18%（分母 43,579 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/unocss-unocss.html">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"unocss/unocss 值不值得读","about":{"@type":"SoftwareSourceCode","name":"unocss/unocss","codeRepository":"https://github.com/unocss/unocss"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
@@ -186,12 +186,12 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <header class="hero">
     <div class="reponame"><b>unocss/unocss</b> · 多包仓库</div>
     <h1 class="headline">unocss 值不值得读？</h1>
-    <p class="verdict">unocss/unocss 是多包仓库，主体在 packages-presets/，最重的是 packages-engine/core/src/generator.ts</p>
+    <p class="verdict">unocss/unocss 是多包仓库，主体在 packages-presets/preset-wind4/，最重的是 packages-engine/core/src/generator.ts</p>
     <p class="about">packages-presets/unocss/README.md</p>
     <div class="stats">
       <span class="stat"><b>1185</b> 文件</span>
       <span class="stat"><b>43,579</b> 行代码</span>
-      <span class="stat"><b>11</b> 模块</span>
+      <span class="stat"><b>53</b> 模块</span>
       <span class="stat">修订 <b>71a7ca5</b></span>
       <span class="stat">判定于 <b>2026-12-13</b></span>
     </div>
@@ -202,11 +202,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">01</div>
         <div class="body">
-          <h2 class="claim">主体在 packages-presets/，20,930 行</h2>
-          <p class="detail">277 个文件 · 被 1 个模块引用 · 占全仓 48%（分母 43,579 行，只算代码，不含测试与文档）</p>
+          <h2 class="claim">主体在 packages-presets/preset-wind4/，7,955 行</h2>
+          <p class="detail">95 个文件 · 占全仓 18%（分母 43,579 行，只算代码，不含测试与文档）</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">packages-presets/</span>
+            <span class="ev">packages-presets/preset-wind4/</span>
           </div>
         </div>
       </article>
@@ -257,7 +257,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">03</div>
         <div class="body">
-          <h2 class="claim">多包仓库，按子包取用，别整仓引入</h2>
+          <h2 class="claim">根包是 private 壳；43 个子包里 42 个对外发布，最大的是 @unocss/preset-wind4</h2>
           <p class="detail">带 prepare: tsx scripts/prepare.ts 安装期脚本 · 运行环境 node &gt;=24</p>
           <div class="meta">
             <span class="basis">代码事实</span>
@@ -302,10 +302,10 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <div class="route-n">02</div>
       <div class="route-body">
         <div class="route-label">主线</div>
-        <div class="route-path">packages-presets/</div>
-        <p class="route-note">这一层 277 个文件、20,930 行，先啃最重的 3 份：src/constants.ts（1287）、src/pseudo.ts（455）、utils/utilities.ts（440）</p>
+        <div class="route-path">packages-presets/preset-wind4/</div>
+        <p class="route-note">这一层 95 个文件、7,955 行，先啃最重的 3 份：utils/utilities.ts（440）、preflights/reset.ts（428）、rules/typography.ts（399）</p>
       </div>
-      <div class="route-meta"><b>2,182</b> 行<br>约 55 分钟</div>
+      <div class="route-meta"><b>1,267</b> 行<br>约 30 分钟</div>
     </div><div class="route-step" data-k="边界">
       <div class="route-n">03</div>
       <div class="route-body">
@@ -313,9 +313,9 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="route-path">其余全仓</div>
         <p class="route-note">测试、示例、类型与边角工具：不影响你回答&quot;它怎么工作&quot;，等你要改它的时候再看</p>
       </div>
-      <div class="route-meta"><b>38,397</b> 行<br>按需</div>
+      <div class="route-meta"><b>39,312</b> 行<br>按需</div>
     </div>
-    <p class="route-enough">读完前两步，5,182 行、占全仓 12%，约 2.2 小时——就够回答&quot;它怎么工作&quot;。剩下 38,397 行不影响这个答案，只在你要改它的时候才需要。</p>
+    <p class="route-enough">读完前两步，4,267 行、占全仓 10%，约 1.8 小时——就够回答&quot;它怎么工作&quot;。剩下 39,312 行不影响这个答案，只在你要改它的时候才需要。</p>
     <p class="route-foot">全仓读完 约 18 小时 · 时间按 40 行/分钟精读估算，行数是数出来的，分钟数是估的</p>
   </div>
 
