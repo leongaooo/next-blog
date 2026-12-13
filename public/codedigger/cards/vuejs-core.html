@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">packages/runtime-core/src/component.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/runtime-core/src/component.ts</summary>
+              <pre><code><span class="ln"> 1</span>import { type VNode, type VNodeChild, isVNode } from &#39;./vnode&#39;
+<span class="ln"> 2</span>import {
+<span class="ln"> 3</span>  EffectScope,
+<span class="ln"> 4</span>  type ReactiveEffect,
+<span class="ln"> 5</span>  TrackOpTypes,
+<span class="ln"> 6</span>  isRef,
+<span class="ln"> 7</span>  markRaw,
+<span class="ln"> 8</span>  pauseTracking,
+<span class="ln"> 9</span>  proxyRefs,
+<span class="ln">10</span>  resetTracking,
+<span class="ln">11</span>  shallowReadonly,
+<span class="ln">12</span>  track,
+<span class="ln">13</span>} from &#39;@vue/reactivity&#39;
+<span class="ln">14</span>import {
+<span class="ln">15</span>  type ComponentPublicInstance,
+<span class="ln">16</span>  type ComponentPublicInstanceConstructor,
+<span class="ln">17</span>  PublicInstanceProxyHandlers,
+<span class="ln">18</span>  RuntimeCompiledPublicInstanceProxyHandlers,
+<span class="ln">19</span>  createDevRenderContext,
+<span class="ln">20</span>  exposePropsOnRenderContext,
+<span class="ln">21</span>  exposeSetupStateOnRenderContext,
+<span class="ln">22</span>  publicPropertiesMap,
+<span class="ln">23</span>} from &#39;./componentPublicInstance&#39;
+<span class="ln">24</span>import {
+<span class="ln">25</span>  type ComponentPropsOptions,
+<span class="ln">26</span>  type NormalizedPropsOptions,
+<span class="ln">27</span>  initProps,
+<span class="ln">28</span>  normalizePropsOptions,
+<span class="ln">29</span>} from &#39;./componentProps&#39;
+<span class="ln">30</span>import {</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -214,6 +256,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">packages/runtime-core/src/renderer.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/runtime-core/src/renderer.ts</summary>
+              <pre><code><span class="ln"> 1</span>import {
+<span class="ln"> 2</span>  Comment,
+<span class="ln"> 3</span>  Fragment,
+<span class="ln"> 4</span>  Static,
+<span class="ln"> 5</span>  Text,
+<span class="ln"> 6</span>  type VNode,
+<span class="ln"> 7</span>  type VNodeArrayChildren,
+<span class="ln"> 8</span>  type VNodeHook,
+<span class="ln"> 9</span>  type VNodeProps,
+<span class="ln">10</span>  cloneIfMounted,
+<span class="ln">11</span>  createVNode,
+<span class="ln">12</span>  invokeVNodeHook,
+<span class="ln">13</span>  isSameVNodeType,
+<span class="ln">14</span>  normalizeVNode,
+<span class="ln">15</span>} from &#39;./vnode&#39;
+<span class="ln">16</span>import {
+<span class="ln">17</span>  type ComponentInternalInstance,
+<span class="ln">18</span>  type ComponentOptions,
+<span class="ln">19</span>  type Data,
+<span class="ln">20</span>  type LifecycleHook,
+<span class="ln">21</span>  createComponentInstance,
+<span class="ln">22</span>  getNextUid,
+<span class="ln">23</span>  setupComponent,
+<span class="ln">24</span>} from &#39;./component&#39;
+<span class="ln">25</span>import {
+<span class="ln">26</span>  filterSingleRoot,
+<span class="ln">27</span>  renderComponentRoot,
+<span class="ln">28</span>  shouldUpdateComponent,
+<span class="ln">29</span>  updateHOCHostEl,
+<span class="ln">30</span>} from &#39;./componentRenderUtils&#39;</code></pre>
+            </details>
         </div>
       </article>
 

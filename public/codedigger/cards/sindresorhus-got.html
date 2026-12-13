@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">source/core/options.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · source/core/options.ts</summary>
+              <pre><code><span class="ln"> 1</span>import {
+<span class="ln"> 2</span>	promisify,
+<span class="ln"> 3</span>	inspect,
+<span class="ln"> 4</span>	isDeepStrictEqual,
+<span class="ln"> 5</span>	type InspectOptions,
+<span class="ln"> 6</span>} from &#39;node:util&#39;;
+<span class="ln"> 7</span>import {checkServerIdentity, type SecureContextOptions, type DetailedPeerCertificate} from &#39;node:tls&#39;;
+<span class="ln"> 8</span>// DO NOT use destructuring for `https.request` and `http.request` as it&#39;s not compatible with `nock`.
+<span class="ln"> 9</span>import https, {
+<span class="ln">10</span>	type RequestOptions as HttpsRequestOptions,
+<span class="ln">11</span>	type Agent as HttpsAgent,
+<span class="ln">12</span>} from &#39;node:https&#39;;
+<span class="ln">13</span>import http, {
+<span class="ln">14</span>	type Agent as HttpAgent,
+<span class="ln">15</span>	type ClientRequest,
+<span class="ln">16</span>} from &#39;node:http&#39;;
+<span class="ln">17</span>import type {Readable} from &#39;node:stream&#39;;
+<span class="ln">18</span>import {isIP, type Socket, type LookupFunction} from &#39;node:net&#39;;
+<span class="ln">19</span>import type {ClientHttp2Session} from &#39;node:http2&#39;;
+<span class="ln">20</span>import is, {assert} from &#39;@sindresorhus/is&#39;;
+<span class="ln">21</span>import lowercaseKeys from &#39;lowercase-keys&#39;;
+<span class="ln">22</span>import type {KeyvStoreAdapter} from &#39;keyv&#39;;
+<span class="ln">23</span>import type KeyvType from &#39;keyv&#39;;
+<span class="ln">24</span>import type ResponseLike from &#39;responselike&#39;;
+<span class="ln">25</span>import type {LiteralUnion} from &#39;type-fest&#39;;
+<span class="ln">26</span>import type {RequestPromise} from &#39;../as-promise/types.js&#39;;
+<span class="ln">27</span>import type {IncomingMessageWithTimings} from &#39;./utils/timer.js&#39;;
+<span class="ln">28</span>import parseLinkHeader from &#39;./parse-link-header.js&#39;;
+<span class="ln">29</span>import {decodeUint8Array, type PlainResponse, type Response} from &#39;./response.js&#39;;
+<span class="ln">30</span>import {normalizeError, type RequestError} from &#39;./errors.js&#39;;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

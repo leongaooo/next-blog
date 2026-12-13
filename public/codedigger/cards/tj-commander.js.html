@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">lib/command.js</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/command.js</summary>
+              <pre><code><span class="ln"> 1</span>import { EventEmitter } from &#39;node:events&#39;;
+<span class="ln"> 2</span>import childProcess from &#39;node:child_process&#39;;
+<span class="ln"> 3</span>import path from &#39;node:path&#39;;
+<span class="ln"> 4</span>import fs from &#39;node:fs&#39;;
+<span class="ln"> 5</span>import process from &#39;node:process&#39;;
+<span class="ln"> 6</span>import { stripVTControlCharacters } from &#39;node:util&#39;;
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>import { Argument, humanReadableArgName } from &#39;./argument.js&#39;;
+<span class="ln"> 9</span>import { CommanderError } from &#39;./error.js&#39;;
+<span class="ln">10</span>import { Help } from &#39;./help.js&#39;;
+<span class="ln">11</span>import { Option, DualOptions } from &#39;./option.js&#39;;
+<span class="ln">12</span>import { suggestSimilar } from &#39;./suggestSimilar.js&#39;;
+<span class="ln">13</span>
+<span class="ln">14</span>export class Command extends EventEmitter {
+<span class="ln">15</span>  /**
+<span class="ln">16</span>   * Initialize a new `Command`.
+<span class="ln">17</span>   *
+<span class="ln">18</span>   * @param {string} [name]
+<span class="ln">19</span>   */
+<span class="ln">20</span>
+<span class="ln">21</span>  constructor(name) {
+<span class="ln">22</span>    super();
+<span class="ln">23</span>    /** @type {Command[]} */
+<span class="ln">24</span>    this.commands = [];
+<span class="ln">25</span>    /** @type {Option[]} */
+<span class="ln">26</span>    this.options = [];
+<span class="ln">27</span>    this.parent = null;
+<span class="ln">28</span>    this._allowUnknownOption = false;
+<span class="ln">29</span>    this._allowExcessArguments = false;
+<span class="ln">30</span>    /** @type {Argument[]} */</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

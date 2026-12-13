@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">packages/vite/src/node/plugins/css.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/vite/src/node/plugins/css.ts</summary>
+              <pre><code><span class="ln"> 1</span>import fs from &#39;node:fs&#39;
+<span class="ln"> 2</span>import fsp from &#39;node:fs/promises&#39;
+<span class="ln"> 3</span>import path from &#39;node:path&#39;
+<span class="ln"> 4</span>import { fileURLToPath, pathToFileURL } from &#39;node:url&#39;
+<span class="ln"> 5</span>import type { RawSourceMap } from &#39;@jridgewell/remapping&#39;
+<span class="ln"> 6</span>import { dataToEsm } from &#39;@rollup/pluginutils&#39;
+<span class="ln"> 7</span>import { WorkerWithFallback } from &#39;artichokie&#39;
+<span class="ln"> 8</span>import type Less from &#39;less&#39;
+<span class="ln"> 9</span>import type {
+<span class="ln">10</span>  TransformAttributeResult as LightningCssTransformAttributeResult,
+<span class="ln">11</span>  TransformResult as LightningCssTransformResult,
+<span class="ln">12</span>} from &#39;lightningcss&#39;
+<span class="ln">13</span>import MagicString from &#39;magic-string&#39;
+<span class="ln">14</span>import colors from &#39;picocolors&#39;
+<span class="ln">15</span>import type * as PostCSS from &#39;postcss&#39;
+<span class="ln">16</span>import postcssrc from &#39;postcss-load-config&#39;
+<span class="ln">17</span>import type {
+<span class="ln">18</span>  ExistingRawSourceMap,
+<span class="ln">19</span>  InternalModuleFormat,
+<span class="ln">20</span>  MinimalPluginContext,
+<span class="ln">21</span>  OutputAsset,
+<span class="ln">22</span>  OutputChunk,
+<span class="ln">23</span>  RenderedChunk,
+<span class="ln">24</span>  RenderedModule,
+<span class="ln">25</span>  RollupError,
+<span class="ln">26</span>  SourceMapInput,
+<span class="ln">27</span>} from &#39;rolldown&#39;
+<span class="ln">28</span>import type Sass from &#39;sass&#39;
+<span class="ln">29</span>import type Stylus from &#39;stylus&#39;
+<span class="ln">30</span>import { globSync } from &#39;tinyglobby&#39;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

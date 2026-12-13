@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">packages/tailwindcss/src/utilities.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/tailwindcss/src/utilities.ts</summary>
+              <pre><code><span class="ln"> 1</span>import {
+<span class="ln"> 2</span>  atRoot,
+<span class="ln"> 3</span>  atRule,
+<span class="ln"> 4</span>  cloneAstNode,
+<span class="ln"> 5</span>  decl,
+<span class="ln"> 6</span>  rule,
+<span class="ln"> 7</span>  styleRule,
+<span class="ln"> 8</span>  type AstNode,
+<span class="ln"> 9</span>  type AtRule,
+<span class="ln">10</span>  type Declaration,
+<span class="ln">11</span>  type Rule,
+<span class="ln">12</span>} from &#39;./ast&#39;
+<span class="ln">13</span>import type { Candidate, CandidateModifier, NamedUtilityValue } from &#39;./candidate&#39;
+<span class="ln">14</span>import type { DesignSystem } from &#39;./design-system&#39;
+<span class="ln">15</span>import type { Theme, ThemeKey } from &#39;./theme&#39;
+<span class="ln">16</span>import { compareBreakpoints } from &#39;./utils/compare-breakpoints&#39;
+<span class="ln">17</span>import { DefaultMap } from &#39;./utils/default-map&#39;
+<span class="ln">18</span>import { dimensions } from &#39;./utils/dimensions&#39;
+<span class="ln">19</span>import { unescape } from &#39;./utils/escape&#39;
+<span class="ln">20</span>import {
+<span class="ln">21</span>  inferDataType,
+<span class="ln">22</span>  isLength,
+<span class="ln">23</span>  isPositiveInteger,
+<span class="ln">24</span>  isStrictPositiveInteger,
+<span class="ln">25</span>  isValidOpacityValue,
+<span class="ln">26</span>  isValidSpacingMultiplier,
+<span class="ln">27</span>} from &#39;./utils/infer-data-type&#39;
+<span class="ln">28</span>import { addWhitespaceAroundMathOperators } from &#39;./utils/math-operators&#39;
+<span class="ln">29</span>import { replaceShadowColors } from &#39;./utils/replace-shadow-colors&#39;
+<span class="ln">30</span>import { segment } from &#39;./utils/segment&#39;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">lib/utils.js</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/utils.js</summary>
+              <pre><code><span class="ln"> 1</span>/*!
+<span class="ln"> 2</span> * express
+<span class="ln"> 3</span> * Copyright(c) 2009-2013 TJ Holowaychuk
+<span class="ln"> 4</span> * Copyright(c) 2014-2015 Douglas Christopher Wilson
+<span class="ln"> 5</span> * MIT Licensed
+<span class="ln"> 6</span> */
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>&#39;use strict&#39;;
+<span class="ln"> 9</span>
+<span class="ln">10</span>/**
+<span class="ln">11</span> * Module dependencies.
+<span class="ln">12</span> * @api private
+<span class="ln">13</span> */
+<span class="ln">14</span>
+<span class="ln">15</span>var { METHODS } = require(&#39;node:http&#39;);
+<span class="ln">16</span>var contentType = require(&#39;content-type&#39;);
+<span class="ln">17</span>var etag = require(&#39;etag&#39;);
+<span class="ln">18</span>var mime = require(&#39;mime-types&#39;)
+<span class="ln">19</span>var proxyaddr = require(&#39;proxy-addr&#39;);
+<span class="ln">20</span>var qs = require(&#39;qs&#39;);
+<span class="ln">21</span>var querystring = require(&#39;node:querystring&#39;);
+<span class="ln">22</span>const { Buffer } = require(&#39;node:buffer&#39;);
+<span class="ln">23</span>
+<span class="ln">24</span>
+<span class="ln">25</span>/**
+<span class="ln">26</span> * A list of lowercased HTTP methods that are supported by Node.js.
+<span class="ln">27</span> * @api private
+<span class="ln">28</span> */
+<span class="ln">29</span>exports.methods = METHODS.map((method) =&gt; method.toLowerCase());
+<span class="ln">30</span></code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -214,6 +256,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">lib/response.js</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/response.js</summary>
+              <pre><code><span class="ln"> 1</span>/*!
+<span class="ln"> 2</span> * express
+<span class="ln"> 3</span> * Copyright(c) 2009-2013 TJ Holowaychuk
+<span class="ln"> 4</span> * Copyright(c) 2014-2015 Douglas Christopher Wilson
+<span class="ln"> 5</span> * MIT Licensed
+<span class="ln"> 6</span> */
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>&#39;use strict&#39;;
+<span class="ln"> 9</span>
+<span class="ln">10</span>/**
+<span class="ln">11</span> * Module dependencies.
+<span class="ln">12</span> * @private
+<span class="ln">13</span> */
+<span class="ln">14</span>
+<span class="ln">15</span>var contentDisposition = require(&#39;content-disposition&#39;);
+<span class="ln">16</span>var createError = require(&#39;http-errors&#39;)
+<span class="ln">17</span>var deprecate = require(&#39;depd&#39;)(&#39;express&#39;);
+<span class="ln">18</span>var encodeUrl = require(&#39;encodeurl&#39;);
+<span class="ln">19</span>var escapeHtml = require(&#39;escape-html&#39;);
+<span class="ln">20</span>var http = require(&#39;node:http&#39;);
+<span class="ln">21</span>var onFinished = require(&#39;on-finished&#39;);
+<span class="ln">22</span>var mime = require(&#39;mime-types&#39;)
+<span class="ln">23</span>var path = require(&#39;node:path&#39;);
+<span class="ln">24</span>var pathIsAbsolute = require(&#39;node:path&#39;).isAbsolute;
+<span class="ln">25</span>var statuses = require(&#39;statuses&#39;)
+<span class="ln">26</span>var sign = require(&#39;cookie-signature&#39;).sign;
+<span class="ln">27</span>var normalizeType = require(&#39;./utils&#39;).normalizeType;
+<span class="ln">28</span>var normalizeTypes = require(&#39;./utils&#39;).normalizeTypes;
+<span class="ln">29</span>var setCharset = require(&#39;./utils&#39;).setCharset;
+<span class="ln">30</span>var cookie = require(&#39;cookie&#39;);</code></pre>
+            </details>
         </div>
       </article>
 

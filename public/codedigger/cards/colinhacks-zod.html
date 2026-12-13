@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">packages/zod/src/v4/core/schemas.ts</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/zod/src/v4/core/schemas.ts</summary>
+              <pre><code><span class="ln"> 1</span>import * as checks from &quot;./checks.js&quot;;
+<span class="ln"> 2</span>import type { $ZodNumberFormats } from &quot;./checks.js&quot;;
+<span class="ln"> 3</span>import type { $ZodBigIntFormats } from &quot;./checks.js&quot;;
+<span class="ln"> 4</span>import * as core from &quot;./core.js&quot;;
+<span class="ln"> 5</span>import { Doc } from &quot;./doc.js&quot;;
+<span class="ln"> 6</span>import type * as errors from &quot;./errors.js&quot;;
+<span class="ln"> 7</span>import type * as JSONSchema from &quot;./json-schema.js&quot;;
+<span class="ln"> 8</span>import { parse, parseAsync } from &quot;./parse.js&quot;;
+<span class="ln"> 9</span>import * as regexes from &quot;./regexes.js&quot;;
+<span class="ln">10</span>import type { StandardSchemaV1 } from &quot;./standard-schema.js&quot;;
+<span class="ln">11</span>import type { ProcessParams, ToJSONSchemaContext } from &quot;./to-json-schema.js&quot;;
+<span class="ln">12</span>import * as util from &quot;./util.js&quot;;
+<span class="ln">13</span>import { version } from &quot;./versions.js&quot;;
+<span class="ln">14</span>
+<span class="ln">15</span>/////////////////////////////   PARSE   //////////////////////////////
+<span class="ln">16</span>
+<span class="ln">17</span>export interface ParseContext&lt;T extends errors.$ZodIssueBase = never&gt; {
+<span class="ln">18</span>  /** Customize error messages. */
+<span class="ln">19</span>  readonly error?: errors.$ZodErrorMap&lt;T&gt;;
+<span class="ln">20</span>  /** Include the `input` field in issue objects. Default `false`. */
+<span class="ln">21</span>  readonly reportInput?: boolean;
+<span class="ln">22</span>  /** Skip eval-based fast path. Default `false`. */
+<span class="ln">23</span>  readonly jitless?: boolean;
+<span class="ln">24</span>  /** Abort validation after the first error. Default `false`. */
+<span class="ln">25</span>  // readonly abortEarly?: boolean;
+<span class="ln">26</span>}
+<span class="ln">27</span>
+<span class="ln">28</span>/** @internal */
+<span class="ln">29</span>export interface ParseContextInternal&lt;T extends errors.$ZodIssueBase = never&gt; extends ParseContext&lt;T&gt; {
+<span class="ln">30</span>  readonly async?: boolean | undefined;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

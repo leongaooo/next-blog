@@ -91,6 +91,15 @@ h1.headline{
 .claim{margin:0;font-size:clamp(18px,3.7vw,23px);line-height:1.45;font-weight:700;color:var(--text)}
 .detail{margin:8px 0 0;color:var(--muted);font-size:14.5px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.src{margin-top:12px;border:1px solid var(--soft);border-radius:9px;background:rgba(0,0,0,.26);overflow:hidden}
+.src summary{cursor:pointer;list-style:none;padding:9px 13px;font-family:var(--mono);font-size:12px;color:var(--faint);transition:color .18s}
+.src summary::-webkit-details-marker{display:none}
+.src summary::before{content:"▸  ";color:#7ce7c1}
+.src[open] summary::before{content:"▾  "}
+.src summary:hover{color:var(--text)}
+.src pre{margin:0;padding:0 13px 13px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.66;color:#b9c6c1}
+.src pre code{font-family:inherit}
+.src .ln{display:inline-block;width:2.2em;margin-right:9px;text-align:right;color:rgba(255,255,255,.2);user-select:none}
 .basis{
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   padding:2px 7px;border-radius:5px;border:1px solid currentColor;opacity:.9;
@@ -181,6 +190,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <span class="ev">index.js</span>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · index.js</summary>
+              <pre><code><span class="ln"> 1</span>import escapeStringRegexp from &#39;escape-string-regexp&#39;;
+<span class="ln"> 2</span>import transliterate from &#39;@sindresorhus/transliterate&#39;;
+<span class="ln"> 3</span>import builtinOverridableReplacements from &#39;./overridable-replacements.js&#39;;
+<span class="ln"> 4</span>
+<span class="ln"> 5</span>// A combining mark belongs to the character before it, so each letter or digit is matched together with its marks. This keeps decomposed (NFD) text in one piece. Titlecase letters (`ǅ`, `ᾼ`) count as uppercase.
+<span class="ln"> 6</span>const uppercase = String.raw`[\p{Titlecase_Letter}\p{Uppercase_Letter}]\p{Mark}*`;
+<span class="ln"> 7</span>const lowercaseOrDigit = String.raw`[\p{Decimal_Number}\p{Lowercase_Letter}]\p{Mark}*`;
+<span class="ln"> 8</span>
+<span class="ln"> 9</span>// Each pattern captures the least leading context it needs, as a greedy quantifier there causes quadratic backtracking on long runs of the same character class.
+<span class="ln">10</span>const separateAcronymFromDigits = new RegExp(String.raw`(?&lt;acronym&gt;(?:${uppercase}){2})(?&lt;digits&gt;\p{Decimal_Number}+)`, &#39;gv&#39;);
+<span class="ln">11</span>const separateWordFromUppercase = new RegExp(`(?&lt;word&gt;${lowercaseOrDigit})(?&lt;uppercase&gt;${uppercase})`, &#39;gv&#39;);
+<span class="ln">12</span>const separateAcronymFromWord = new RegExp(String.raw`(?&lt;acronymHead&gt;${uppercase})(?&lt;rest&gt;${uppercase}(?!s(?!\p{Mark}*\p{Lowercase_Letter}))(?:${lowercaseOrDigit})+)`, &#39;gv&#39;);
+<span class="ln">13</span>
+<span class="ln">14</span>const decamelize = string =&gt; string
+<span class="ln">15</span>	// Separate capitalized words.
+<span class="ln">16</span>	// `FOO360` → `FOO 360`
+<span class="ln">17</span>	.replaceAll(separateAcronymFromDigits, &#39;$&lt;acronym&gt; $&lt;digits&gt;&#39;)
+<span class="ln">18</span>	// `foo360BAR` → `foo360 BAR`, `fooBar` → `foo Bar`
+<span class="ln">19</span>	.replaceAll(separateWordFromUppercase, &#39;$&lt;word&gt; $&lt;uppercase&gt;&#39;)
+<span class="ln">20</span>	// `APISection` → `API Section`. A lowercase `s` right after the acronym is a plural marker rather than the start of a new word, unless another lowercase letter follows it, so `APIs` is left alone while `APIUsage` is still separated.
+<span class="ln">21</span>	.replaceAll(separateAcronymFromWord, &#39;$&lt;acronymHead&gt; $&lt;rest&gt;&#39;);
+<span class="ln">22</span>
+<span class="ln">23</span>const normalize = string =&gt; {
+<span class="ln">24</span>	// Match transliterate&#39;s guard, as long combining-mark sequences can make native normalization take quadratic time.
+<span class="ln">25</span>	if (/\p{Mark}{101}/v.test(string)) {
+<span class="ln">26</span>		throw new RangeError(&#39;Cannot normalize more than 100 consecutive combining marks&#39;);
+<span class="ln">27</span>	}
+<span class="ln">28</span>
+<span class="ln">29</span>	return string.normalize();
+<span class="ln">30</span>};</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
