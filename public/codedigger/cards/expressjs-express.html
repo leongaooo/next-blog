@@ -109,6 +109,8 @@ h1.headline{
   background:var(--panel);border:1px solid var(--soft);border-radius:5px;padding:2px 7px;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+a.ev{text-decoration:none;transition:color .18s,border-color .18s}
+a.ev:hover{color:#7ce7c1;border-color:rgba(124,231,193,.4)}
 
 /* "这里我不知道"：整页最该被相信的部分，所以给它最克制的样子 */
 .unknowns{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.012)}
@@ -188,7 +190,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">全仓 12 处引用指向它，它一改，这些地方都要跟着动</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">lib/utils.js</span>
+            <a class="ev ev-go" href="https://github.com/expressjs/express/blob/a419aa7/lib/utils.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/utils.js ↗</a>
           </div>
             <details class="src">
               <summary>看它读到的原文 · lib/utils.js</summary>
@@ -232,7 +234,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">运行环境 node &gt;= 18 · 带类型声明 · 主要是 accepts / body-parser / content-disposition 等 28 个</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">package.json</span>
+            <a class="ev ev-go" href="https://github.com/expressjs/express/blob/a419aa7/package.json#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">package.json ↗</a>
           </div>
         </div>
       </article>
@@ -254,7 +256,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">1,051 行，是最大的单文件；引用少不等于不重要——库的入口是给使用方 require 的，仓内静态图看不到外部引用，改前先 grep 一遍调用点</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">lib/response.js</span>
+            <a class="ev ev-go" href="https://github.com/expressjs/express/blob/a419aa7/lib/response.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/response.js ↗</a>
           </div>
             <details class="src">
               <summary>看它读到的原文 · lib/response.js</summary>

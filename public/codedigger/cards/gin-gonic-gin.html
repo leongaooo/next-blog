@@ -109,6 +109,8 @@ h1.headline{
   background:var(--panel);border:1px solid var(--soft);border-radius:5px;padding:2px 7px;
   max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
+a.ev{text-decoration:none;transition:color .18s,border-color .18s}
+a.ev:hover{color:#7ce7c1;border-color:rgba(124,231,193,.4)}
 
 /* "这里我不知道"：整页最该被相信的部分，所以给它最克制的样子 */
 .unknowns{border:1px dashed var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.012)}
@@ -188,7 +190,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">1,545 行；被引用最多的是 internal/bytesconv/bytesconv.go（8 处），那是被复用的工具，不是骨架</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">context.go</span>
+            <a class="ev ev-go" href="https://github.com/gin-gonic/gin/blob/d8f2d58/context.go#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">context.go ↗</a>
           </div>
             <details class="src">
               <summary>看它读到的原文 · context.go</summary>
@@ -232,7 +234,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">运行环境 go 1.26.0 · 主要是 github.com/bytedance/sonic / github.com/gin-contrib/sse / github.com/go-playground/validator/v10 等 15 个</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">go.mod</span>
+            <a class="ev ev-go" href="https://github.com/gin-gonic/gin/blob/d8f2d58/go.mod#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">go.mod ↗</a>
           </div>
         </div>
       </article>
@@ -254,7 +256,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">1,545 行；Go 库的入口由外部调用方 import，包内静态图天然看不到这类引用——别据此认为它没用，先 grep 一下谁在调</p>
           <div class="meta">
             <span class="basis">推断</span>
-            <span class="ev">context.go</span>
+            <a class="ev ev-go" href="https://github.com/gin-gonic/gin/blob/d8f2d58/context.go#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">context.go ↗</a>
           </div>
         </div>
       </article>
