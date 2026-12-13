@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/vuejs/core/blob/c38f697/packages/runtime-core/src/component.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/runtime-core/src/component.ts ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/runtime-core/src/component.ts</summary>
+              <pre><code><span class="ln"> 1</span>import { type VNode, type VNodeChild, isVNode } from &#39;./vnode&#39;
+<span class="ln"> 2</span>import {
+<span class="ln"> 3</span>  EffectScope,
+<span class="ln"> 4</span>  type ReactiveEffect,
+<span class="ln"> 5</span>  TrackOpTypes,
+<span class="ln"> 6</span>  isRef,
+<span class="ln"> 7</span>  markRaw,
+<span class="ln"> 8</span>  pauseTracking,
+<span class="ln"> 9</span>  proxyRefs,
+<span class="ln">10</span>  resetTracking,
+<span class="ln">11</span>  shallowReadonly,
+<span class="ln">12</span>  track,
+<span class="ln">13</span>} from &#39;@vue/reactivity&#39;
+<span class="ln">14</span>import {
+<span class="ln">15</span>  type ComponentPublicInstance,
+<span class="ln">16</span>  type ComponentPublicInstanceConstructor,
+<span class="ln">17</span>  PublicInstanceProxyHandlers,
+<span class="ln">18</span>  RuntimeCompiledPublicInstanceProxyHandlers,
+<span class="ln">19</span>  createDevRenderContext,
+<span class="ln">20</span>  exposePropsOnRenderContext,
+<span class="ln">21</span>  exposeSetupStateOnRenderContext,
+<span class="ln">22</span>  publicPropertiesMap,
+<span class="ln">23</span>} from &#39;./componentPublicInstance&#39;
+<span class="ln">24</span>import {
+<span class="ln">25</span>  type ComponentPropsOptions,
+<span class="ln">26</span>  type NormalizedPropsOptions,
+<span class="ln">27</span>  initProps,
+<span class="ln">28</span>  normalizePropsOptions,
+<span class="ln">29</span>} from &#39;./componentProps&#39;
+<span class="ln">30</span>import {</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -235,7 +268,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">55,154 star，今天有推送</h2>
+          <h2 class="claim">55,153 star，今天有推送</h2>
           <p class="detail">9331 fork · 已存在 8.5 年 · 提交频率要完整 git 历史才算得出</p>
           <div class="meta">
             <span class="basis">代码事实</span>
@@ -252,6 +285,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/vuejs/core/blob/c38f697/packages/runtime-core/src/renderer.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/runtime-core/src/renderer.ts ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/runtime-core/src/renderer.ts</summary>
+              <pre><code><span class="ln"> 1</span>import {
+<span class="ln"> 2</span>  Comment,
+<span class="ln"> 3</span>  Fragment,
+<span class="ln"> 4</span>  Static,
+<span class="ln"> 5</span>  Text,
+<span class="ln"> 6</span>  type VNode,
+<span class="ln"> 7</span>  type VNodeArrayChildren,
+<span class="ln"> 8</span>  type VNodeHook,
+<span class="ln"> 9</span>  type VNodeProps,
+<span class="ln">10</span>  cloneIfMounted,
+<span class="ln">11</span>  createVNode,
+<span class="ln">12</span>  invokeVNodeHook,
+<span class="ln">13</span>  isSameVNodeType,
+<span class="ln">14</span>  normalizeVNode,
+<span class="ln">15</span>} from &#39;./vnode&#39;
+<span class="ln">16</span>import {
+<span class="ln">17</span>  type ComponentInternalInstance,
+<span class="ln">18</span>  type ComponentOptions,
+<span class="ln">19</span>  type Data,
+<span class="ln">20</span>  type LifecycleHook,
+<span class="ln">21</span>  createComponentInstance,
+<span class="ln">22</span>  getNextUid,
+<span class="ln">23</span>  setupComponent,
+<span class="ln">24</span>} from &#39;./component&#39;
+<span class="ln">25</span>import {
+<span class="ln">26</span>  filterSingleRoot,
+<span class="ln">27</span>  renderComponentRoot,
+<span class="ln">28</span>  shouldUpdateComponent,
+<span class="ln">29</span>  updateHOCHostEl,
+<span class="ln">30</span>} from &#39;./componentRenderUtils&#39;</code></pre>
+            </details>
         </div>
       </article>
 

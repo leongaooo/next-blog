@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>colinhacks/zod 值不值得读？5 条判断，每条都能回指源码 · 码探</title>
-<meta name="description" content="主体在 packages/zod/，39,008 行。134 个文件 · 占全仓 75%（分母 52,225 行，只算代码，不含测试与文档）">
+<meta name="description" content="主体在 packages/zod/，39,008 行。134 个文件 · 占全仓 75%（分母 52,126 行，只算代码，不含测试与文档）">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/colinhacks-zod.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="colinhacks/zod 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 packages/zod/，39,008 行。134 个文件 · 占全仓 75%（分母 52,225 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 packages/zod/，39,008 行。134 个文件 · 占全仓 75%（分母 52,126 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/colinhacks-zod.html">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"colinhacks/zod 值不值得读","about":{"@type":"SoftwareSourceCode","name":"colinhacks/zod","codeRepository":"https://github.com/colinhacks/zod"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
@@ -190,7 +190,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p class="about">packages/zod/README.md</p>
     <div class="stats">
       <span class="stat"><b>609</b> 文件</span>
-      <span class="stat"><b>52,225</b> 行代码</span>
+      <span class="stat"><b>52,126</b> 行代码</span>
       <span class="stat"><b>13</b> 模块</span>
       <span class="stat">修订 <b>9758cb6</b></span>
       <span class="stat">判定于 <b>2026-12-13</b></span>
@@ -203,7 +203,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="num" aria-hidden="true">01</div>
         <div class="body">
           <h2 class="claim">主体在 packages/zod/，39,008 行</h2>
-          <p class="detail">134 个文件 · 占全仓 75%（分母 52,225 行，只算代码，不含测试与文档）</p>
+          <p class="detail">134 个文件 · 占全仓 75%（分母 52,126 行，只算代码，不含测试与文档）</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <span class="ev">packages/zod/</span>
@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/colinhacks/zod/blob/9758cb6/packages/zod/src/v4/core/schemas.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/zod/src/v4/core/schemas.ts ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/zod/src/v4/core/schemas.ts</summary>
+              <pre><code><span class="ln"> 1</span>import * as checks from &quot;./checks.js&quot;;
+<span class="ln"> 2</span>import type { $ZodNumberFormats } from &quot;./checks.js&quot;;
+<span class="ln"> 3</span>import type { $ZodBigIntFormats } from &quot;./checks.js&quot;;
+<span class="ln"> 4</span>import * as core from &quot;./core.js&quot;;
+<span class="ln"> 5</span>import { Doc } from &quot;./doc.js&quot;;
+<span class="ln"> 6</span>import type * as errors from &quot;./errors.js&quot;;
+<span class="ln"> 7</span>import type * as JSONSchema from &quot;./json-schema.js&quot;;
+<span class="ln"> 8</span>import { parse, parseAsync } from &quot;./parse.js&quot;;
+<span class="ln"> 9</span>import * as regexes from &quot;./regexes.js&quot;;
+<span class="ln">10</span>import type { StandardSchemaV1 } from &quot;./standard-schema.js&quot;;
+<span class="ln">11</span>import type { ProcessParams, ToJSONSchemaContext } from &quot;./to-json-schema.js&quot;;
+<span class="ln">12</span>import * as util from &quot;./util.js&quot;;
+<span class="ln">13</span>import { version } from &quot;./versions.js&quot;;
+<span class="ln">14</span>
+<span class="ln">15</span>/////////////////////////////   PARSE   //////////////////////////////
+<span class="ln">16</span>
+<span class="ln">17</span>export interface ParseContext&lt;T extends errors.$ZodIssueBase = never&gt; {
+<span class="ln">18</span>  /** Customize error messages. */
+<span class="ln">19</span>  readonly error?: errors.$ZodErrorMap&lt;T&gt;;
+<span class="ln">20</span>  /** Include the `input` field in issue objects. Default `false`. */
+<span class="ln">21</span>  readonly reportInput?: boolean;
+<span class="ln">22</span>  /** Skip eval-based fast path. Default `false`. */
+<span class="ln">23</span>  readonly jitless?: boolean;
+<span class="ln">24</span>  /** Abort validation after the first error. Default `false`. */
+<span class="ln">25</span>  // readonly abortEarly?: boolean;
+<span class="ln">26</span>}
+<span class="ln">27</span>
+<span class="ln">28</span>/** @internal */
+<span class="ln">29</span>export interface ParseContextInternal&lt;T extends errors.$ZodIssueBase = never&gt; extends ParseContext&lt;T&gt; {
+<span class="ln">30</span>  readonly async?: boolean | undefined;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">44,604 star，今天有推送</h2>
-          <p class="detail">2442 fork · 已存在 6.8 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -280,15 +313,15 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="route-path">其余全仓</div>
         <p class="route-note">测试、示例、类型与边角工具：不影响你回答&quot;它怎么工作&quot;，等你要改它的时候再看</p>
       </div>
-      <div class="route-meta"><b>36,422</b> 行<br>按需</div>
+      <div class="route-meta"><b>36,323</b> 行<br>按需</div>
     </div>
-    <p class="route-enough">读完前两步，15,803 行、占全仓 30%，约 6.6 小时——就够回答&quot;它怎么工作&quot;。剩下 36,422 行不影响这个答案，只在你要改它的时候才需要。</p>
+    <p class="route-enough">读完前两步，15,803 行、占全仓 30%，约 6.6 小时——就够回答&quot;它怎么工作&quot;。剩下 36,323 行不影响这个答案，只在你要改它的时候才需要。</p>
     <p class="route-foot">全仓读完 约 22 小时 · 时间按 40 行/分钟精读估算，行数是数出来的，分钟数是估的</p>
   </div>
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

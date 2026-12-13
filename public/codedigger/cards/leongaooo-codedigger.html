@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/leongaooo/codedigger/blob/d8cffa1/web/app.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">web/app.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · web/app.js</summary>
+              <pre><code><span class="ln"> 1</span>// 会话 sid 由浏览器自己生成并固定，随请求头带给后端。
+<span class="ln"> 2</span>// 走 Vercel 反代时 set-cookie 偶尔落不住，会导致每次请求换 sid：
+<span class="ln"> 3</span>// 明明加成功了，刷新后「我的仓库」还是空的。用请求头传 sid 就不受这条链路影响。
+<span class="ln"> 4</span>const CD_SID = (() =&gt; {
+<span class="ln"> 5</span>  let v = &#39;&#39;;
+<span class="ln"> 6</span>  try { v = localStorage.getItem(&#39;cd-sid&#39;) ?? &#39;&#39;; } catch { /* 隐私模式读不到 */ }
+<span class="ln"> 7</span>  if (!/^[a-f0-9]{32}$/.test(v)) {
+<span class="ln"> 8</span>    const bytes = new Uint8Array(16);
+<span class="ln"> 9</span>    crypto.getRandomValues(bytes);
+<span class="ln">10</span>    v = Array.from(bytes, (b) =&gt; b.toString(16).padStart(2, &#39;0&#39;)).join(&#39;&#39;);
+<span class="ln">11</span>    try { localStorage.setItem(&#39;cd-sid&#39;, v); } catch { /* 存不了就本次有效 */ }
+<span class="ln">12</span>  }
+<span class="ln">13</span>  return v;
+<span class="ln">14</span>})();
+<span class="ln">15</span>
+<span class="ln">16</span>const nativeFetch = window.fetch.bind(window);
+<span class="ln">17</span>window.fetch = (input, init) =&gt; {
+<span class="ln">18</span>  const raw = typeof input === &#39;string&#39; ? input : input instanceof URL ? input.href : input.url;
+<span class="ln">19</span>  const opts = init ? { ...init } : {};
+<span class="ln">20</span>  if (/(^|\/)api\//.test(raw)) {
+<span class="ln">21</span>    const headers = new Headers(opts.headers ?? (input instanceof Request ? input.headers : undefined));
+<span class="ln">22</span>    headers.set(&#39;x-sid&#39;, CD_SID);
+<span class="ln">23</span>    opts.headers = headers;
+<span class="ln">24</span>  }
+<span class="ln">25</span>  return nativeFetch(input, opts);
+<span class="ln">26</span>};
+<span class="ln">27</span>
+<span class="ln">28</span>const $ = (id) =&gt; document.getElementById(id);
+<span class="ln">29</span>const stream = $(&#39;stream&#39;);
+<span class="ln">30</span>const input = $(&#39;question&#39;);</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-infer">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">0 star，今天有推送</h2>
-          <p class="detail">0 fork · 已存在 0.0 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -288,7 +321,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/jquery/jquery/blob/733e62d/src/core.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">src/core.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · src/core.js</summary>
+              <pre><code><span class="ln"> 1</span>import { arr } from &quot;./var/arr.js&quot;;
+<span class="ln"> 2</span>import { getProto } from &quot;./var/getProto.js&quot;;
+<span class="ln"> 3</span>import { slice } from &quot;./var/slice.js&quot;;
+<span class="ln"> 4</span>import { flat } from &quot;./var/flat.js&quot;;
+<span class="ln"> 5</span>import { push } from &quot;./var/push.js&quot;;
+<span class="ln"> 6</span>import { indexOf } from &quot;./var/indexOf.js&quot;;
+<span class="ln"> 7</span>import { class2type } from &quot;./var/class2type.js&quot;;
+<span class="ln"> 8</span>import { toString } from &quot;./var/toString.js&quot;;
+<span class="ln"> 9</span>import { hasOwn } from &quot;./var/hasOwn.js&quot;;
+<span class="ln">10</span>import { fnToString } from &quot;./var/fnToString.js&quot;;
+<span class="ln">11</span>import { ObjectFunctionString } from &quot;./var/ObjectFunctionString.js&quot;;
+<span class="ln">12</span>import { support } from &quot;./var/support.js&quot;;
+<span class="ln">13</span>import { isArrayLike } from &quot;./core/isArrayLike.js&quot;;
+<span class="ln">14</span>import { DOMEval } from &quot;./core/DOMEval.js&quot;;
+<span class="ln">15</span>
+<span class="ln">16</span>var version = &quot;@VERSION&quot;,
+<span class="ln">17</span>
+<span class="ln">18</span>	rhtmlSuffix = /HTML$/i,
+<span class="ln">19</span>
+<span class="ln">20</span>	// Define a local copy of jQuery
+<span class="ln">21</span>	jQuery = function( selector, context ) {
+<span class="ln">22</span>
+<span class="ln">23</span>		// The jQuery object is actually just the init constructor &#39;enhanced&#39;
+<span class="ln">24</span>		// Need init if jQuery is called (just allow error to be thrown if not included)
+<span class="ln">25</span>		return new jQuery.fn.init( selector, context );
+<span class="ln">26</span>	};
+<span class="ln">27</span>
+<span class="ln">28</span>jQuery.fn = jQuery.prototype = {
+<span class="ln">29</span>
+<span class="ln">30</span>	// The current version of jQuery being used</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">60,059 star，5 天前有推送</h2>
-          <p class="detail">20626 fork · 已存在 17.7 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -252,6 +285,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">推断</span>
             <a class="ev ev-go" href="https://github.com/jquery/jquery/blob/733e62d/src/selector.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">src/selector.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · src/selector.js</summary>
+              <pre><code><span class="ln"> 1</span>import { jQuery } from &quot;./core.js&quot;;
+<span class="ln"> 2</span>import { nodeName } from &quot;./core/nodeName.js&quot;;
+<span class="ln"> 3</span>import { document as preferredDoc } from &quot;./var/document.js&quot;;
+<span class="ln"> 4</span>import { indexOf } from &quot;./var/indexOf.js&quot;;
+<span class="ln"> 5</span>import { pop } from &quot;./var/pop.js&quot;;
+<span class="ln"> 6</span>import { push } from &quot;./var/push.js&quot;;
+<span class="ln"> 7</span>import { whitespace } from &quot;./var/whitespace.js&quot;;
+<span class="ln"> 8</span>import { rbuggyQSA } from &quot;./selector/rbuggyQSA.js&quot;;
+<span class="ln"> 9</span>import { rtrimCSS } from &quot;./var/rtrimCSS.js&quot;;
+<span class="ln">10</span>import { isIE } from &quot;./var/isIE.js&quot;;
+<span class="ln">11</span>import { identifier } from &quot;./selector/var/identifier.js&quot;;
+<span class="ln">12</span>import { rleadingCombinator } from &quot;./selector/var/rleadingCombinator.js&quot;;
+<span class="ln">13</span>import { rdescend } from &quot;./selector/var/rdescend.js&quot;;
+<span class="ln">14</span>import { rsibling } from &quot;./selector/var/rsibling.js&quot;;
+<span class="ln">15</span>import { matches } from &quot;./selector/var/matches.js&quot;;
+<span class="ln">16</span>import { createCache } from &quot;./selector/createCache.js&quot;;
+<span class="ln">17</span>import { testContext } from &quot;./selector/testContext.js&quot;;
+<span class="ln">18</span>import { filterMatchExpr } from &quot;./selector/filterMatchExpr.js&quot;;
+<span class="ln">19</span>import { preFilter } from &quot;./selector/preFilter.js&quot;;
+<span class="ln">20</span>import { selectorError } from &quot;./selector/selectorError.js&quot;;
+<span class="ln">21</span>import { unescapeSelector } from &quot;./selector/unescapeSelector.js&quot;;
+<span class="ln">22</span>import { tokenize } from &quot;./selector/tokenize.js&quot;;
+<span class="ln">23</span>import { toSelector } from &quot;./selector/toSelector.js&quot;;
+<span class="ln">24</span>
+<span class="ln">25</span>// The following utils are attached directly to the jQuery object.
+<span class="ln">26</span>import &quot;./attributes/attr.js&quot;; // jQuery.attr
+<span class="ln">27</span>import &quot;./selector/escapeSelector.js&quot;;
+<span class="ln">28</span>import &quot;./selector/uniqueSort.js&quot;;
+<span class="ln">29</span>
+<span class="ln">30</span>var i,</code></pre>
+            </details>
         </div>
       </article>
 
@@ -288,7 +354,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

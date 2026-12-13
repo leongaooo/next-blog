@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/axios/axios/blob/26fd9fd/lib/adapters/http.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/adapters/http.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/adapters/http.js</summary>
+              <pre><code><span class="ln"> 1</span>import utils from &#39;../utils.js&#39;;
+<span class="ln"> 2</span>import settle from &#39;../core/settle.js&#39;;
+<span class="ln"> 3</span>import buildFullPath from &#39;../core/buildFullPath.js&#39;;
+<span class="ln"> 4</span>import buildURL from &#39;../helpers/buildURL.js&#39;;
+<span class="ln"> 5</span>import { getProxyForUrl } from &#39;../helpers/proxyFromEnv.js&#39;;
+<span class="ln"> 6</span>import HttpsProxyAgent from &#39;https-proxy-agent&#39;;
+<span class="ln"> 7</span>import http from &#39;http&#39;;
+<span class="ln"> 8</span>import https from &#39;https&#39;;
+<span class="ln"> 9</span>import http2 from &#39;http2&#39;;
+<span class="ln">10</span>import util from &#39;util&#39;;
+<span class="ln">11</span>import {
+<span class="ln">12</span>  isAbsolute as isAbsolutePath,
+<span class="ln">13</span>  relative as relativePath,
+<span class="ln">14</span>  resolve as resolvePath,
+<span class="ln">15</span>} from &#39;path&#39;;
+<span class="ln">16</span>import followRedirects from &#39;follow-redirects&#39;;
+<span class="ln">17</span>import zlib from &#39;zlib&#39;;
+<span class="ln">18</span>import { VERSION } from &#39;../env/data.js&#39;;
+<span class="ln">19</span>import transitionalDefaults from &#39;../defaults/transitional.js&#39;;
+<span class="ln">20</span>import AxiosError from &#39;../core/AxiosError.js&#39;;
+<span class="ln">21</span>import CanceledError from &#39;../cancel/CanceledError.js&#39;;
+<span class="ln">22</span>import platform from &#39;../platform/index.js&#39;;
+<span class="ln">23</span>import fromDataURI from &#39;../helpers/fromDataURI.js&#39;;
+<span class="ln">24</span>import stream from &#39;stream&#39;;
+<span class="ln">25</span>import AxiosHeaders from &#39;../core/AxiosHeaders.js&#39;;
+<span class="ln">26</span>import setFormDataHeaders from &#39;../core/setFormDataHeaders.js&#39;;
+<span class="ln">27</span>import AxiosTransformStream from &#39;../helpers/AxiosTransformStream.js&#39;;
+<span class="ln">28</span>import { EventEmitter } from &#39;events&#39;;
+<span class="ln">29</span>import formDataToStream from &#39;../helpers/formDataToStream.js&#39;;
+<span class="ln">30</span>import readBlob from &#39;../helpers/readBlob.js&#39;;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">

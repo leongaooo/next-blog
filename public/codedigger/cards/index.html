@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>判定卡库 · 24 个仓库，每个都给五条判断 · 码探</title>
-<meta name="description" content="24 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
+<title>判定卡库 · 25 个仓库，每个都给五条判断 · 码探</title>
+<meta name="description" content="25 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/">
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
@@ -223,7 +223,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <header class="hero">
     <h1 class="headline">判定卡库</h1>
-    <p class="about">24 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
+    <p class="about">25 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
   </header>
   <div class="sectitle">对读 · 同类两个，先看哪个</div>
   <div class="duos"><a class="duo" href="./compare/expressjs-express-vs-fastify-fastify.html">
@@ -243,13 +243,13 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <span class="dn">Alpine<em>vs</em>jQuery</span>
     <span class="dq">体量、主体、五条判断放在一起比</span>
   </a></div>
-  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>24</b></button><button type="button" class="chip" data-k="library">库<b>12</b></button><button type="button" class="chip" data-k="monorepo">多包<b>9</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
+  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>25</b></button><button type="button" class="chip" data-k="library">库<b>13</b></button><button type="button" class="chip" data-k="monorepo">多包<b>9</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
   <div class="sectitle">按收录顺序</div>
   <div class="list">
     <a class="row" data-shape="monorepo" data-q="vitejs/vite vitejs/vite 是多包仓库，主体在 packages/vite/，最重的是 packages/vite/src/node/plugins/css.ts" href="./vitejs-vite.html">
       <div class="rowhead">
         <span class="rn">vitejs/<b>vite</b></span>
-        <span class="rside"><span class="rk">多包</span><span class="rf">2188 文件 · 67,796 行</span></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">2188 文件 · 67,652 行</span></span>
       </div>
       <div class="rh">vitejs/vite 是多包仓库，主体在 packages/vite/，最重的是 packages/vite/src/node/plugins/css.ts</div>
     </a>
@@ -319,7 +319,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <a class="row" data-shape="monorepo" data-q="colinhacks/zod colinhacks/zod 是多包仓库，主体在 packages/zod/，最重的是 packages/zod/src/v4/core/schemas.ts" href="./colinhacks-zod.html">
       <div class="rowhead">
         <span class="rn">colinhacks/<b>zod</b></span>
-        <span class="rside"><span class="rk">多包</span><span class="rf">609 文件 · 52,225 行</span></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">609 文件 · 52,126 行</span></span>
       </div>
       <div class="rh">colinhacks/zod 是多包仓库，主体在 packages/zod/，最重的是 packages/zod/src/v4/core/schemas.ts</div>
     </a>
@@ -330,12 +330,12 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       </div>
       <div class="rh">tj/commander.js 是可安装的库，主体在 lib/，最重的是 lib/command.js</div>
     </a>
-    <a class="row" data-shape="library" data-q="moment/moment moment/moment 是可安装的库，主体在 src/，最重的是 moment.js" href="./moment-moment.html">
+    <a class="row" data-shape="library" data-q="moment/moment moment/moment 是可安装的库，主体在 src/，最重的是 src/lib/units/day-of-week.js" href="./moment-moment.html">
       <div class="rowhead">
         <span class="rn">moment/<b>moment</b></span>
-        <span class="rside"><span class="rk">库</span><span class="rf">630 文件 · 43,530 行</span></span>
+        <span class="rside"><span class="rk">库</span><span class="rf">630 文件 · 37,711 行</span></span>
       </div>
-      <div class="rh">moment/moment 是可安装的库，主体在 src/，最重的是 moment.js</div>
+      <div class="rh">moment/moment 是可安装的库，主体在 src/，最重的是 src/lib/units/day-of-week.js</div>
     </a>
     <a class="row" data-shape="library" data-q="sindresorhus/got sindresorhus/got 是可安装的库，主体在 source/，最重的是 source/core/options.ts" href="./sindresorhus-got.html">
       <div class="rowhead">
@@ -403,7 +403,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <a class="row" data-shape="monorepo" data-q="socketio/socket.io socketio/socket.io 是多包仓库，主体在 packages/socket.io/，最重的是 packages/socket.io/lib/index.ts" href="./socketio-socket.io.html">
       <div class="rowhead">
         <span class="rn">socketio/<b>socket.io</b></span>
-        <span class="rside"><span class="rk">多包</span><span class="rf">317 文件 · 22,490 行</span></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">317 文件 · 20,627 行</span></span>
       </div>
       <div class="rh">socketio/socket.io 是多包仓库，主体在 packages/socket.io/，最重的是 packages/socket.io/lib/index.ts</div>
     </a>
@@ -413,12 +413,24 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <span class="rside"><span class="rk">多包</span><span class="rf">263 文件 · 8,624 行</span></span>
       </div>
       <div class="rh">alpinejs/alpine 是多包仓库，主体在 packages/alpinejs/，地基是 packages/alpinejs/src/directives.js</div>
+    </a>
+    <a class="row" data-shape="library" data-q="sindresorhus/p-map sindresorhus/p-map 是可安装的库，主体在 仓库根目录，地基是 index.js" href="./sindresorhus-p-map.html">
+      <div class="rowhead">
+        <span class="rn">sindresorhus/<b>p-map</b></span>
+        <span class="rside"><span class="rk">库</span><span class="rf">10 文件 · 1,132 行</span></span>
+      </div>
+      <div class="rh">sindresorhus/p-map 是可安装的库，主体在 仓库根目录，地基是 index.js</div>
     </a></div>
   <div class="empty" id="none">没有匹配的仓库，换个词试试。</div>
   <div class="duos" style="margin:14px 0 22px">
+  <a class="duo" href="./hours.html">
+    <span class="dvs">按时间挑</span>
+    <span class="dn">你现在有多少时间，就读哪个</span>
+    <span class="dq">按读完主体要多久排序：一杯咖啡 / 一个下午 / 一个周末 / 一个项目周期</span>
+  </a>
   <a class="duo" href="./report.html">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 24 个仓库摆在一起看</span>
+    <span class="dn">把 25 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <a class="duo" href="./method.html">
@@ -429,7 +441,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <a class="duo" href="./report.html" style="display:none">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 24 个仓库摆在一起看</span>
+    <span class="dn">把 25 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <div class="cta">

@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/alpinejs/alpine/blob/b03a52d/packages/alpinejs/src/directives.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/alpinejs/src/directives.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/alpinejs/src/directives.js</summary>
+              <pre><code><span class="ln"> 1</span>import { onAttributeRemoved, onElRemoved } from &#39;./mutation&#39;
+<span class="ln"> 2</span>import { evaluate, evaluateLater } from &#39;./evaluator&#39;
+<span class="ln"> 3</span>import { elementBoundEffect } from &#39;./reactivity&#39;
+<span class="ln"> 4</span>import Alpine from &#39;./alpine&#39;
+<span class="ln"> 5</span>
+<span class="ln"> 6</span>let prefixAsString = &#39;x-&#39;
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>export function prefix(subject = &#39;&#39;) {
+<span class="ln"> 9</span>    return prefixAsString + subject
+<span class="ln">10</span>}
+<span class="ln">11</span>
+<span class="ln">12</span>export function setPrefix(newPrefix) {
+<span class="ln">13</span>    prefixAsString = newPrefix
+<span class="ln">14</span>}
+<span class="ln">15</span>
+<span class="ln">16</span>let directiveHandlers = {}
+<span class="ln">17</span>
+<span class="ln">18</span>export function directive(name, callback) {
+<span class="ln">19</span>    directiveHandlers[name] = callback
+<span class="ln">20</span>
+<span class="ln">21</span>    return {
+<span class="ln">22</span>        before(directive) {
+<span class="ln">23</span>            if (!directiveHandlers[directive]) {
+<span class="ln">24</span>                console.warn(String.raw`Cannot find directive \`${directive}\`. \`${name}\` will use the default order of execution`);
+<span class="ln">25</span>                return;
+<span class="ln">26</span>            }
+<span class="ln">27</span>            const pos = directiveOrder.indexOf(directive);
+<span class="ln">28</span>            directiveOrder.splice(pos &gt;= 0 ? pos : directiveOrder.indexOf(&#39;DEFAULT&#39;), 0, name);
+<span class="ln">29</span>        }
+<span class="ln">30</span>    }</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -252,6 +285,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/alpinejs/alpine/blob/b03a52d/packages/ui/src/combobox.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/ui/src/combobox.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · packages/ui/src/combobox.js</summary>
+              <pre><code><span class="ln"> 1</span>import { generateContext, renderHiddenInputs } from &#39;./list-context&#39;
+<span class="ln"> 2</span>
+<span class="ln"> 3</span>export default function (Alpine) {
+<span class="ln"> 4</span>    Alpine.directive(&#39;combobox&#39;, (el, directive, { evaluate }) =&gt; {
+<span class="ln"> 5</span>        if      (directive.value === &#39;input&#39;)        handleInput(el, Alpine)
+<span class="ln"> 6</span>        else if (directive.value === &#39;button&#39;)       handleButton(el, Alpine)
+<span class="ln"> 7</span>        else if (directive.value === &#39;label&#39;)        handleLabel(el, Alpine)
+<span class="ln"> 8</span>        else if (directive.value === &#39;options&#39;)      handleOptions(el, Alpine)
+<span class="ln"> 9</span>        else if (directive.value === &#39;option&#39;)       handleOption(el, Alpine, directive, evaluate)
+<span class="ln">10</span>        else                                         handleRoot(el, Alpine)
+<span class="ln">11</span>    }).before(&#39;bind&#39;)
+<span class="ln">12</span>
+<span class="ln">13</span>    Alpine.magic(&#39;combobox&#39;, el =&gt; {
+<span class="ln">14</span>        let data = Alpine.$data(el)
+<span class="ln">15</span>
+<span class="ln">16</span>        return {
+<span class="ln">17</span>            get value() {
+<span class="ln">18</span>                return data.__value
+<span class="ln">19</span>            },
+<span class="ln">20</span>            get isOpen() {
+<span class="ln">21</span>                return data.__isOpen
+<span class="ln">22</span>            },
+<span class="ln">23</span>            get isDisabled() {
+<span class="ln">24</span>                return data.__isDisabled
+<span class="ln">25</span>            },
+<span class="ln">26</span>            get activeOption() {
+<span class="ln">27</span>                let active = data.__context?.getActiveItem()
+<span class="ln">28</span>
+<span class="ln">29</span>                return active &amp;&amp; active.value
+<span class="ln">30</span>            },</code></pre>
+            </details>
         </div>
       </article>
 

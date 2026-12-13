@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/chalk/chalk/blob/4c304dd/source/index.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">source/index.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · source/index.js</summary>
+              <pre><code><span class="ln"> 1</span>import {
+<span class="ln"> 2</span>	stringReplaceAll,
+<span class="ln"> 3</span>	stringEncaseCRLFWithFirstIndex,
+<span class="ln"> 4</span>} from &#39;./utilities.js&#39;;
+<span class="ln"> 5</span>import ansiStyles from &#39;#ansi-styles&#39;;
+<span class="ln"> 6</span>import supportsColor from &#39;#supports-color&#39;;
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>const {stdout: stdoutColor, stderr: stderrColor} = supportsColor;
+<span class="ln"> 9</span>
+<span class="ln">10</span>const GENERATOR = Symbol(&#39;GENERATOR&#39;);
+<span class="ln">11</span>const STYLER = Symbol(&#39;STYLER&#39;);
+<span class="ln">12</span>const IS_EMPTY = Symbol(&#39;IS_EMPTY&#39;);
+<span class="ln">13</span>
+<span class="ln">14</span>// `supportsColor.level` → `ansiStyles.color[name]` mapping
+<span class="ln">15</span>const levelMapping = [
+<span class="ln">16</span>	&#39;ansi&#39;,
+<span class="ln">17</span>	&#39;ansi&#39;,
+<span class="ln">18</span>	&#39;ansi256&#39;,
+<span class="ln">19</span>	&#39;ansi16m&#39;,
+<span class="ln">20</span>];
+<span class="ln">21</span>
+<span class="ln">22</span>const styles = Object.create(null);
+<span class="ln">23</span>
+<span class="ln">24</span>const applyOptions = (object, options = {}) =&gt; {
+<span class="ln">25</span>	if (options.level &amp;&amp; !(Number.isSafeInteger(options.level) &amp;&amp; options.level &gt;= 0 &amp;&amp; options.level &lt;= 3)) {
+<span class="ln">26</span>		throw new Error(&#39;The `level` option should be an integer from 0 to 3&#39;);
+<span class="ln">27</span>	}
+<span class="ln">28</span>
+<span class="ln">29</span>	// Detect level if not set manually
+<span class="ln">30</span>	const colorLevel = stdoutColor ? stdoutColor.level : 0;</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">23,348 star，51 天前有推送</h2>
-          <p class="detail">1959 fork · 已存在 13.4 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -288,7 +321,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

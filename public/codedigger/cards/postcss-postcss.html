@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/postcss/postcss/blob/7c6320a/lib/postcss.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/postcss.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/postcss.js</summary>
+              <pre><code><span class="ln"> 1</span>&#39;use strict&#39;
+<span class="ln"> 2</span>
+<span class="ln"> 3</span>let AtRule = require(&#39;./at-rule&#39;)
+<span class="ln"> 4</span>let Comment = require(&#39;./comment&#39;)
+<span class="ln"> 5</span>let Container = require(&#39;./container&#39;)
+<span class="ln"> 6</span>let CssSyntaxError = require(&#39;./css-syntax-error&#39;)
+<span class="ln"> 7</span>let Declaration = require(&#39;./declaration&#39;)
+<span class="ln"> 8</span>let Document = require(&#39;./document&#39;)
+<span class="ln"> 9</span>let fromJSON = require(&#39;./fromJSON&#39;)
+<span class="ln">10</span>let Input = require(&#39;./input&#39;)
+<span class="ln">11</span>let LazyResult = require(&#39;./lazy-result&#39;)
+<span class="ln">12</span>let list = require(&#39;./list&#39;)
+<span class="ln">13</span>let Node = require(&#39;./node&#39;)
+<span class="ln">14</span>let parse = require(&#39;./parse&#39;)
+<span class="ln">15</span>let Processor = require(&#39;./processor&#39;)
+<span class="ln">16</span>let Result = require(&#39;./result.js&#39;)
+<span class="ln">17</span>let Root = require(&#39;./root&#39;)
+<span class="ln">18</span>let Rule = require(&#39;./rule&#39;)
+<span class="ln">19</span>let stringify = require(&#39;./stringify&#39;)
+<span class="ln">20</span>let Warning = require(&#39;./warning&#39;)
+<span class="ln">21</span>
+<span class="ln">22</span>function postcss(...plugins) {
+<span class="ln">23</span>  if (plugins.length === 1 &amp;&amp; Array.isArray(plugins[0])) {
+<span class="ln">24</span>    plugins = plugins[0]
+<span class="ln">25</span>  }
+<span class="ln">26</span>  return new Processor(plugins)
+<span class="ln">27</span>}
+<span class="ln">28</span>
+<span class="ln">29</span>postcss.plugin = function plugin(name, initializer) {
+<span class="ln">30</span>  let warningPrinted = false</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">28,977 star，昨天有推送</h2>
-          <p class="detail">1750 fork · 已存在 13.2 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -252,6 +285,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/postcss/postcss/blob/7c6320a/lib/lazy-result.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/lazy-result.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/lazy-result.js</summary>
+              <pre><code><span class="ln"> 1</span>&#39;use strict&#39;
+<span class="ln"> 2</span>
+<span class="ln"> 3</span>let Container = require(&#39;./container&#39;)
+<span class="ln"> 4</span>let Document = require(&#39;./document&#39;)
+<span class="ln"> 5</span>let MapGenerator = require(&#39;./map-generator&#39;)
+<span class="ln"> 6</span>let parse = require(&#39;./parse&#39;)
+<span class="ln"> 7</span>let Result = require(&#39;./result&#39;)
+<span class="ln"> 8</span>let Root = require(&#39;./root&#39;)
+<span class="ln"> 9</span>let stringify = require(&#39;./stringify&#39;)
+<span class="ln">10</span>let { isClean, my } = require(&#39;./symbols&#39;)
+<span class="ln">11</span>let warnOnce = require(&#39;./warn-once&#39;)
+<span class="ln">12</span>
+<span class="ln">13</span>const TYPE_TO_CLASS_NAME = {
+<span class="ln">14</span>  atrule: &#39;AtRule&#39;,
+<span class="ln">15</span>  comment: &#39;Comment&#39;,
+<span class="ln">16</span>  decl: &#39;Declaration&#39;,
+<span class="ln">17</span>  document: &#39;Document&#39;,
+<span class="ln">18</span>  root: &#39;Root&#39;,
+<span class="ln">19</span>  rule: &#39;Rule&#39;
+<span class="ln">20</span>}
+<span class="ln">21</span>
+<span class="ln">22</span>const PLUGIN_PROPS = {
+<span class="ln">23</span>  AtRule: true,
+<span class="ln">24</span>  AtRuleExit: true,
+<span class="ln">25</span>  Comment: true,
+<span class="ln">26</span>  CommentExit: true,
+<span class="ln">27</span>  Declaration: true,
+<span class="ln">28</span>  DeclarationExit: true,
+<span class="ln">29</span>  Document: true,
+<span class="ln">30</span>  DocumentExit: true,</code></pre>
+            </details>
         </div>
       </article>
 
@@ -288,7 +354,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

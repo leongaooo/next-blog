@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/sindresorhus/slugify/blob/99b35c2/index.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">index.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · index.js</summary>
+              <pre><code><span class="ln"> 1</span>import escapeStringRegexp from &#39;escape-string-regexp&#39;;
+<span class="ln"> 2</span>import transliterate from &#39;@sindresorhus/transliterate&#39;;
+<span class="ln"> 3</span>import builtinOverridableReplacements from &#39;./overridable-replacements.js&#39;;
+<span class="ln"> 4</span>
+<span class="ln"> 5</span>// A combining mark belongs to the character before it, so each letter or digit is matched together with its marks. This keeps decomposed (NFD) text in one piece. Titlecase letters (`ǅ`, `ᾼ`) count as uppercase.
+<span class="ln"> 6</span>const uppercase = String.raw`[\p{Titlecase_Letter}\p{Uppercase_Letter}]\p{Mark}*`;
+<span class="ln"> 7</span>const lowercaseOrDigit = String.raw`[\p{Decimal_Number}\p{Lowercase_Letter}]\p{Mark}*`;
+<span class="ln"> 8</span>
+<span class="ln"> 9</span>// Each pattern captures the least leading context it needs, as a greedy quantifier there causes quadratic backtracking on long runs of the same character class.
+<span class="ln">10</span>const separateAcronymFromDigits = new RegExp(String.raw`(?&lt;acronym&gt;(?:${uppercase}){2})(?&lt;digits&gt;\p{Decimal_Number}+)`, &#39;gv&#39;);
+<span class="ln">11</span>const separateWordFromUppercase = new RegExp(`(?&lt;word&gt;${lowercaseOrDigit})(?&lt;uppercase&gt;${uppercase})`, &#39;gv&#39;);
+<span class="ln">12</span>const separateAcronymFromWord = new RegExp(String.raw`(?&lt;acronymHead&gt;${uppercase})(?&lt;rest&gt;${uppercase}(?!s(?!\p{Mark}*\p{Lowercase_Letter}))(?:${lowercaseOrDigit})+)`, &#39;gv&#39;);
+<span class="ln">13</span>
+<span class="ln">14</span>const decamelize = string =&gt; string
+<span class="ln">15</span>	// Separate capitalized words.
+<span class="ln">16</span>	// `FOO360` → `FOO 360`
+<span class="ln">17</span>	.replaceAll(separateAcronymFromDigits, &#39;$&lt;acronym&gt; $&lt;digits&gt;&#39;)
+<span class="ln">18</span>	// `foo360BAR` → `foo360 BAR`, `fooBar` → `foo Bar`
+<span class="ln">19</span>	.replaceAll(separateWordFromUppercase, &#39;$&lt;word&gt; $&lt;uppercase&gt;&#39;)
+<span class="ln">20</span>	// `APISection` → `API Section`. A lowercase `s` right after the acronym is a plural marker rather than the start of a new word, unless another lowercase letter follows it, so `APIs` is left alone while `APIUsage` is still separated.
+<span class="ln">21</span>	.replaceAll(separateAcronymFromWord, &#39;$&lt;acronymHead&gt; $&lt;rest&gt;&#39;);
+<span class="ln">22</span>
+<span class="ln">23</span>const normalize = string =&gt; {
+<span class="ln">24</span>	// Match transliterate&#39;s guard, as long combining-mark sequences can make native normalization take quadratic time.
+<span class="ln">25</span>	if (/\p{Mark}{101}/v.test(string)) {
+<span class="ln">26</span>		throw new RangeError(&#39;Cannot normalize more than 100 consecutive combining marks&#39;);
+<span class="ln">27</span>	}
+<span class="ln">28</span>
+<span class="ln">29</span>	return string.normalize();
+<span class="ln">30</span>};</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">2,711 star，34 天前有推送</h2>
-          <p class="detail">118 fork · 已存在 8.7 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -280,7 +313,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

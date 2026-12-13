@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/gin-gonic/gin/blob/d8f2d58/context.go#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">context.go ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · context.go</summary>
+              <pre><code><span class="ln"> 1</span>// Copyright 2014 Manu Martinez-Almeida. All rights reserved.
+<span class="ln"> 2</span>// Use of this source code is governed by a MIT style
+<span class="ln"> 3</span>// license that can be found in the LICENSE file.
+<span class="ln"> 4</span>
+<span class="ln"> 5</span>package gin
+<span class="ln"> 6</span>
+<span class="ln"> 7</span>import (
+<span class="ln"> 8</span>	&quot;errors&quot;
+<span class="ln"> 9</span>	&quot;fmt&quot;
+<span class="ln">10</span>	&quot;io&quot;
+<span class="ln">11</span>	&quot;io/fs&quot;
+<span class="ln">12</span>	&quot;log&quot;
+<span class="ln">13</span>	&quot;maps&quot;
+<span class="ln">14</span>	&quot;math&quot;
+<span class="ln">15</span>	&quot;mime/multipart&quot;
+<span class="ln">16</span>	&quot;net&quot;
+<span class="ln">17</span>	&quot;net/http&quot;
+<span class="ln">18</span>	&quot;net/url&quot;
+<span class="ln">19</span>	&quot;os&quot;
+<span class="ln">20</span>	&quot;path/filepath&quot;
+<span class="ln">21</span>	&quot;strings&quot;
+<span class="ln">22</span>	&quot;sync&quot;
+<span class="ln">23</span>	&quot;time&quot;
+<span class="ln">24</span>
+<span class="ln">25</span>	&quot;github.com/gin-contrib/sse&quot;
+<span class="ln">26</span>	&quot;github.com/gin-gonic/gin/binding&quot;
+<span class="ln">27</span>	&quot;github.com/gin-gonic/gin/render&quot;
+<span class="ln">28</span>)
+<span class="ln">29</span>
+<span class="ln">30</span>// Content-Type MIME of the most common data formats.</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -235,7 +268,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">89,768 star，今天有推送</h2>
+          <h2 class="claim">89,767 star，今天有推送</h2>
           <p class="detail">8855 fork · 已存在 12.5 年 · 提交频率要完整 git 历史才算得出</p>
           <div class="meta">
             <span class="basis">代码事实</span>
@@ -270,9 +303,9 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <div class="route-body">
         <div class="route-label">主线</div>
         <div class="route-path">仓库根目录</div>
-        <p class="route-note">这一层 19 个文件、5,405 行，先啃最重的 3 份：tree.go（951）、gin.go（862）、form_mapping.go（551）</p>
+        <p class="route-note">这一层 19 个文件、5,405 行，先啃最重的 3 份：tree.go（951）、gin.go（862）、logger.go（315）</p>
       </div>
-      <div class="route-meta"><b>2,364</b> 行<br>约 60 分钟</div>
+      <div class="route-meta"><b>2,128</b> 行<br>约 55 分钟</div>
     </div><div class="route-step" data-k="边界">
       <div class="route-n">03</div>
       <div class="route-body">
@@ -280,9 +313,9 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="route-path">其余全仓</div>
         <p class="route-note">测试、示例、类型与边角工具：不影响你回答&quot;它怎么工作&quot;，等你要改它的时候再看</p>
       </div>
-      <div class="route-meta"><b>4,134</b> 行<br>按需</div>
+      <div class="route-meta"><b>4,370</b> 行<br>按需</div>
     </div>
-    <p class="route-enough">读完前两步，3,909 行、占全仓 49%，约 1.6 小时——就够回答&quot;它怎么工作&quot;。剩下 4,134 行不影响这个答案，只在你要改它的时候才需要。</p>
+    <p class="route-enough">读完前两步，3,673 行、占全仓 46%，约 1.5 小时——就够回答&quot;它怎么工作&quot;。剩下 4,370 行不影响这个答案，只在你要改它的时候才需要。</p>
     <p class="route-foot">全仓读完 约 3.4 小时 · 时间按 40 行/分钟精读估算，行数是数出来的，分钟数是估的</p>
   </div>
 

@@ -219,6 +219,39 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/tj/commander.js/blob/1000d99/lib/command.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/command.js ↗</a>
           </div>
+            <details class="src">
+              <summary>看它读到的原文 · lib/command.js</summary>
+              <pre><code><span class="ln"> 1</span>import { EventEmitter } from &#39;node:events&#39;;
+<span class="ln"> 2</span>import childProcess from &#39;node:child_process&#39;;
+<span class="ln"> 3</span>import path from &#39;node:path&#39;;
+<span class="ln"> 4</span>import fs from &#39;node:fs&#39;;
+<span class="ln"> 5</span>import process from &#39;node:process&#39;;
+<span class="ln"> 6</span>import { stripVTControlCharacters } from &#39;node:util&#39;;
+<span class="ln"> 7</span>
+<span class="ln"> 8</span>import { Argument, humanReadableArgName } from &#39;./argument.js&#39;;
+<span class="ln"> 9</span>import { CommanderError } from &#39;./error.js&#39;;
+<span class="ln">10</span>import { Help } from &#39;./help.js&#39;;
+<span class="ln">11</span>import { Option, DualOptions } from &#39;./option.js&#39;;
+<span class="ln">12</span>import { suggestSimilar } from &#39;./suggestSimilar.js&#39;;
+<span class="ln">13</span>
+<span class="ln">14</span>export class Command extends EventEmitter {
+<span class="ln">15</span>  /**
+<span class="ln">16</span>   * Initialize a new `Command`.
+<span class="ln">17</span>   *
+<span class="ln">18</span>   * @param {string} [name]
+<span class="ln">19</span>   */
+<span class="ln">20</span>
+<span class="ln">21</span>  constructor(name) {
+<span class="ln">22</span>    super();
+<span class="ln">23</span>    /** @type {Command[]} */
+<span class="ln">24</span>    this.commands = [];
+<span class="ln">25</span>    /** @type {Option[]} */
+<span class="ln">26</span>    this.options = [];
+<span class="ln">27</span>    this.parent = null;
+<span class="ln">28</span>    this._allowUnknownOption = false;
+<span class="ln">29</span>    this._allowExcessArguments = false;
+<span class="ln">30</span>    /** @type {Argument[]} */</code></pre>
+            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -232,14 +265,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">28,469 star，今天有推送</h2>
-          <p class="detail">1806 fork · 已存在 15.3 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -288,7 +321,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
