@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/tailwindlabs/tailwindcss/blob/4a74dde/packages/tailwindcss/src/utilities.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/tailwindcss/src/utilities.ts ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · packages/tailwindcss/src/utilities.ts</summary>
-              <pre><code><span class="ln"> 1</span>import {
-<span class="ln"> 2</span>  atRoot,
-<span class="ln"> 3</span>  atRule,
-<span class="ln"> 4</span>  cloneAstNode,
-<span class="ln"> 5</span>  decl,
-<span class="ln"> 6</span>  rule,
-<span class="ln"> 7</span>  styleRule,
-<span class="ln"> 8</span>  type AstNode,
-<span class="ln"> 9</span>  type AtRule,
-<span class="ln">10</span>  type Declaration,
-<span class="ln">11</span>  type Rule,
-<span class="ln">12</span>} from &#39;./ast&#39;
-<span class="ln">13</span>import type { Candidate, CandidateModifier, NamedUtilityValue } from &#39;./candidate&#39;
-<span class="ln">14</span>import type { DesignSystem } from &#39;./design-system&#39;
-<span class="ln">15</span>import type { Theme, ThemeKey } from &#39;./theme&#39;
-<span class="ln">16</span>import { compareBreakpoints } from &#39;./utils/compare-breakpoints&#39;
-<span class="ln">17</span>import { DefaultMap } from &#39;./utils/default-map&#39;
-<span class="ln">18</span>import { dimensions } from &#39;./utils/dimensions&#39;
-<span class="ln">19</span>import { unescape } from &#39;./utils/escape&#39;
-<span class="ln">20</span>import {
-<span class="ln">21</span>  inferDataType,
-<span class="ln">22</span>  isLength,
-<span class="ln">23</span>  isPositiveInteger,
-<span class="ln">24</span>  isStrictPositiveInteger,
-<span class="ln">25</span>  isValidOpacityValue,
-<span class="ln">26</span>  isValidSpacingMultiplier,
-<span class="ln">27</span>} from &#39;./utils/infer-data-type&#39;
-<span class="ln">28</span>import { addWhitespaceAroundMathOperators } from &#39;./utils/math-operators&#39;
-<span class="ln">29</span>import { replaceShadowColors } from &#39;./utils/replace-shadow-colors&#39;
-<span class="ln">30</span>import { segment } from &#39;./utils/segment&#39;</code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -269,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=tailwindlabs%2Ftailwindcss">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/tailwindlabs/tailwindcss" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>

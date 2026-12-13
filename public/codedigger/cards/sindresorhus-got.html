@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/sindresorhus/got/blob/25cb4bf/source/core/options.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">source/core/options.ts ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · source/core/options.ts</summary>
-              <pre><code><span class="ln"> 1</span>import {
-<span class="ln"> 2</span>	promisify,
-<span class="ln"> 3</span>	inspect,
-<span class="ln"> 4</span>	isDeepStrictEqual,
-<span class="ln"> 5</span>	type InspectOptions,
-<span class="ln"> 6</span>} from &#39;node:util&#39;;
-<span class="ln"> 7</span>import {checkServerIdentity, type SecureContextOptions, type DetailedPeerCertificate} from &#39;node:tls&#39;;
-<span class="ln"> 8</span>// DO NOT use destructuring for `https.request` and `http.request` as it&#39;s not compatible with `nock`.
-<span class="ln"> 9</span>import https, {
-<span class="ln">10</span>	type RequestOptions as HttpsRequestOptions,
-<span class="ln">11</span>	type Agent as HttpsAgent,
-<span class="ln">12</span>} from &#39;node:https&#39;;
-<span class="ln">13</span>import http, {
-<span class="ln">14</span>	type Agent as HttpAgent,
-<span class="ln">15</span>	type ClientRequest,
-<span class="ln">16</span>} from &#39;node:http&#39;;
-<span class="ln">17</span>import type {Readable} from &#39;node:stream&#39;;
-<span class="ln">18</span>import {isIP, type Socket, type LookupFunction} from &#39;node:net&#39;;
-<span class="ln">19</span>import type {ClientHttp2Session} from &#39;node:http2&#39;;
-<span class="ln">20</span>import is, {assert} from &#39;@sindresorhus/is&#39;;
-<span class="ln">21</span>import lowercaseKeys from &#39;lowercase-keys&#39;;
-<span class="ln">22</span>import type {KeyvStoreAdapter} from &#39;keyv&#39;;
-<span class="ln">23</span>import type KeyvType from &#39;keyv&#39;;
-<span class="ln">24</span>import type ResponseLike from &#39;responselike&#39;;
-<span class="ln">25</span>import type {LiteralUnion} from &#39;type-fest&#39;;
-<span class="ln">26</span>import type {RequestPromise} from &#39;../as-promise/types.js&#39;;
-<span class="ln">27</span>import type {IncomingMessageWithTimings} from &#39;./utils/timer.js&#39;;
-<span class="ln">28</span>import parseLinkHeader from &#39;./parse-link-header.js&#39;;
-<span class="ln">29</span>import {decodeUint8Array, type PlainResponse, type Response} from &#39;./response.js&#39;;
-<span class="ln">30</span>import {normalizeError, type RequestError} from &#39;./errors.js&#39;;</code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -269,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=sindresorhus%2Fgot">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/sindresorhus/got" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>

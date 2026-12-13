@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/moment/moment/blob/bd9555b/moment.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">moment.js ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · moment.js</summary>
-              <pre><code><span class="ln"> 1</span>//! moment.js
-<span class="ln"> 2</span>//! version : 2.30.1
-<span class="ln"> 3</span>//! authors : Tim Wood, Iskren Chernev, Moment.js contributors
-<span class="ln"> 4</span>//! license : MIT
-<span class="ln"> 5</span>//! momentjs.com
-<span class="ln"> 6</span>
-<span class="ln"> 7</span>;(function (global, factory) {
-<span class="ln"> 8</span>    typeof exports === &#39;object&#39; &amp;&amp; typeof module !== &#39;undefined&#39; ? module.exports = factory() :
-<span class="ln"> 9</span>    typeof define === &#39;function&#39; &amp;&amp; define.amd ? define(factory) :
-<span class="ln">10</span>    global.moment = factory()
-<span class="ln">11</span>}(this, (function () { &#39;use strict&#39;;
-<span class="ln">12</span>
-<span class="ln">13</span>    var hookCallback;
-<span class="ln">14</span>
-<span class="ln">15</span>    function hooks() {
-<span class="ln">16</span>        return hookCallback.apply(null, arguments);
-<span class="ln">17</span>    }
-<span class="ln">18</span>
-<span class="ln">19</span>    // This is done to register the method called with moment()
-<span class="ln">20</span>    // without creating circular dependencies.
-<span class="ln">21</span>    function setHookCallback(callback) {
-<span class="ln">22</span>        hookCallback = callback;
-<span class="ln">23</span>    }
-<span class="ln">24</span>
-<span class="ln">25</span>    function isArray(input) {
-<span class="ln">26</span>        return (
-<span class="ln">27</span>            input instanceof Array ||
-<span class="ln">28</span>            Object.prototype.toString.call(input) === &#39;[object Array]&#39;
-<span class="ln">29</span>        );
-<span class="ln">30</span>    }</code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -241,11 +208,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">47,851 star，65 天前有推送</h2>
-          <p class="detail">7025 fork · 已存在 15.8 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">仓库自己说明：已进入维护模式</h2>
+          <p class="detail">README 原话：「⚠️ Moment.js is a legacy project, now in maintenance mode.」 · 数据上47,851 star，65 天前有推送</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">仓库自述</span>
+            <a class="ev ev-go" href="https://github.com/moment/moment/blob/bd9555b/README.md#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">README.md ↗</a>
           </div>
         </div>
       </article>
@@ -269,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=moment%2Fmoment">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/moment/moment" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>

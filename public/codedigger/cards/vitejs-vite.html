@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/vitejs/vite/blob/c126c33/packages/vite/src/node/plugins/css.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/vite/src/node/plugins/css.ts ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · packages/vite/src/node/plugins/css.ts</summary>
-              <pre><code><span class="ln"> 1</span>import fs from &#39;node:fs&#39;
-<span class="ln"> 2</span>import fsp from &#39;node:fs/promises&#39;
-<span class="ln"> 3</span>import path from &#39;node:path&#39;
-<span class="ln"> 4</span>import { fileURLToPath, pathToFileURL } from &#39;node:url&#39;
-<span class="ln"> 5</span>import type { RawSourceMap } from &#39;@jridgewell/remapping&#39;
-<span class="ln"> 6</span>import { dataToEsm } from &#39;@rollup/pluginutils&#39;
-<span class="ln"> 7</span>import { WorkerWithFallback } from &#39;artichokie&#39;
-<span class="ln"> 8</span>import type Less from &#39;less&#39;
-<span class="ln"> 9</span>import type {
-<span class="ln">10</span>  TransformAttributeResult as LightningCssTransformAttributeResult,
-<span class="ln">11</span>  TransformResult as LightningCssTransformResult,
-<span class="ln">12</span>} from &#39;lightningcss&#39;
-<span class="ln">13</span>import MagicString from &#39;magic-string&#39;
-<span class="ln">14</span>import colors from &#39;picocolors&#39;
-<span class="ln">15</span>import type * as PostCSS from &#39;postcss&#39;
-<span class="ln">16</span>import postcssrc from &#39;postcss-load-config&#39;
-<span class="ln">17</span>import type {
-<span class="ln">18</span>  ExistingRawSourceMap,
-<span class="ln">19</span>  InternalModuleFormat,
-<span class="ln">20</span>  MinimalPluginContext,
-<span class="ln">21</span>  OutputAsset,
-<span class="ln">22</span>  OutputChunk,
-<span class="ln">23</span>  RenderedChunk,
-<span class="ln">24</span>  RenderedModule,
-<span class="ln">25</span>  RollupError,
-<span class="ln">26</span>  SourceMapInput,
-<span class="ln">27</span>} from &#39;rolldown&#39;
-<span class="ln">28</span>import type Sass from &#39;sass&#39;
-<span class="ln">29</span>import type Stylus from &#39;stylus&#39;
-<span class="ln">30</span>import { globSync } from &#39;tinyglobby&#39;</code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -242,7 +209,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
           <h2 class="claim">84,529 star，2 天前有推送</h2>
-          <p class="detail">9364 fork · 已存在 6.6 年 · 提交频率要完整 git 历史才算得出</p>
+          <p class="detail">9365 fork · 已存在 6.6 年 · 提交频率要完整 git 历史才算得出</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <span class="ev">GitHub 元数据</span>
@@ -269,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=vitejs%2Fvite">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/vitejs/vite" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>

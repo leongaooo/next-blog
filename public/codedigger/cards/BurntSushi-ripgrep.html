@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/BurntSushi/ripgrep/blob/0856f39/crates/core/flags/defs.rs#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">crates/core/flags/defs.rs ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · crates/core/flags/defs.rs</summary>
-              <pre><code><span class="ln"> 1</span>/*!
-<span class="ln"> 2</span>Defines all of the flags available in ripgrep.
-<span class="ln"> 3</span>
-<span class="ln"> 4</span>Each flag corresponds to a unit struct with a corresponding implementation
-<span class="ln"> 5</span>of `Flag`. Note that each implementation of `Flag` might actually have many
-<span class="ln"> 6</span>possible manifestations of the same &quot;flag.&quot; That is, each implementation of
-<span class="ln"> 7</span>`Flag` can have the following flags available to an end user of ripgrep:
-<span class="ln"> 8</span>
-<span class="ln"> 9</span>* The long flag name.
-<span class="ln">10</span>* An optional short flag name.
-<span class="ln">11</span>* An optional negated long flag name.
-<span class="ln">12</span>* An arbitrarily long list of aliases.
-<span class="ln">13</span>
-<span class="ln">14</span>The idea is that even though there are multiple flags that a user can type,
-<span class="ln">15</span>one implementation of `Flag` corresponds to a single _logical_ flag inside of
-<span class="ln">16</span>ripgrep. For example, `-E`, `--encoding` and `--no-encoding` all manipulate the
-<span class="ln">17</span>same encoding state in ripgrep.
-<span class="ln">18</span>*/
-<span class="ln">19</span>
-<span class="ln">20</span>use std::{path::PathBuf, sync::LazyLock};
-<span class="ln">21</span>
-<span class="ln">22</span>use {anyhow::Context as AnyhowContext, bstr::ByteVec};
-<span class="ln">23</span>
-<span class="ln">24</span>use crate::flags::{
-<span class="ln">25</span>    Category, Flag, FlagValue,
-<span class="ln">26</span>    lowargs::{
-<span class="ln">27</span>        BinaryMode, BoundaryMode, BufferMode, CaseMode, ColorChoice,
-<span class="ln">28</span>        ContextMode, EncodingMode, EngineChoice, GenerateMode, InputSource,
-<span class="ln">29</span>        LoggingMode, LowArgs, MmapMode, Mode, PatternSource, SearchMode,
-<span class="ln">30</span>        SortMode, SortModeKind, SpecialMode, TypeChange,</code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -269,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=BurntSushi%2Fripgrep">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/BurntSushi/ripgrep" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>

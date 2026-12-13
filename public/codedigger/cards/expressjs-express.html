@@ -192,39 +192,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/expressjs/express/blob/a419aa7/lib/utils.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/utils.js ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · lib/utils.js</summary>
-              <pre><code><span class="ln"> 1</span>/*!
-<span class="ln"> 2</span> * express
-<span class="ln"> 3</span> * Copyright(c) 2009-2013 TJ Holowaychuk
-<span class="ln"> 4</span> * Copyright(c) 2014-2015 Douglas Christopher Wilson
-<span class="ln"> 5</span> * MIT Licensed
-<span class="ln"> 6</span> */
-<span class="ln"> 7</span>
-<span class="ln"> 8</span>&#39;use strict&#39;;
-<span class="ln"> 9</span>
-<span class="ln">10</span>/**
-<span class="ln">11</span> * Module dependencies.
-<span class="ln">12</span> * @api private
-<span class="ln">13</span> */
-<span class="ln">14</span>
-<span class="ln">15</span>var { METHODS } = require(&#39;node:http&#39;);
-<span class="ln">16</span>var contentType = require(&#39;content-type&#39;);
-<span class="ln">17</span>var etag = require(&#39;etag&#39;);
-<span class="ln">18</span>var mime = require(&#39;mime-types&#39;)
-<span class="ln">19</span>var proxyaddr = require(&#39;proxy-addr&#39;);
-<span class="ln">20</span>var qs = require(&#39;qs&#39;);
-<span class="ln">21</span>var querystring = require(&#39;node:querystring&#39;);
-<span class="ln">22</span>const { Buffer } = require(&#39;node:buffer&#39;);
-<span class="ln">23</span>
-<span class="ln">24</span>
-<span class="ln">25</span>/**
-<span class="ln">26</span> * A list of lowercased HTTP methods that are supported by Node.js.
-<span class="ln">27</span> * @api private
-<span class="ln">28</span> */
-<span class="ln">29</span>exports.methods = METHODS.map((method) =&gt; method.toLowerCase());
-<span class="ln">30</span></code></pre>
-            </details>
         </div>
       </article>
       <article class="judge b-code">
@@ -241,7 +208,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">69,706 star，12 天前有推送</h2>
+          <h2 class="claim">69,707 star，12 天前有推送</h2>
           <p class="detail">26212 fork · 已存在 17.5 年 · 提交频率要完整 git 历史才算得出</p>
           <div class="meta">
             <span class="basis">代码事实</span>
@@ -258,39 +225,6 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
             <span class="basis">代码事实</span>
             <a class="ev ev-go" href="https://github.com/expressjs/express/blob/a419aa7/lib/response.js#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">lib/response.js ↗</a>
           </div>
-            <details class="src">
-              <summary>看它读到的原文 · lib/response.js</summary>
-              <pre><code><span class="ln"> 1</span>/*!
-<span class="ln"> 2</span> * express
-<span class="ln"> 3</span> * Copyright(c) 2009-2013 TJ Holowaychuk
-<span class="ln"> 4</span> * Copyright(c) 2014-2015 Douglas Christopher Wilson
-<span class="ln"> 5</span> * MIT Licensed
-<span class="ln"> 6</span> */
-<span class="ln"> 7</span>
-<span class="ln"> 8</span>&#39;use strict&#39;;
-<span class="ln"> 9</span>
-<span class="ln">10</span>/**
-<span class="ln">11</span> * Module dependencies.
-<span class="ln">12</span> * @private
-<span class="ln">13</span> */
-<span class="ln">14</span>
-<span class="ln">15</span>var contentDisposition = require(&#39;content-disposition&#39;);
-<span class="ln">16</span>var createError = require(&#39;http-errors&#39;)
-<span class="ln">17</span>var deprecate = require(&#39;depd&#39;)(&#39;express&#39;);
-<span class="ln">18</span>var encodeUrl = require(&#39;encodeurl&#39;);
-<span class="ln">19</span>var escapeHtml = require(&#39;escape-html&#39;);
-<span class="ln">20</span>var http = require(&#39;node:http&#39;);
-<span class="ln">21</span>var onFinished = require(&#39;on-finished&#39;);
-<span class="ln">22</span>var mime = require(&#39;mime-types&#39;)
-<span class="ln">23</span>var path = require(&#39;node:path&#39;);
-<span class="ln">24</span>var pathIsAbsolute = require(&#39;node:path&#39;).isAbsolute;
-<span class="ln">25</span>var statuses = require(&#39;statuses&#39;)
-<span class="ln">26</span>var sign = require(&#39;cookie-signature&#39;).sign;
-<span class="ln">27</span>var normalizeType = require(&#39;./utils&#39;).normalizeType;
-<span class="ln">28</span>var normalizeTypes = require(&#39;./utils&#39;).normalizeTypes;
-<span class="ln">29</span>var setCharset = require(&#39;./utils&#39;).setCharset;
-<span class="ln">30</span>var cookie = require(&#39;cookie&#39;);</code></pre>
-            </details>
         </div>
       </article>
 
@@ -302,6 +236,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="https://codedigger.leongao.me/?repo=expressjs%2Fexpress">换个仓库再判一次 →</a>
     <a class="btn ghost" href="https://github.com/expressjs/express" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://codedigger.leongao.me/cards/method.html">这些判断怎么算的</a>
   </div>
 
   <footer>
