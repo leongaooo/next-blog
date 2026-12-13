@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>判定卡库 · 36 个仓库，每个都给五条判断 · 码探</title>
-<meta name="description" content="36 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
+<title>判定卡库 · 42 个仓库，每个都给五条判断 · 码探</title>
+<meta name="description" content="42 个真实开源仓库的代码结构判定：值不值得读、从哪读起、引入代价、维护活跃度、改哪里会疼。每条结论回指源码。">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/">
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
@@ -223,7 +223,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <header class="hero">
     <h1 class="headline">判定卡库</h1>
-    <p class="about">36 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
+    <p class="about">42 个真实仓库，每个先出五条判断再谈问题。判断按决策顺序排：值不值得读、从哪读起、能不能直接用、敢不敢依赖、改哪里会疼。每条都带出处，读不到的就写读不到。每张卡后面还有一份投入预算：骨架 → 主线 → 边界，估到分钟，并画出"读到哪算够"的那条线。</p>
   </header>
   <div class="sectitle">对读 · 同类两个，先看哪个</div>
   <div class="duos"><a class="duo" href="./compare/expressjs-express-vs-fastify-fastify.html">
@@ -243,7 +243,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <span class="dn">Alpine<em>vs</em>jQuery</span>
     <span class="dq">体量、主体、五条判断放在一起比</span>
   </a></div>
-  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>36</b></button><button type="button" class="chip" data-k="library">库<b>17</b></button><button type="button" class="chip" data-k="monorepo">多包<b>16</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
+  <div class="filters"><button type="button" class="chip on" data-k="all">全部<b>42</b></button><button type="button" class="chip" data-k="library">库<b>17</b></button><button type="button" class="chip" data-k="monorepo">多包<b>21</b></button><button type="button" class="chip" data-k="app">应用<b>1</b></button><button type="button" class="chip" data-k="cli">命令行<b>1</b></button><button type="button" class="chip" data-k="script-collection">脚本<b>2</b></button><input class="search" id="q" type="search" placeholder="搜仓库名或结论" aria-label="搜索"></div>
   <div class="sectitle">按收录顺序</div>
   <div class="list">
     <a class="row" data-shape="monorepo" data-q="vitejs/vite vitejs/vite 是多包仓库，主体在 packages/vite/，最重的是 packages/vite/src/node/plugins/css.ts" href="./vitejs-vite.html">
@@ -497,6 +497,48 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <span class="rside"><span class="rk">多包</span><span class="rf">1199 文件 · 47,893 行</span></span>
       </div>
       <div class="rh">trpc/trpc 是多包仓库，主体在 packages/server/，最重的是 packages/openapi/src/generate.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="vuejs/pinia vuejs/pinia 是多包仓库，主体在 packages/pinia/，地基是 packages/pinia/src/index.ts" href="./vuejs-pinia.html">
+      <div class="rowhead">
+        <span class="rn">vuejs/<b>pinia</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">231 文件 · 5,786 行</span></span>
+      </div>
+      <div class="rh">vuejs/pinia 是多包仓库，主体在 packages/pinia/，地基是 packages/pinia/src/index.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="sveltejs/svelte sveltejs/svelte 是多包仓库，主体在 packages/svelte/，最重的是 packages/svelte/src/internal/client/reactivity/batch.js" href="./sveltejs-svelte.html">
+      <div class="rowhead">
+        <span class="rn">sveltejs/<b>svelte</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">4687 文件 · 80,281 行</span></span>
+      </div>
+      <div class="rh">sveltejs/svelte 是多包仓库，主体在 packages/svelte/，最重的是 packages/svelte/src/internal/client/reactivity/batch.js</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="honojs/hono honojs/hono 是多包仓库，主体在 src/，地基是 src/context.ts" href="./honojs-hono.html">
+      <div class="rowhead">
+        <span class="rn">honojs/<b>hono</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">425 文件 · 28,114 行</span></span>
+      </div>
+      <div class="rh">honojs/hono 是多包仓库，主体在 src/，地基是 src/context.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="unocss/unocss unocss/unocss 是多包仓库，主体在 packages-presets/，最重的是 packages-engine/core/src/generator.ts" href="./unocss-unocss.html">
+      <div class="rowhead">
+        <span class="rn">unocss/<b>unocss</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">1185 文件 · 43,579 行</span></span>
+      </div>
+      <div class="rh">unocss/unocss 是多包仓库，主体在 packages-presets/，最重的是 packages-engine/core/src/generator.ts</div>
+    </a>
+    <a class="row" data-shape="monorepo" data-q="nuxt/nuxt nuxt/nuxt 是多包仓库，主体在 packages/nuxt/，最重的是 packages/nitro-compat/src/scope.ts" href="./nuxt-nuxt.html">
+      <div class="rowhead">
+        <span class="rn">nuxt/<b>nuxt</b></span>
+        <span class="rside"><span class="rk">多包</span><span class="rf">2209 文件 · 91,804 行</span></span>
+      </div>
+      <div class="rh">nuxt/nuxt 是多包仓库，主体在 packages/nuxt/，最重的是 packages/nitro-compat/src/scope.ts</div>
+    </a>
+    <a class="row" data-shape="cli" data-q="evanw/esbuild evanw/esbuild 是命令行工具，主体在 internal/css_parser/，最重的是 scripts/end-to-end-tests.js" href="./evanw-esbuild.html">
+      <div class="rowhead">
+        <span class="rn">evanw/<b>esbuild</b></span>
+        <span class="rside"><span class="rk">命令行</span><span class="rf">300 文件 · 120,913 行</span></span>
+      </div>
+      <div class="rh">evanw/esbuild 是命令行工具，主体在 internal/css_parser/，最重的是 scripts/end-to-end-tests.js</div>
     </a></div>
   <div class="empty" id="none">没有匹配的仓库，换个词试试。</div>
   <div class="duos" style="margin:14px 0 22px">
@@ -507,7 +549,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </a>
   <a class="duo" href="./report.html">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 36 个仓库摆在一起看</span>
+    <span class="dn">把 42 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <a class="duo" href="./method.html">
@@ -518,7 +560,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   </div>
   <a class="duo" href="./report.html" style="display:none">
     <span class="dvs">横向体检</span>
-    <span class="dn">把 36 个仓库摆在一起看</span>
+    <span class="dn">把 42 个仓库摆在一起看</span>
     <span class="dq">类型分布、主体占比、依赖数量、谁被引用最多</span>
   </a>
   <div class="cta">
