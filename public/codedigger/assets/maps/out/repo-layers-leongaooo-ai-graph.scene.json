@@ -22,7 +22,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [173, 154, 241, 520],
+      "bbox": [
+        173,
+        154,
+        241,
+        520
+      ],
       "viewElementId": "node-eval"
     },
     {
@@ -31,7 +36,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [255, 300.36, 323, 520],
+      "bbox": [
+        255,
+        300.36,
+        323,
+        520
+      ],
       "viewElementId": "node-tools"
     },
     {
@@ -40,7 +50,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "dashed",
-      "bbox": [345, 493.2, 413, 520],
+      "bbox": [
+        345,
+        493.2,
+        413,
+        520
+      ],
       "viewElementId": "node-schema"
     },
     {
@@ -49,7 +64,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [427, 363.08, 495, 520],
+      "bbox": [
+        427,
+        363.08,
+        495,
+        520
+      ],
       "viewElementId": "node-demos"
     },
     {
@@ -58,7 +78,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "dashed",
-      "bbox": [517, 391.23, 585, 520],
+      "bbox": [
+        517,
+        391.23,
+        585,
+        520
+      ],
       "viewElementId": "node-assets"
     },
     {
@@ -67,7 +92,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "dashed",
-      "bbox": [607, 426.93, 675, 520],
+      "bbox": [
+        607,
+        426.93,
+        675,
+        520
+      ],
       "viewElementId": "node-art"
     },
     {
@@ -76,7 +106,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "dashed",
-      "bbox": [697, 473.97, 765, 520],
+      "bbox": [
+        697,
+        473.97,
+        765,
+        520
+      ],
       "viewElementId": "node-showcase"
     },
     {
@@ -85,7 +120,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [787, 485.58, 855, 520],
+      "bbox": [
+        787,
+        485.58,
+        855,
+        520
+      ],
       "viewElementId": "node-examples"
     },
     {
@@ -94,7 +134,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [877, 509.3, 945, 520],
+      "bbox": [
+        877,
+        509.3,
+        945,
+        520
+      ],
       "viewElementId": "node-templates"
     },
     {
@@ -103,7 +148,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [959, 452.76, 1027, 520],
+      "bbox": [
+        959,
+        452.76,
+        1027,
+        520
+      ],
       "viewElementId": "node-docs"
     },
     {
@@ -112,7 +162,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [1041, 441.87, 1109, 520],
+      "bbox": [
+        1041,
+        441.87,
+        1109,
+        520
+      ],
       "viewElementId": "node-root"
     },
     {
@@ -121,7 +176,12 @@
       "kind": "edge",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [283, 260.36, 467, 361.08],
+      "bbox": [
+        283,
+        260.36,
+        467,
+        361.08
+      ],
       "label": "imports",
       "viewElementId": "edge-demos-tools-0"
     },
@@ -131,7 +191,12 @@
       "kind": "edge",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [201, 96, 295, 298.36],
+      "bbox": [
+        201,
+        96,
+        295,
+        298.36
+      ],
       "label": "imports",
       "viewElementId": "edge-eval-tools-1"
     }
@@ -139,23 +204,48 @@
   "bands": [
     {
       "id": "band-app",
-      "bbox": [173, 150, 241, 520]
+      "bbox": [
+        173,
+        150,
+        241,
+        520
+      ]
     },
     {
       "id": "band-core",
-      "bbox": [255, 150, 413, 520]
+      "bbox": [
+        255,
+        150,
+        413,
+        520
+      ]
     },
     {
       "id": "band-asset",
-      "bbox": [427, 150, 945, 520]
+      "bbox": [
+        427,
+        150,
+        945,
+        520
+      ]
     },
     {
       "id": "band-docs",
-      "bbox": [959, 150, 1027, 520]
+      "bbox": [
+        959,
+        150,
+        1027,
+        520
+      ]
     },
     {
       "id": "band-other",
-      "bbox": [1041, 150, 1109, 520]
+      "bbox": [
+        1041,
+        150,
+        1109,
+        520
+      ]
     }
   ],
   "metrics": {

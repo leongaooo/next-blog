@@ -22,7 +22,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 254, 209.09, 284],
+      "bbox": [
+        30,
+        254,
+        209.09,
+        284
+      ],
       "viewElementId": "node-eval"
     },
     {
@@ -31,7 +36,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [209.09, 254, 273.59, 284],
+      "bbox": [
+        209.09,
+        254,
+        273.59,
+        284
+      ],
       "viewElementId": "node-tools"
     },
     {
@@ -40,7 +50,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [273.59, 254, 306.52, 284],
+      "bbox": [
+        273.59,
+        254,
+        306.52,
+        284
+      ],
       "viewElementId": "node-demos"
     },
     {
@@ -49,7 +64,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [306.52, 254, 328.69, 284],
+      "bbox": [
+        306.52,
+        254,
+        328.69,
+        284
+      ],
       "viewElementId": "node-assets"
     },
     {
@@ -58,7 +78,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [328.69, 254, 340.27, 284],
+      "bbox": [
+        328.69,
+        254,
+        340.27,
+        284
+      ],
       "viewElementId": "node-art"
     },
     {
@@ -67,7 +92,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 398, 360, 479],
+      "bbox": [
+        30,
+        398,
+        360,
+        479
+      ],
       "viewElementId": "node-eval"
     },
     {
@@ -76,7 +106,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 522, 360, 585],
+      "bbox": [
+        30,
+        522,
+        360,
+        585
+      ],
       "viewElementId": "node-tools"
     },
     {
@@ -85,7 +120,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 592, 360, 631],
+      "bbox": [
+        30,
+        592,
+        360,
+        631
+      ],
       "viewElementId": "node-schema"
     },
     {
@@ -94,7 +134,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 674, 360, 723],
+      "bbox": [
+        30,
+        674,
+        360,
+        723
+      ],
       "viewElementId": "node-demos"
     },
     {
@@ -103,7 +148,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 730, 360, 779],
+      "bbox": [
+        30,
+        730,
+        360,
+        779
+      ],
       "viewElementId": "node-assets"
     },
     {
@@ -112,7 +162,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 786, 360, 825],
+      "bbox": [
+        30,
+        786,
+        360,
+        825
+      ],
       "viewElementId": "node-art"
     },
     {
@@ -121,7 +176,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 832, 360, 871],
+      "bbox": [
+        30,
+        832,
+        360,
+        871
+      ],
       "viewElementId": "node-showcase"
     },
     {
@@ -130,7 +190,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 878, 360, 917],
+      "bbox": [
+        30,
+        878,
+        360,
+        917
+      ],
       "viewElementId": "node-examples"
     },
     {
@@ -139,7 +204,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 924, 360, 963],
+      "bbox": [
+        30,
+        924,
+        360,
+        963
+      ],
       "viewElementId": "node-templates"
     },
     {
@@ -148,7 +218,12 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 1006, 360, 1045],
+      "bbox": [
+        30,
+        1006,
+        360,
+        1045
+      ],
       "viewElementId": "node-docs"
     },
     {
@@ -157,30 +232,60 @@
       "kind": "node",
       "status": "supported",
       "lineStyle": "solid",
-      "bbox": [30, 1088, 360, 1127],
+      "bbox": [
+        30,
+        1088,
+        360,
+        1127
+      ],
       "viewElementId": "node-root"
     }
   ],
   "bands": [
     {
       "id": "band-app",
-      "bbox": [30, 370, 360, 478]
+      "bbox": [
+        30,
+        370,
+        360,
+        478
+      ]
     },
     {
       "id": "band-core",
-      "bbox": [30, 494, 360, 630]
+      "bbox": [
+        30,
+        494,
+        360,
+        630
+      ]
     },
     {
       "id": "band-asset",
-      "bbox": [30, 646, 360, 962]
+      "bbox": [
+        30,
+        646,
+        360,
+        962
+      ]
     },
     {
       "id": "band-docs",
-      "bbox": [30, 978, 360, 1044]
+      "bbox": [
+        30,
+        978,
+        360,
+        1044
+      ]
     },
     {
       "id": "band-other",
-      "bbox": [30, 1060, 360, 1126]
+      "bbox": [
+        30,
+        1060,
+        360,
+        1126
+      ]
     }
   ],
   "metrics": {

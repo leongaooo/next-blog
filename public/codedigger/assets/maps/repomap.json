@@ -7,8 +7,12 @@
       "name": "eval",
       "dir": "eval/",
       "summary": "口径：修复 harness 是确定性的 patch 执行器，不是 LLM Agent。",
-      "entryFiles": ["eval/run-eval.mjs"],
-      "dependsOn": ["tools"],
+      "entryFiles": [
+        "eval/run-eval.mjs"
+      ],
+      "dependsOn": [
+        "tools"
+      ],
       "layer": "app",
       "fileCount": 68,
       "lineCount": 29277
@@ -32,7 +36,9 @@
       "dir": "demos/",
       "summary": "五个 demo 共用同一套 MCP 工具，不允许为单个 demo 写专用工具。",
       "entryFiles": [],
-      "dependsOn": ["tools"],
+      "dependsOn": [
+        "tools"
+      ],
       "layer": "asset",
       "fileCount": 22,
       "lineCount": 5382

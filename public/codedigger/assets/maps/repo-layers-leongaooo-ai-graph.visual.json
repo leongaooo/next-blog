@@ -137,7 +137,9 @@
         "lineCount": 29277,
         "summary": "口径：修复 harness 是确定性的 patch 执行器，不是 LLM Agent。",
         "status": "supported",
-        "sourceRefs": ["loc-eval"]
+        "sourceRefs": [
+          "loc-eval"
+        ]
       },
       {
         "id": "ent-tools",
@@ -148,7 +150,9 @@
         "lineCount": 10544,
         "summary": "44 个文件，主要集中在 lib、runtime、motif-builders",
         "status": "supported",
-        "sourceRefs": ["loc-tools"]
+        "sourceRefs": [
+          "loc-tools"
+        ]
       },
       {
         "id": "ent-schema",
@@ -159,7 +163,9 @@
         "lineCount": 157,
         "summary": "1 个文件，平铺在模块根目录",
         "status": "supported",
-        "sourceRefs": ["loc-schema"]
+        "sourceRefs": [
+          "loc-schema"
+        ]
       },
       {
         "id": "ent-demos",
@@ -170,7 +176,9 @@
         "lineCount": 5382,
         "summary": "五个 demo 共用同一套 MCP 工具，不允许为单个 demo 写专用工具。",
         "status": "supported",
-        "sourceRefs": ["loc-demos"]
+        "sourceRefs": [
+          "loc-demos"
+        ]
       },
       {
         "id": "ent-assets",
@@ -181,7 +189,9 @@
         "lineCount": 3624,
         "summary": "32 个文件，主要集中在 scenes、motifs",
         "status": "supported",
-        "sourceRefs": ["loc-assets"]
+        "sourceRefs": [
+          "loc-assets"
+        ]
       },
       {
         "id": "ent-art",
@@ -192,7 +202,9 @@
         "lineCount": 1893,
         "summary": "4 个文件，平铺在模块根目录",
         "status": "supported",
-        "sourceRefs": ["loc-art"]
+        "sourceRefs": [
+          "loc-art"
+        ]
       },
       {
         "id": "ent-showcase",
@@ -203,7 +215,9 @@
         "lineCount": 463,
         "summary": "7 个文件，主要集中在 illustrations",
         "status": "supported",
-        "sourceRefs": ["loc-showcase"]
+        "sourceRefs": [
+          "loc-showcase"
+        ]
       },
       {
         "id": "ent-examples",
@@ -214,7 +228,9 @@
         "lineCount": 259,
         "summary": "8 个文件，主要集中在 showcase、covers、launch",
         "status": "supported",
-        "sourceRefs": ["loc-examples"]
+        "sourceRefs": [
+          "loc-examples"
+        ]
       },
       {
         "id": "ent-templates",
@@ -225,7 +241,9 @@
         "lineCount": 25,
         "summary": "1 个文件，平铺在模块根目录",
         "status": "supported",
-        "sourceRefs": ["loc-templates"]
+        "sourceRefs": [
+          "loc-templates"
+        ]
       },
       {
         "id": "ent-docs",
@@ -236,7 +254,9 @@
         "lineCount": 988,
         "summary": "8 个文件，平铺在模块根目录",
         "status": "supported",
-        "sourceRefs": ["loc-docs"]
+        "sourceRefs": [
+          "loc-docs"
+        ]
       },
       {
         "id": "ent-root",
@@ -247,7 +267,9 @@
         "lineCount": 1334,
         "summary": "为软件界面、产品网站和开发文档生成可直接使用的 SVG 插画。",
         "status": "supported",
-        "sourceRefs": ["loc-root"]
+        "sourceRefs": [
+          "loc-root"
+        ]
       }
     ],
     "relations": [
@@ -257,7 +279,9 @@
         "to": "ent-tools",
         "label": "imports",
         "status": "supported",
-        "sourceRefs": ["loc-edge-0"]
+        "sourceRefs": [
+          "loc-edge-0"
+        ]
       },
       {
         "id": "r-eval-tools-1",
@@ -265,7 +289,9 @@
         "to": "ent-tools",
         "label": "imports",
         "status": "supported",
-        "sourceRefs": ["loc-edge-1"]
+        "sourceRefs": [
+          "loc-edge-1"
+        ]
       }
     ],
     "claims": [
@@ -288,91 +314,117 @@
         "label": "eval 行数",
         "value": 29277,
         "unit": "行",
-        "sourceRefs": ["loc-eval"]
+        "sourceRefs": [
+          "loc-eval"
+        ]
       },
       {
         "id": "m-tools-lines",
         "label": "tools 行数",
         "value": 10544,
         "unit": "行",
-        "sourceRefs": ["loc-tools"]
+        "sourceRefs": [
+          "loc-tools"
+        ]
       },
       {
         "id": "m-schema-lines",
         "label": "schema 行数",
         "value": 157,
         "unit": "行",
-        "sourceRefs": ["loc-schema"]
+        "sourceRefs": [
+          "loc-schema"
+        ]
       },
       {
         "id": "m-demos-lines",
         "label": "demos 行数",
         "value": 5382,
         "unit": "行",
-        "sourceRefs": ["loc-demos"]
+        "sourceRefs": [
+          "loc-demos"
+        ]
       },
       {
         "id": "m-assets-lines",
         "label": "assets 行数",
         "value": 3624,
         "unit": "行",
-        "sourceRefs": ["loc-assets"]
+        "sourceRefs": [
+          "loc-assets"
+        ]
       },
       {
         "id": "m-art-lines",
         "label": "art 行数",
         "value": 1893,
         "unit": "行",
-        "sourceRefs": ["loc-art"]
+        "sourceRefs": [
+          "loc-art"
+        ]
       },
       {
         "id": "m-showcase-lines",
         "label": "showcase 行数",
         "value": 463,
         "unit": "行",
-        "sourceRefs": ["loc-showcase"]
+        "sourceRefs": [
+          "loc-showcase"
+        ]
       },
       {
         "id": "m-examples-lines",
         "label": "examples 行数",
         "value": 259,
         "unit": "行",
-        "sourceRefs": ["loc-examples"]
+        "sourceRefs": [
+          "loc-examples"
+        ]
       },
       {
         "id": "m-templates-lines",
         "label": "templates 行数",
         "value": 25,
         "unit": "行",
-        "sourceRefs": ["loc-templates"]
+        "sourceRefs": [
+          "loc-templates"
+        ]
       },
       {
         "id": "m-docs-lines",
         "label": "docs 行数",
         "value": 988,
         "unit": "行",
-        "sourceRefs": ["loc-docs"]
+        "sourceRefs": [
+          "loc-docs"
+        ]
       },
       {
         "id": "m-root-lines",
         "label": "root 行数",
         "value": 1334,
         "unit": "行",
-        "sourceRefs": ["loc-root"]
+        "sourceRefs": [
+          "loc-root"
+        ]
       },
       {
         "id": "m-files",
         "label": "文件总数",
         "value": 206,
         "unit": "个",
-        "sourceRefs": ["loc-stats"]
+        "sourceRefs": [
+          "loc-stats"
+        ]
       },
       {
         "id": "m-total-lines",
         "label": "代码行总数",
         "value": 53946,
         "unit": "行",
-        "sourceRefs": ["loc-stats"]
+        "sourceRefs": [
+          "loc-stats"
+        ]
       }
     ],
     "unknowns": [
@@ -442,13 +494,18 @@
         "id": "band-app",
         "ref": "l-app",
         "label": "应用",
-        "nodes": ["node-eval"]
+        "nodes": [
+          "node-eval"
+        ]
       },
       {
         "id": "band-core",
         "ref": "l-core",
         "label": "核心",
-        "nodes": ["node-tools", "node-schema"]
+        "nodes": [
+          "node-tools",
+          "node-schema"
+        ]
       },
       {
         "id": "band-asset",
@@ -467,13 +524,17 @@
         "id": "band-docs",
         "ref": "l-docs",
         "label": "文档",
-        "nodes": ["node-docs"]
+        "nodes": [
+          "node-docs"
+        ]
       },
       {
         "id": "band-other",
         "ref": "l-other",
         "label": "其他",
-        "nodes": ["node-root"]
+        "nodes": [
+          "node-root"
+        ]
       }
     ],
     "edges": [
