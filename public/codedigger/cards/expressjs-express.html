@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>expressjs/express 值不值得读？5 条判断，每条都能回指源码 · 码探</title>
-<meta name="description" content="主体在 lib/，2,771 行。6 个文件 · 被 3 个模块引用 · 占全仓 56%（分母 4,960 行，只算代码，不含测试与文档）">
+<meta name="description" content="主体在 lib/，2,771 行。6 个文件 · 被 2 个模块引用 · 占全仓 100%（分母 2,783 行，只算代码，不含测试与文档）">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/expressjs-express.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="expressjs/express 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 lib/，2,771 行。6 个文件 · 被 3 个模块引用 · 占全仓 56%（分母 4,960 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 lib/，2,771 行。6 个文件 · 被 2 个模块引用 · 占全仓 100%（分母 2,783 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/expressjs-express.html">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"expressjs/express 值不值得读","about":{"@type":"SoftwareSourceCode","name":"expressjs/express","codeRepository":"https://github.com/expressjs/express"},"datePublished":"2026-12-12","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"expressjs/express 值不值得读","about":{"@type":"SoftwareSourceCode","name":"expressjs/express","codeRepository":"https://github.com/expressjs/express"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
   --line:#243138;--soft:#1a242a;
@@ -151,11 +151,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
     <p class="verdict">expressjs/express 是可安装的库，主体在 lib/，地基是 lib/utils.js</p>
     <p class="about">Fast, unopinionated, minimalist web framework for Node.js.</p>
     <div class="stats">
-      <span class="stat"><b>147</b> 文件</span>
-      <span class="stat"><b>4,960</b> 行代码</span>
-      <span class="stat"><b>4</b> 模块</span>
-      <span class="stat">修订 <b>43fca52</b></span>
-      <span class="stat">判定于 <b>2026-12-12</b></span>
+      <span class="stat"><b>101</b> 文件</span>
+      <span class="stat"><b>2,783</b> 行代码</span>
+      <span class="stat"><b>3</b> 模块</span>
+      <span class="stat">修订 <b>a419aa7</b></span>
+      <span class="stat">判定于 <b>2026-12-13</b></span>
     </div>
   </header>
 
@@ -165,7 +165,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
         <div class="num" aria-hidden="true">01</div>
         <div class="body">
           <h2 class="claim">主体在 lib/，2,771 行</h2>
-          <p class="detail">6 个文件 · 被 3 个模块引用 · 占全仓 56%（分母 4,960 行，只算代码，不含测试与文档）</p>
+          <p class="detail">6 个文件 · 被 2 个模块引用 · 占全仓 100%（分母 2,783 行，只算代码，不含测试与文档）</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <span class="ev">lib/</span>
@@ -194,14 +194,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           </div>
         </div>
       </article>
-      <article class="judge b-code">
+      <article class="judge b-infer">
         <div class="num" aria-hidden="true">04</div>
         <div class="body">
-          <h2 class="claim">69,703 star，11 天前有推送</h2>
-          <p class="detail">26199 fork · 已存在 17.5 年 · 提交频率要完整 git 历史才算得出</p>
+          <h2 class="claim">活跃度无法核实</h2>
+          <p class="detail">既没有完整 git 历史，也拿不到外部元数据</p>
           <div class="meta">
-            <span class="basis">代码事实</span>
-            <span class="ev">GitHub 元数据</span>
+            <span class="basis">推断</span>
+            <span class="ev">git log</span>
           </div>
         </div>
       </article>
@@ -219,7 +219,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 
   <div class="sectitle">边界</div><div class="unknowns">
       <h3>这里我不知道</h3>
-      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li></ul></div>
+      <ul><li>没有 git 历史，活跃度与贡献者无法评估</li><li>拿不到外部共识（star / fork / 归档状态），不代表它没人用</li></ul></div>
 
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>leongaooo/codedigger 值不值得读？5 条判断，每条都能回指源码 · 码探</title>
-<meta name="description" content="主体在 src/，2,585 行。16 个文件 · 占全仓 89%（分母 2,920 行，只算代码，不含测试与文档）">
+<meta name="description" content="主体在 src/，7,345 行。24 个文件 · 占全仓 81%（分母 9,105 行，只算代码，不含测试与文档）">
 <link rel="canonical" href="https://codedigger.leongao.me/cards/leongaooo-codedigger.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="leongaooo/codedigger 值不值得读？5 条判断，每条都能回指源码">
-<meta property="og:description" content="主体在 src/，2,585 行。16 个文件 · 占全仓 89%（分母 2,920 行，只算代码，不含测试与文档）">
+<meta property="og:description" content="主体在 src/，7,345 行。24 个文件 · 占全仓 81%（分母 9,105 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/leongaooo-codedigger.html">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"leongaooo/codedigger 值不值得读","about":{"@type":"SoftwareSourceCode","name":"leongaooo/codedigger","codeRepository":"https://github.com/leongaooo/codedigger"},"datePublished":"2026-12-12","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"leongaooo/codedigger 值不值得读","about":{"@type":"SoftwareSourceCode","name":"leongaooo/codedigger","codeRepository":"https://github.com/leongaooo/codedigger"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"}}</script>
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
   --line:#243138;--soft:#1a242a;
@@ -148,14 +148,14 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <header class="hero">
     <div class="reponame"><b>leongaooo/codedigger</b> · 脚本集合</div>
     <h1 class="headline">codedigger 值不值得读？</h1>
-    <p class="verdict">leongaooo/codedigger 是脚本集合，主体在 src/，最重的是 src/repo/manage.ts</p>
-    <p class="about">只读的代码仓库理解 Agent。</p>
+    <p class="verdict">leongaooo/codedigger 是脚本集合，主体在 src/，最重的是 web/app.js</p>
+    <p class="about">丢一个 GitHub 仓库进去，先出五条判断（每条都能点回源码行），再回答你的具体问题；找不到就说找不到。</p>
     <div class="stats">
-      <span class="stat"><b>24</b> 文件</span>
-      <span class="stat"><b>2,920</b> 行代码</span>
-      <span class="stat"><b>5</b> 模块</span>
-      <span class="stat">修订 <b>49ae58b</b></span>
-      <span class="stat">判定于 <b>2026-12-12</b></span>
+      <span class="stat"><b>36</b> 文件</span>
+      <span class="stat"><b>9,105</b> 行代码</span>
+      <span class="stat"><b>6</b> 模块</span>
+      <span class="stat">修订 <b>d8cffa1</b></span>
+      <span class="stat">判定于 <b>2026-12-13</b></span>
     </div>
   </header>
 
@@ -164,8 +164,8 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">01</div>
         <div class="body">
-          <h2 class="claim">主体在 src/，2,585 行</h2>
-          <p class="detail">16 个文件 · 占全仓 89%（分母 2,920 行，只算代码，不含测试与文档）</p>
+          <h2 class="claim">主体在 src/，7,345 行</h2>
+          <p class="detail">24 个文件 · 占全仓 81%（分母 9,105 行，只算代码，不含测试与文档）</p>
           <div class="meta">
             <span class="basis">代码事实</span>
             <span class="ev">src/</span>
@@ -175,11 +175,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-code">
         <div class="num" aria-hidden="true">02</div>
         <div class="body">
-          <h2 class="claim">从 src/cli/index.ts 读起，它是这个仓库的入口</h2>
-          <p class="detail">没有哪个文件被集中引用，说明逻辑是顺着流程铺开的，跟着入口往里走更快</p>
+          <h2 class="claim">先读 web/app.js：全仓最大的一份</h2>
+          <p class="detail">1,760 行，从它往下读</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <span class="ev">src/cli/index.ts</span>
+            <span class="ev">web/app.js</span>
           </div>
         </div>
       </article>
@@ -208,11 +208,11 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
       <article class="judge b-infer">
         <div class="num" aria-hidden="true">05</div>
         <div class="body">
-          <h2 class="claim">全仓最大的 src/repo/manage.ts，静态引用数是 0</h2>
-          <p class="detail">397 行；引用数看不到动态调用（命令行注册、路由挂载、装饰器）——别据此认为它没用，先 grep 一下谁在调</p>
+          <h2 class="claim">全仓最大的 web/app.js，静态引用数是 0</h2>
+          <p class="detail">1,760 行；引用数看不到动态调用（命令行注册、路由挂载、装饰器）——别据此认为它没用，先 grep 一下谁在调</p>
           <div class="meta">
             <span class="basis">推断</span>
-            <span class="ev">src/repo/manage.ts</span>
+            <span class="ev">web/app.js</span>
           </div>
         </div>
       </article>
