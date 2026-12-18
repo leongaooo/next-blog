@@ -267,6 +267,91 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   'use strict';
 
   var RULES_VERSION = 95;
+
+  // 已有静态徽章的仓库（badges/<owner>-<repo>.svg），用 owner-repo 小写匹配
+  var BADGED = [
+    "ai-nanoid",
+    "alpinejs-alpine",
+    "axios-axios",
+    "biomejs-biome",
+    "BurntSushi-ripgrep",
+    "chalk-chalk",
+    "colinhacks-zod",
+    "date-fns-date-fns",
+    "denoland-fresh",
+    "denoland-std",
+    "drizzle-team-drizzle-orm",
+    "eslint-eslint",
+    "evanw-esbuild",
+    "expressjs-express",
+    "facebook-react",
+    "fastify-fastify",
+    "gin-gonic-gin",
+    "graphql-graphql-js",
+    "honojs-hono",
+    "iamkun-dayjs",
+    "immerjs-immer",
+    "jquery-jquery",
+    "leongaooo-ai-graph",
+    "leongaooo-codedigger",
+    "lodash-lodash",
+    "lukeed-clsx",
+    "mobxjs-mobx",
+    "moment-moment",
+    "mrdoob-three.js",
+    "mswjs-msw",
+    "nestjs-nest",
+    "nodejs-undici",
+    "nuxt-nuxt",
+    "pinojs-pino",
+    "pmndrs-jotai",
+    "pmndrs-valtio",
+    "pmndrs-zustand",
+    "pnpm-pnpm",
+    "postcss-postcss",
+    "preactjs-preact",
+    "prettier-prettier",
+    "prisma-prisma",
+    "ReactiveX-rxjs",
+    "reduxjs-redux-toolkit",
+    "remix-run-react-router",
+    "rollup-rollup",
+    "shadcn-ui-ui",
+    "sindresorhus-got",
+    "sindresorhus-is",
+    "sindresorhus-ky",
+    "sindresorhus-p-map",
+    "sindresorhus-slugify",
+    "socketio-socket.io",
+    "solidjs-solid",
+    "spf13-cobra",
+    "spring-projects-spring-petclinic",
+    "statelyai-xstate",
+    "sveltejs-kit",
+    "sveltejs-svelte",
+    "tailwindlabs-headlessui",
+    "tailwindlabs-tailwindcss",
+    "TanStack-query",
+    "TanStack-table",
+    "tiangolo-fastapi",
+    "tj-commander.js",
+    "trpc-trpc",
+    "unjs-h3",
+    "unjs-nitro",
+    "unjs-ofetch",
+    "unocss-unocss",
+    "vercel-swr",
+    "vitejs-vite",
+    "vitest-dev-vitest",
+    "vuejs-core",
+    "vuejs-pinia",
+    "vuejs-router",
+    "vueuse-vueuse",
+    "withastro-astro"
+  ];
+  function hasBadge(slug){
+    return BADGED.indexOf(String(slug||'').toLowerCase().replace('/', '-')) >= 0;
+  }
   var EXCLUDE_DIR = new Set(['node_modules','dist','build','out','coverage','vendor','third_party','third-party',
     'bower_components','.git','.github','.next','.nuxt','.output','.svelte-kit','.cache','__pycache__','target','obj',
     'Pods','.venv','venv','site-packages','tmp','temp','logs','.idea','.vscode']);
@@ -818,6 +903,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
         '<button class="btn" id="share">复制这份结论的链接</button>' +
         '<button class="btn ghost" id="print">导出 / 打印成 PDF</button>' +
         '<button class="btn ghost" id="poster">存成图片</button>' +
+        (hasBadge(r.slug) ? '<button class="btn ghost" id="badge">把这枚徽章贴到 README</button>' : '') +
         '<a class="btn ghost" href="../appraisal/">要三页正式报告</a>' +
       '</div>' +
 
@@ -843,6 +929,15 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
       try { history.replaceState(null, '', '?repo=' + encodeURIComponent(r.slug)); } catch(e){}
     });
     $('print').addEventListener('click', function(){ window.print(); });
+    var bb = $('badge');
+    if (bb) bb.addEventListener('click', function(){
+      var s = r.slug.toLowerCase().replace('/', '-');
+      var md = '![接手成本](https://codedigger.leongao.me/badges/' + s + '.svg)';
+      var t = bb.textContent;
+      function done(){ bb.textContent = '已复制，贴进 README 即可'; setTimeout(function(){ bb.textContent = t; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(done, done);
+      else done();
+    });
     $('poster').addEventListener('click', function(){
       var b = this, t = b.textContent;
       b.textContent = '正在出图…';
