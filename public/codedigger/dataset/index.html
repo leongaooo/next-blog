@@ -99,6 +99,15 @@ footer{margin:44px 0 60px;padding-top:18px;border-top:1px solid var(--line);colo
     2026-12-17 把 78 条 <code>keyPath</code> 全部回 GitHub 核了一遍：逐条读原文件，按「纯 re-export 行占比」和「是否只有类型定义」筛出转发壳。78 条路径全部存在，其中 5 条指向的是壳或类型文件（ofetch、axios、mobx、TanStack table、preact），已用 <code>keyPathReview</code> 标注，对应卡片正文也加了更正说明。原值不覆盖——数据集描述的是当时发出去的东西，订正单列。
   </div>
 
+
+  <h2>主包 vs 整仓：这个差本身才是信息</h2>
+  <p>同一个 monorepo 里，client、runtime、compiler 是三套东西。下表左边是「接手者真正要读的那一块」（判定卡里的「主体在 X」），右边是整仓手写实现（已排除测试、文档、示例、脚本、生成物、locale、registry）。差多少倍，就意味着你「以为只读一块，实际还有多少别的东西」。</p>
+  <table>
+    <thead><tr><th>仓库</th><th>主包行数</th><th>整仓行数</th><th>倍数</th></tr></thead>
+    <tbody><tr><td><code>facebook/react</code></td><td>17,537</td><td>323,198</td><td>×18.4</td></tr><tr><td><code>vuejs/core</code></td><td>6,531</td><td>66,402</td><td>×10.2</td></tr><tr><td><code>vitejs/vite</code></td><td>11,017</td><td>57,962</td><td>×5.3</td></tr><tr><td><code>nestjs/nest</code></td><td>4,613</td><td>99,728</td><td>×21.6</td></tr><tr><td><code>honojs/hono</code></td><td>2,930</td><td>28,419</td><td>×9.7</td></tr><tr><td><code>unocss/unocss</code></td><td>4,267</td><td>43,022</td><td>×10.1</td></tr></tbody>
+  </table>
+  <p style="color:#93a6ad;font-size:13px">整仓数字由 <code>tools/recount-whole-repo.mjs</code> 直接下 tarball 本地计数得到，可复现；单条读数见仓库里 <code>data/recount-whole-v11.json</code>。</p>
+
   <h2>引用</h2>
   <p>数据以 CC BY 4.0 发布：可以复制、改编、商用，署名即可。</p>
   <div class="cite">码探 CodeDigger（2026）。78 个前端仓库的读通成本数据集。
