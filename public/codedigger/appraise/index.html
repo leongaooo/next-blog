@@ -211,6 +211,15 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
 .smp .rt.warm{color:var(--amber)}
 .smphead{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 0}
 @media (prefers-color-scheme:light){.smp a:hover{background:rgba(0,150,100,.06)}}
+
+.known{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 22px;margin:22px 0 0}
+.known .kt{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--faint);letter-spacing:.03em}
+.known h3{margin:8px 0 6px;font-size:20px;line-height:1.45}
+.known h3 em{color:var(--green);font-style:normal;font-family:ui-monospace,monospace}
+.known p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.known .ka{display:inline-flex;gap:10px;flex-wrap:wrap}
+.known .ka a,.known .ka button{font:inherit;font-size:13px;padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;text-decoration:none}
+.known .ka a:hover,.known .ka button:hover{border-color:rgba(61,220,151,.5)}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"陌生仓库体检 · 码探 CodeDigger","url":"https://codedigger.leongao.me/appraise/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","description":"输入任意公开 GitHub 仓库，算出接手要读多久、测试撑不撑得住、先读哪几个文件；两个仓库可并排比较。浏览器直连 GitHub，不上传代码。","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"creator":{"@type":"Person","name":"LeonGao"}}</script>
@@ -1092,10 +1101,46 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   }
 
   var running = false;
+
+  var KNOWN = {};
+  fetch('../cards/data.json').then(function(r){ return r.json(); }).then(function(d){
+    (d.repos || []).forEach(function(x){
+      var route = x.route || {};
+      if (route.coreMinutes == null) return;
+      KNOWN[x.repo.toLowerCase()] = { repo: x.repo, files: x.files, core: route.coreLines, mins: route.coreMinutes, kp: route.keyPath, card: x.card };
+    });
+  }).catch(function(){});
+
+  function hrs(m){
+    if (m == null) return '未知';
+    if (m >= 2400) return '40 小时以上';
+    if (m >= 60) return (Math.round(m/60*10)/10) + ' 小时';
+    return Math.max(1, Math.round(m)) + ' 分钟';
+  }
+  function renderKnown(slug, k){
+    var el = $('report');
+    var pct = k.card ? k.card.replace(/^https?:\/\/codedigger\.leongao\.me\//, '../') : '';
+    el.innerHTML = '<div class="known">'
+      + '<div class="kt">这个仓库我们量过 · 2026-12-13 实测</div>'
+      + '<h3>' + k.repo + '：数据集口径下，一个人通读约 <em>' + hrs(k.mins) + '</em></h3>'
+      + '<p>先读 ' + (k.kp || '（见判定卡）') + '。多包仓库的读数按主体子树算；要看全仓口径，点下面的「现算」，数字会换成整仓核心行数。</p>'
+      + '<div class="ka">'
+      + (pct ? '<a href="' + pct + '">看完整判定卡 →</a>' : '')
+      + '<button type="button" id="livego">顺便现算一次（走 GitHub 接口）</button>'
+      + '</div></div>';
+    el.classList.add('on');
+    document.body.classList.add('has-report');
+    try { history.replaceState(null, '', '?repo=' + encodeURIComponent(k.repo)); } catch(e){}
+    var b = document.getElementById('livego');
+    if (b) b.addEventListener('click', function(){ delete KNOWN[k.repo.toLowerCase()]; el.innerHTML=''; el.classList.remove('on'); document.body.classList.remove('has-report'); run(k.repo); });
+  }
+
   async function run(input){
     if (running) return;
     var p = parseRepo(input);
     if (!p) { showErr('parse:要 owner/name 的形式，比如 lukeed/clsx'); return; }
+    var k = KNOWN[p.slug];
+    if (k) { renderKnown(p.slug, k); return; }
     running = true;
     $('go').disabled = true;
     $('go').textContent = '算…';
