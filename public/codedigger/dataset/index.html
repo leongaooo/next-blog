@@ -92,6 +92,7 @@ footer{margin:44px 0 60px;padding-top:18px;border-top:1px solid var(--line);colo
 
   <h2>口径与边界</h2>
   <p><b>行数是折算的。</b>GitHub 的树接口不返回行数，按字节数 ÷ 33 折算。对压缩产物和短行语言会偏。</p>
+  <p><b>多包仓库按主体子树算，读数偏低。</b>monorepo（react、vue、vite 这类）取的是判定卡里写的「主体在 X」那一棵子树，不是整仓核心代码。例：<code>facebook/react</code> 在本数据集里是 17,537 行 / 7.3 小时（react-reconciler 子树）；整仓 <code>.js/.ts</code> 去掉测试、文档、示例、脚本实测 326,118 行 / 1,478 个文件。要看整仓口径，用<a href="/appraise/">体检页现算</a>。重算多包仓库是待办，做完前请按这个区分引用。</p>
   <p><b>超大仓库是下限。</b>文件树会被接口截断（truncated），这类仓库的数字只会少不会多。</p>
   <p><b>样本不是随机抽样。</b>78 个仓库是人工挑的主流前端项目。相关系数去掉任意一条会动 0.01–0.03，只当方向看，别当定律。</p>
   <div class="note">
