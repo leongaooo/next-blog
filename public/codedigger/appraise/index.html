@@ -223,6 +223,14 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
 .known .ka{display:inline-flex;gap:10px;flex-wrap:wrap}
 .known .ka a,.known .ka button{font:inherit;font-size:13px;padding:8px 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;text-decoration:none}
 .known .ka a:hover,.known .ka button:hover{border-color:rgba(61,220,151,.5)}
+.known .k3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:14px 0 16px;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line)}
+.known .k3 div{background:var(--bg);padding:13px 14px}
+.known .k3 .k{font-size:12px;color:var(--faint);letter-spacing:.02em}
+.known .k3 .v{font-size:22px;font-weight:740;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.known .k3 .v small{font-size:12px;color:var(--faint);font-weight:400;margin-left:4px}
+.known .k3 .v.mono{font-family:ui-monospace,monospace;font-size:14px;font-weight:600;word-break:break-all}
+@media(max-width:560px){.known .k3{grid-template-columns:1fr}}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"陌生仓库体检 · 码探 CodeDigger","url":"https://codedigger.leongao.me/appraise/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","description":"输入任意公开 GitHub 仓库，算出接手要读多久、测试撑不撑得住、先读哪几个文件；两个仓库可并排比较。浏览器直连 GitHub，不上传代码。","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"creator":{"@type":"Person","name":"LeonGao"}}</script>
@@ -1182,6 +1190,92 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     });
   }).catch(function(){});
 
+  // 已经量过的仓库也得出图：有些人只想拿走一张能转发的卡，不想读一整页
+  function posterKnown(k){
+    var W = 1000, H = 620, PAD = 68;
+    var cv = document.createElement('canvas');
+    var c = cv.getContext('2d');
+    var F = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    var M = 'ui-monospace,SFMono-Regular,Menlo,monospace';
+    cv.width = W; cv.height = H;
+
+    c.fillStyle = '#070a0c'; c.fillRect(0, 0, W, H);
+    var rg = c.createRadialGradient(W * 0.8, -120, 0, W * 0.8, -120, 900);
+    rg.addColorStop(0, 'rgba(61,220,151,.15)'); rg.addColorStop(1, 'rgba(61,220,151,0)');
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    var lg = c.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, 'rgba(61,220,151,0)'); lg.addColorStop(.45, '#3ddc97');
+    lg.addColorStop(.75, '#6fd3ff'); lg.addColorStop(1, 'rgba(111,211,255,0)');
+    c.fillStyle = lg; c.fillRect(0, 0, W, 3);
+
+    c.fillStyle = '#3ddc97';
+    c.beginPath(); c.arc(PAD + 5, 60, 5, 0, 6.2832); c.fill();
+    c.fillStyle = '#e7eef1'; c.font = '600 21px ' + F;
+    c.fillText('码探 CodeDigger', PAD + 20, 67);
+    c.fillStyle = '#65777e'; c.font = '13px ' + M;
+    c.textAlign = 'right'; c.fillText('数据集口径 · 2026-12-13 实测', W - PAD, 67); c.textAlign = 'left';
+
+    c.fillStyle = '#65777e'; c.font = '14px ' + M;
+    c.fillText('READING COST', PAD, 138);
+
+    c.fillStyle = '#e7eef1'; c.font = '700 52px ' + F;
+    var nm = String(k.repo || '');
+    while (c.measureText(nm).width > W - PAD * 2 && nm.length > 6) nm = nm.slice(0, -1);
+    c.fillText(nm, PAD, 196);
+
+    c.fillStyle = '#93a6ad'; c.font = '27px ' + F;
+    c.fillText('一个人通读核心代码要 ', PAD, 258);
+    var lead = c.measureText('一个人通读核心代码要 ').width;
+    c.fillStyle = '#3ddc97'; c.font = '700 27px ' + F;
+    c.fillText(hrs(k.mins), PAD + lead, 258);
+
+    var bx = PAD, by = 316, bw = W - PAD * 2, bh = 150;
+    c.fillStyle = '#0e1316'; 
+    c.beginPath();
+    if (c.roundRect) c.roundRect(bx, by, bw, bh, 14); else c.rect(bx, by, bw, bh);
+    c.fill();
+    c.strokeStyle = '#2b3740'; c.lineWidth = 1; c.stroke();
+
+    var cols = [
+      { k: '核心行数', v: (k.core != null ? nf(k.core) : '—'), s: '不含测试与文档' },
+      { k: '全仓文件', v: (k.files != null ? nf(k.files) : '—'), s: 'GitHub 文件树' },
+      { k: '先读这个', v: String(k.kp || '见判定卡'), s: '路径可直接打开', mono: true }
+    ];
+    var cw = bw / 3;
+    cols.forEach(function(col, i){
+      var x = bx + cw * i + 26;
+      if (i) { c.strokeStyle = '#202a2f'; c.beginPath(); c.moveTo(bx + cw * i, by + 26); c.lineTo(bx + cw * i, by + bh - 26); c.stroke(); }
+      c.fillStyle = '#6b7d84'; c.font = '13px ' + M;
+      c.fillText(col.k, x, by + 44);
+      if (col.mono){
+        c.fillStyle = '#e7eef1'; c.font = '600 19px ' + M;
+        var t = col.v;
+        while (c.measureText(t).width > cw - 52 && t.length > 8) t = '…' + t.slice(-Math.max(4, t.length - 2));
+        c.fillText(t, x, by + 82);
+      } else {
+        c.fillStyle = '#e7eef1'; c.font = '700 34px ' + F;
+        c.fillText(col.v, x, by + 88);
+      }
+      c.fillStyle = '#6b7d84'; c.font = '12px ' + F;
+      c.fillText(col.s, x, by + 118);
+    });
+
+    c.fillStyle = '#93a6ad'; c.font = '17px ' + F;
+    c.fillText('按每分钟 40 行精读。同一把尺量了 78 个热门仓库，star 数只能解释约 12% 的差异。', PAD, 512);
+
+    c.fillStyle = '#3ddc97'; c.font = '600 16px ' + M;
+    c.fillText('codedigger.leongao.me/appraise/?repo=' + encodeURIComponent(String(k.repo || '')), PAD, 556);
+
+    cv.toBlob(function(blob){
+      if (!blob) return;
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = String(k.repo || 'repo').replace('/', '-') + '-reading-cost.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }, 'image/png');
+  }
+
   function renderKnown(slug, k){
     var el = $('report');
     var pct = k.card ? k.card.replace(/^https?:\/\/codedigger\.leongao\.me\//, '../') : '';
@@ -1194,17 +1288,29 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
       + '<div class="kt">这个仓库我们量过 · 2026-12-13 实测</div>'
       + movedNote
       + '<h3>' + k.repo + '：数据集口径下，一个人通读 <em>' + hrs(k.mins) + '</em></h3>'
-      + '<p>先读 ' + (k.kp || '（见判定卡）') + '。多包仓库的读数按主体子树算；要看全仓口径，点下面的「现算」，数字会换成整仓核心行数。</p>'
+      + '<div class="k3">'
+      +   '<div><div class="k">核心行数</div><div class="v">' + (k.core != null ? nf(k.core) : '—') + '<small>行</small></div></div>'
+      +   '<div><div class="k">全仓文件</div><div class="v">' + (k.files != null ? nf(k.files) : '—') + '<small>个</small></div></div>'
+      +   '<div><div class="k">先读</div><div class="v mono">' + esc(k.kp || '见判定卡') + '</div></div>'
+      + '</div>'
+      + '<p>多包仓库的读数按主体子树算；要看全仓口径，点下面的「现算」，数字会换成整仓核心行数。</p>'
       + '<div class="ka">'
       + (pct ? '<a href="' + pct + '">看完整判定卡 →</a>' : '')
       + '<button type="button" id="livego">顺便现算一次（走 GitHub 接口）</button>'
       + '<button type="button" id="copyknown">复制 Markdown 摘要</button>'
+      + '<button type="button" id="postknown">存成图片</button>'
       + '</div></div>';
     el.classList.add('on');
     document.body.classList.add('has-report');
     try { history.replaceState(null, '', '?repo=' + encodeURIComponent(k.repo)); } catch(e){}
     var b = document.getElementById('livego');
     if (b) b.addEventListener('click', function(){ delete KNOWN[k.repo.toLowerCase()]; el.innerHTML=''; el.classList.remove('on'); document.body.classList.remove('has-report'); run(k.repo); });
+    var pk = document.getElementById('postknown');
+    if (pk) pk.addEventListener('click', function(){
+      var self = this, t0 = self.textContent;
+      self.textContent = '正在出图…';
+      setTimeout(function(){ posterKnown(k); self.textContent = '已保存'; setTimeout(function(){ self.textContent = t0; }, 1600); }, 30);
+    });
     var ck = document.getElementById('copyknown');
     if (ck) ck.addEventListener('click', function(){
       var t0 = this.textContent, self = this;
