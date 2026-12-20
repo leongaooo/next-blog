@@ -1182,12 +1182,6 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     });
   }).catch(function(){});
 
-  function hrs(m){
-    if (m == null) return '未知';
-    if (m >= 2400) return '40 小时以上';
-    if (m >= 60) return (Math.round(m/60*10)/10) + ' 小时';
-    return Math.max(1, Math.round(m)) + ' 分钟';
-  }
   function renderKnown(slug, k){
     var el = $('report');
     var pct = k.card ? k.card.replace(/^https?:\/\/codedigger\.leongao\.me\//, '../') : '';
@@ -1199,17 +1193,39 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     el.innerHTML = '<div class="known">'
       + '<div class="kt">这个仓库我们量过 · 2026-12-13 实测</div>'
       + movedNote
-      + '<h3>' + k.repo + '：数据集口径下，一个人通读约 <em>' + hrs(k.mins) + '</em></h3>'
+      + '<h3>' + k.repo + '：数据集口径下，一个人通读 <em>' + hrs(k.mins) + '</em></h3>'
       + '<p>先读 ' + (k.kp || '（见判定卡）') + '。多包仓库的读数按主体子树算；要看全仓口径，点下面的「现算」，数字会换成整仓核心行数。</p>'
       + '<div class="ka">'
       + (pct ? '<a href="' + pct + '">看完整判定卡 →</a>' : '')
       + '<button type="button" id="livego">顺便现算一次（走 GitHub 接口）</button>'
+      + '<button type="button" id="copyknown">复制 Markdown 摘要</button>'
       + '</div></div>';
     el.classList.add('on');
     document.body.classList.add('has-report');
     try { history.replaceState(null, '', '?repo=' + encodeURIComponent(k.repo)); } catch(e){}
     var b = document.getElementById('livego');
     if (b) b.addEventListener('click', function(){ delete KNOWN[k.repo.toLowerCase()]; el.innerHTML=''; el.classList.remove('on'); document.body.classList.remove('has-report'); run(k.repo); });
+    var ck = document.getElementById('copyknown');
+    if (ck) ck.addEventListener('click', function(){
+      var t0 = this.textContent, self = this;
+      var md = [
+        '**' + k.repo + '**',
+        '',
+        '| 项 | 数 |',
+        '| --- | --- |',
+        '| 通读时间 | ' + hrs(k.mins) + ' |',
+        '| 核心代码 | ' + (k.core != null ? nf(k.core) + ' 行' : '—') + ' |',
+        '| 全仓文件 | ' + (k.files != null ? nf(k.files) + ' 个' : '—') + ' |',
+        '| 先读 | `' + (k.kp || '—') + '` |',
+        '',
+        'https://codedigger.leongao.me/appraise/?repo=' + encodeURIComponent(k.repo),
+        '',
+        '_数据集口径：逐仓精读、排掉测试与示例；同一份结论打开链接可复核_'
+      ].join('\n');
+      function done(){ self.textContent = '已复制，可以直接贴'; setTimeout(function(){ self.textContent = t0; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(done, function(){ window.prompt('复制下面这段', md); self.textContent = t0; });
+      else { window.prompt('复制下面这段', md); self.textContent = t0; }
+    });
   }
 
   // 兜底闸：不管卡在哪一步，25 秒后必须把界面还给用户，不能永远停在「算…」
