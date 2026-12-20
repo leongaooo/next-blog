@@ -20,6 +20,7 @@
 - https://codedigger.leongao.me/cards/hours.html — 按读通时间排序
 - https://codedigger.leongao.me/rank/ — 接手成本排名
 - https://codedigger.leongao.me/appraise/ — 输任意仓库，现场估算
+- https://codedigger.leongao.me/bookmarklet/ — 一个书签：在 GitHub 仓库页点一下直接跳到体检结果
 - https://codedigger.leongao.me/bias/ — 拒绝采样计算器（把 nanoid 里 `1.6` 那个系数算成表）
 - https://codedigger.leongao.me/badges/ — 可嵌入 README 的接手成本徽章
 - https://codedigger.leongao.me/appraisal/ — 人工报告（三页，逐条可回指源码）
