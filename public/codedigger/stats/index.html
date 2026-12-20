@@ -40,7 +40,11 @@ a{color:var(--green)}
     <tbody id="tb"><tr><td colspan="2" style="color:var(--faint)">正在读…</td></tr></tbody>
   </table>
 
-  <p class="note">数据来自 <code>abacus.jasoncameron.dev</code>：一个公开的免费计数器，不用注册，按 key 自增。页面打开时发一次 <code>hit</code>，日期按北京时间切。<br>
+  <table>
+    <thead><tr><th>渠道（按链接里的 via / src 参数）</th><th style="text-align:right">今天</th><th style="text-align:right">近 7 天</th></tr></thead>
+    <tbody id="ch"><tr><td colspan="3" style="color:var(--faint)">正在读…</td></tr></tbody>
+  </table>
+  <p class="note">渠道那一列只认链接里带的 <code>via</code> 或 <code>src</code> 参数，比如 1c7 那个列表给的就是 <code>?src=github&via=1c7</code>。没有参数的访问归到「没标记」里，也就是说这一列只能看趋势，不能当准确来源报表。<br><br>数据来自 <code>abacus.jasoncameron.dev</code>：一个公开的免费计数器，不用注册，按 key 自增。页面打开时发一次 <code>hit</code>，日期按北京时间切。<br>
   它只能给个粗数：同一个人刷两次算两次，装了拦截插件或脚本没跑起来的访问不计数，爬虫也会算进去。要独立访客、来源、时长，得自己搭统计或者接 Cloudflare Web Analytics，两边都要账号。<br>
   比「没有数」强的地方：至少知道哪天到底有没有人来。</p>
   <p class="note"><a href="../">← 回首页</a></p>
@@ -88,6 +92,32 @@ async function getDay(d){
   tb.innerHTML = rows.length
     ? rows.map(r => '<tr><td>' + r[0] + '</td><td class="n">' + r[1].toLocaleString('zh-CN') + '</td></tr>').join('')
     : '<tr><td colspan="2" style="color:var(--faint)">这 30 天没有记录到访问。</td></tr>';
+})();
+
+const CHANNELS = ['1c7','github','juejin','wechat','zhihu','v2ex','hn'];
+async function refDay(ch, d){
+  try{
+    const r = await fetch('https://abacus.jasoncameron.dev/get/' + NS + '/ref-' + ch + '-' + d);
+    if(!r.ok) return 0;
+    const j = await r.json();
+    return Number(j.value) || 0;
+  }catch(e){ return 0; }
+}
+(async () => {
+  const today = bjDate(0);
+  const week = [];
+  for (let i = 0; i < 7; i++) week.push(bjDate(i));
+  const rows = [];
+  for (const ch of CHANNELS){
+    const t = await refDay(ch, today);
+    let w = 0;
+    for (const d of week) w += await refDay(ch, d);
+    if (w > 0) rows.push([ch, t, w]);
+  }
+  const tb2 = document.getElementById('ch');
+  tb2.innerHTML = rows.length
+    ? rows.map(r => '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td></tr>').join('')
+    : '<tr><td colspan="3" style="color:var(--faint)">近 7 天没有带来源参数的访问。这不等于没人来，只等于来的人没带参数。</td></tr>';
 })();
 </script>
 </body>
