@@ -1223,6 +1223,12 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     while (c.measureText(nm).width > W - PAD * 2 && nm.length > 6) nm = nm.slice(0, -1);
     c.fillText(nm, PAD, 196);
 
+    var nowName = String(k.url || '').replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+    if (nowName && nowName.toLowerCase() !== String(k.repo || '').toLowerCase()){
+      c.fillStyle = '#f5b453'; c.font = '15px ' + F;
+      c.fillText('已迁移到 ' + nowName + ' · 2026-12-20 核对', PAD, 224);
+    }
+
     c.fillStyle = '#93a6ad'; c.font = '27px ' + F;
     c.fillText('一个人通读核心代码要 ', PAD, 258);
     var lead = c.measureText('一个人通读核心代码要 ').width;
@@ -1237,8 +1243,8 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     c.strokeStyle = '#2b3740'; c.lineWidth = 1; c.stroke();
 
     var cols = [
-      { k: '核心行数', v: (k.core != null ? nf(k.core) : '—'), s: '不含测试与文档' },
-      { k: '全仓文件', v: (k.files != null ? nf(k.files) : '—'), s: 'GitHub 文件树' },
+      { k: '核心行数', v: (k.core != null ? nf(k.core) : '—'), s: '精读口径 · 排掉测试与文档' },
+      { k: '文件树条目', v: (k.files != null ? nf(k.files) : '—'), s: 'GitHub 树接口返回' },
       { k: '先读这个', v: String(k.kp || '见判定卡'), s: '路径可直接打开', mono: true }
     ];
     var cw = bw / 3;
@@ -1249,8 +1255,14 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
       c.fillText(col.k, x, by + 44);
       if (col.mono){
         c.fillStyle = '#e7eef1'; c.font = '600 19px ' + M;
+        var segs = String(col.v).split('/');
         var t = col.v;
-        while (c.measureText(t).width > cw - 52 && t.length > 8) t = '…' + t.slice(-Math.max(4, t.length - 2));
+        // 从整条开始，放不下就一段一段从头部丢，保证不出现半截文件名
+        while (c.measureText(t).width > cw - 52 && segs.length > 2){
+          segs.shift();
+          t = '…/' + segs.join('/');
+        }
+        while (c.measureText(t).width > cw - 52 && t.length > 6) t = t.slice(0, t.length - 2) + '…';
         c.fillText(t, x, by + 82);
       } else {
         c.fillStyle = '#e7eef1'; c.font = '700 34px ' + F;
