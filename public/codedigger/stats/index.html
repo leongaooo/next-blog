@@ -63,8 +63,7 @@ async function getDay(d){
 (async () => {
   const days = [];
   for (let i = 29; i >= 0; i--) days.push(bjDate(i));
-  const vals = [];
-  for (const d of days) vals.push(await getDay(d));
+  const vals = await Promise.all(days.map(getDay));
   const known = vals.map(v => v === null ? 0 : v);
   const today = vals[vals.length - 1];
   document.getElementById('today').textContent = today === null ? '读取失败' : today.toLocaleString('zh-CN');
