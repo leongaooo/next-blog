@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陌生仓库评估报告 · 接手之前先知道要读多久</title>
-<meta name="description" content="接手别人的代码之前先拿到三个数：读通要多少工时、先读哪三个文件、改哪里会疼。三页，每个数字带路径，能逐条回仓库核对。">
+<meta name="description" content="接手别人的代码之前先拿到三个数：读通要多少工时、先读哪几个文件、改哪里会疼。三页，每个数字带路径，能逐条回仓库核对。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="陌生仓库评估报告 · 接手之前先知道要读多久">
-<meta property="og:description" content="读通要多少工时、先读哪三个文件、改哪里会疼。三页，每个数字带路径。">
+<meta property="og:description" content="读通要多少工时、先读哪几个文件、改哪里会疼。三页，每个数字带路径。">
 <meta property="og:url" content="https://codedigger.leongao.me/appraisal/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c1713'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%233ddc97'/%3E%3C/svg%3E">
 <style>
@@ -114,7 +114,7 @@ footer{margin:64px 0 0;padding-top:20px;border-top:1px solid var(--line);
   <div class="kicker">Repository Appraisal · 仓库评估报告</div>
   <h1>接手别人的代码之前<br>先知道要读多久</h1>
   <p class="lead">三个场合：外包接了个别人的项目，报价前得知道工作量；团队要引入一个没人读过的库；尽调对方只丢过来一个 GitHub 地址。
-    <b>这份报告给三个数：能不能接、读通要多少工时、先读哪三个文件。</b>三页，每个数字后面带路径和行号，你可以照着去仓库里逐条打开核对。</p>
+    <b>这份报告给三个数：能不能接、读通要多少工时、先读哪几个文件。</b>三页，每个数字后面带路径和行号，你可以照着去仓库里逐条打开核对。</p>
 
   <div class="receipt">
     <div class="row">
@@ -158,7 +158,7 @@ footer{margin:64px 0 0;padding-top:20px;border-top:1px solid var(--line);
   <ul>
     <li><b>一句话结论</b>：可以接 / 有条件接 / 不建议接。三个档怎么触发写在规则里，触发它的那一句会原文附上。</li>
     <li><b>体量与结构</b>：文件数、核心行数、各目录占比、最大的那个文件多少行。<code>git/trees</code> 取的字节数，按每行 33 字节折算，折算方式写在页脚。</li>
-    <li><b>先读清单</b>：三处，每处给路径、行数、字节数，以及"为什么先读它"。顺序不能颠倒。</li>
+    <li><b>先读清单</b>：2—3 处，每处给路径、行数、字节数，以及"为什么先读它"。顺序不能颠倒。</li>
     <li><b>工时预算</b>：读通主线、全仓读完，两个数。按每分钟 40 行精读算，行数是数出来的不是估的。</li>
     <li><b>维护状态</b>：最近推送、最新版本、发版节奏。写清楚是"还没写完"还是"早就写完了"——这两件事在选型里经常被当成同一件。</li>
     <li><b>风险面</b>：改哪里会疼、哪些东西静态分析看不见、接手第一天该先 grep 什么。</li>
@@ -195,7 +195,7 @@ footer{margin:64px 0 0;padding-top:20px;border-top:1px solid var(--line);
         <p>一个仓库，三页 PDF，加一份可点链接的网页版。</p>
         <ul>
           <li>第 1 页：结论 + 触发这个结论的三条理由</li>
-          <li>第 2 页：体量结构表 + 先读清单（3 处，带路径与行号）</li>
+          <li>第 2 页：体量结构表 + 先读清单（2—3 处，带路径与行号）</li>
           <li>第 3 页：工时预算 + 维护状态 + 风险面 + 接手第一天的 grep 清单</li>
           <li>含 1 次免费返工：口径写错、数字对不上仓库，改到对为止</li>
         </ul>
