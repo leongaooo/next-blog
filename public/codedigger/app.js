@@ -1385,12 +1385,22 @@ async function addRepo(url, errBox, inputEl) {
   return true;
 }
 
-$('repo-form').onsubmit = async (event) => {
+// 「我的仓库」添加：线上没有后端索引（/api 已下线），所以统一交给浏览器端体检页现算，
+// 不再假装在排队，也不让人对着一个永远失败的输入框。
+$('repo-form').onsubmit = (event) => {
   event.preventDefault();
-  const ok = await addRepo($('repo-input').value.trim(), $('repo-error'), $('repo-input'));
-  if (!ok) return;
+  const input = $('repo-input');
+  const raw = (input.value || '').trim();
+  const hit = raw.match(/github\.com\/([^\/\s]+)\/([^\/\s?#]+)/);
+  const repo = hit ? `${hit[1]}/${hit[2]}` : raw.replace(/^https?:\/\//, '').replace(/^github\.com\//, '').replace(/\/$/, '');
+  const box = $('repo-error');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    if (box) box.textContent = '写成 owner/name，比如 sindresorhus/p-map';
+    input.focus();
+    return;
+  }
   setPop(false);
-  if (state.mapOpen) loadMap();
+  location.href = 'appraise/?repo=' + encodeURIComponent(repo);
 };
 
 // 首屏输入框：添加成功后直接等首屏报告自己刷新，不弹窗
