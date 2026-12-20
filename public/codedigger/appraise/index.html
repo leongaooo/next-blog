@@ -699,6 +699,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     var OUT = {
       slug: p.slug, meta: meta, branch: branch,
       truncated: !!tree.truncated,
+      movedTo: (meta.full_name && meta.full_name.toLowerCase() !== p.slug.toLowerCase()) ? meta.full_name : '',
       core: core.length, coreLines: coreLines,
       test: test.length, testLines: testLines, testRatio: testRatio, testLevel: testLevel,
       dirs: dirs, picks: picks, entry: entry,
@@ -905,7 +906,10 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     }).join('');
 
     var truncNote = r.truncated
-      ? '<div class="note"><b>注意：</b>这个仓库的文件树太大，GitHub 接口只返回了前 10 万个条目，体量数字是下限，结论会偏保守。</div>' : '';
+      ? '<div class="note"><b>注意：</b>这个仓库的文件树超过 GitHub 单次返回上限（约 10 万条 / 7MB，实测 torvalds/linux 在 7.1 万条就截断），下面所有体量数字都是下限，不是全量。</div>' : '';
+
+    var moveNote = r.movedTo
+      ? '<div class="note"><b>地址已迁移：</b>GitHub 上这个仓库现在叫 <a href="https://github.com/' + esc(r.movedTo) + '" target="_blank" rel="noopener">' + esc(r.movedTo) + '</a>，本页已按新地址算（2026-12-20 核对）。</div>' : '';
 
     var html =
       '<div class="rhead">' +
@@ -915,6 +919,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
         '</div>' +
         '<span class="verdict ' + LEVEL_CLASS[v] + '"><i></i>' + LEVEL_LABEL[v] + '</span>' +
       '</div>' +
+      moveNote + truncNote +
 
       '<div class="nums">' +
         '<div class="num"><div class="k">核心代码</div><div class="v">' + nf(r.core) + '</div><div class="s">个文件</div></div>' +
