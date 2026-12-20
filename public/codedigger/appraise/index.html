@@ -466,6 +466,15 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     stepEl.hidden = false;
   }
 
+  // 任何外部请求都要有上限：raw 域名在国内会静默挂住，不给超时页面就永远停在「算…」
+  async function fetchT(url, ms){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, ms || 5000) : null;
+    try { return await fetch(url, ctrl ? { signal: ctrl.signal } : undefined); }
+    catch(e){ return null; }
+    finally { if (t) clearTimeout(t); }
+  }
+
   async function getJSON(url){
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 15000) : null;
@@ -582,8 +591,9 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     // 类型声明放最后——它不是可读逻辑，只是给编辑器的说明书
     var entry = null;
     try {
-      var raw = await fetch('https://raw.githubusercontent.com/' + p.owner + '/' + p.name + '/' + branch + '/package.json');
-      if (raw.ok) {
+      // raw 域名在国内经常整段连不上，不给超时就会一直转圈——这里只等 4 秒，拿不到就跳过
+      var raw = await fetchT('https://raw.githubusercontent.com/' + p.owner + '/' + p.name + '/' + branch + '/package.json', 4000);
+      if (raw && raw.ok) {
         var pkg = await raw.json();
         var cands = [];
         var types = [];
@@ -1134,11 +1144,11 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   var running = false;
 
   var KNOWN = {};
-  fetch('../cards/data.json').then(function(r){ return r.json(); }).then(function(d){
+  var knownReady = fetch('../cards/data.json').then(function(r){ return r.json(); }).then(function(d){
     (d.repos || []).forEach(function(x){
       var route = x.route || {};
       if (route.coreMinutes == null) return;
-      KNOWN[x.repo.toLowerCase()] = { repo: x.repo, files: x.files, core: route.coreLines, mins: route.coreMinutes, kp: route.keyPath, card: x.card };
+      KNOWN[x.repo.toLowerCase()] = { repo: x.repo, files: x.files, core: route.coreLines, mins: route.coreMinutes, kp: route.keyPath, card: x.card, url: x.url || '' };
     });
   }).catch(function(){});
 
@@ -1172,6 +1182,20 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     if (b) b.addEventListener('click', function(){ delete KNOWN[k.repo.toLowerCase()]; el.innerHTML=''; el.classList.remove('on'); document.body.classList.remove('has-report'); run(k.repo); });
   }
 
+  // 兜底闸：不管卡在哪一步，25 秒后必须把界面还给用户，不能永远停在「算…」
+  function armWatch(){
+    return setTimeout(function(){
+      if (!running) return;
+      running = false;
+      $('go').disabled = false;
+      $('go2').disabled = false;
+      $('go').textContent = '评估';
+      $('go2').textContent = '比较';
+      $('scan').classList.remove('on');
+      showErr('timeout:25 秒还没算完，多半是某一步的网络请求卡住了。刷新页面再来一次；已经量过的 78 个仓库不走接口，可以直接查。');
+    }, 25000);
+  }
+
   async function run(input){
     if (running) return;
     var p = parseRepo(input);
@@ -1179,6 +1203,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     var k = KNOWN[p.slug];
     if (k) { renderKnown(p.slug, k); return; }
     running = true;
+    var wd = armWatch();
     $('go').disabled = true;
     $('go').textContent = '算…';
     $('err').classList.remove('on');
@@ -1193,6 +1218,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     } catch(ex) {
       showErr(ex.message || String(ex));
     } finally {
+      if (wd) clearTimeout(wd);
       running = false;
       $('go').disabled = false;
       $('go2').disabled = false;
@@ -1209,6 +1235,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     if (!pB) { showErr('parse:第二个要 owner/name 的形式'); return; }
     if (pA.slug === pB.slug) { showErr('parse:两个填的是同一个仓库'); return; }
     running = true;
+    var wd2 = armWatch();
     $('go').disabled = true;
     $('go2').disabled = true;
     $('go2').textContent = '算两个…';
@@ -1225,6 +1252,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     } catch(ex) {
       showErr(ex.message || String(ex));
     } finally {
+      if (wd2) clearTimeout(wd2);
       running = false;
       $('go').disabled = false;
       $('go2').disabled = false;
@@ -1290,18 +1318,21 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   var qs = new URLSearchParams(location.search);
   var preset = qs.get('repo');
   var presetVs = qs.get('vs');
-  if (preset && presetVs) {
-    $('vsBox').hidden = false;
-    $('vstog').classList.add('on');
-    syncGo();
-    $('q').value = preset;
-    $('q2').value = presetVs;
-    goLabel();
-    runCompare(preset, presetVs);
-  } else if (preset) {
-    $('q').value = preset;
-    run(preset);
-  }
+  // 等数据集就位再跑：已经量过的仓库直接命中缓存，不必去 GitHub 再造一次请求
+  knownReady.then(function(){
+    if (preset && presetVs) {
+      $('vsBox').hidden = false;
+      $('vstog').classList.add('on');
+      syncGo();
+      $('q').value = preset;
+      $('q2').value = presetVs;
+      goLabel();
+      runCompare(preset, presetVs);
+    } else if (preset) {
+      $('q').value = preset;
+      run(preset);
+    }
+  });
   paintRecent();
 })();
 </script>
