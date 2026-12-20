@@ -464,7 +464,17 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   }
 
   async function getJSON(url){
-    var r = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } });
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 15000) : null;
+    var r;
+    try {
+      r = await fetch(url, ctrl ? { headers: { 'Accept': 'application/vnd.github+json' }, signal: ctrl.signal } : { headers: { 'Accept': 'application/vnd.github+json' } });
+    } catch(e) {
+      if (e && (e.name === 'AbortError')) throw new Error('timeout:15 秒没拿到 GitHub 的回应。可能是网络抽风，刷新再来一次。');
+      throw e;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     if (r.status === 404) throw new Error('404:仓库不存在，或者是私有的（私有仓库这里读不到）');
     if (r.status === 403 || r.status === 429) {
       var body = '';
