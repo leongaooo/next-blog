@@ -138,6 +138,37 @@ footer{margin:64px 0 0;padding-top:20px;border-top:1px solid var(--line);
     <a class="btn ghost" href="honojs-hono.html">看样张（hono）</a>
   </div>
 
+  <form class="qck" id="qck" novalidate>
+    <span>手边正好有个仓库？填进去，免费先看这个：</span>
+    <input id="qck-in" type="text" spellcheck="false" autocomplete="off" placeholder="owner/name 或 GitHub 链接" aria-label="仓库地址">
+    <button type="submit">看这一个</button>
+  </form>
+  <style>
+  .qck{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0;font-size:14.5px;color:var(--faint)}
+  .qck span{flex:0 0 100%;color:var(--faint)}
+  .qck input{flex:1 1 220px;padding:11px 13px;background:var(--bg);border:1px solid var(--line);
+    border-radius:8px;color:var(--text);font-size:15px;font-family:inherit}
+  .qck input:focus{outline:none;border-color:#3ddc9766}
+  .qck button{padding:11px 18px;background:rgba(61,220,151,.1);border:1px solid #3ddc9766;color:var(--green);
+    border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+  .qck button:hover{background:rgba(61,220,151,.18)}
+  @media(max-width:560px){.qck input{flex:1 1 100%}.qck button{width:100%}}
+  </style>
+  <script>
+  (function(){
+    var f=document.getElementById('qck'), i=document.getElementById('qck-in');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v=(i.value||'').trim();
+      if(!v){ i.focus(); return; }
+      var m=v.match(/github\.com\/([^\/\s]+)\/([^\/\s?#]+)/);
+      var repo = m ? (m[1]+'/'+m[2]) : v.replace(/^https?:\/\//,'').replace(/^github\.com\//,'').replace(/\/$/,'');
+      if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ i.style.borderColor='#ef6f6f'; i.placeholder='写成 owner/name 就行'; i.value=''; return; }
+      location.href='../appraise/?repo='+encodeURIComponent(repo);
+    });
+  })();
+  </script>
+
   <h2>三个真实场合</h2>
   <div class="cases">
     <div class="case">
