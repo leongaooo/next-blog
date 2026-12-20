@@ -985,6 +985,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
         '<button class="btn" id="share">复制这份结论的链接</button>' +
         '<button class="btn ghost" id="print">导出 / 打印成 PDF</button>' +
         '<button class="btn ghost" id="poster">存成图片</button>' +
+        '<button class="btn ghost" id="copymd">复制 Markdown 摘要</button>' +
         (hasBadge(r.slug) ? '<button class="btn ghost" id="badge">把这枚徽章贴到 README</button>' : '') +
         (hasBadge(r.slug) ? '<a class="btn ghost" href="../cards/' + r.slug + '.html">看这个仓库的判定卡</a>' : '') +
         '<a class="btn ghost" href="../appraisal/">要三页正式报告</a>' +
@@ -1021,6 +1022,35 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(done, done);
       else done();
     });
+    var cmd = $('copymd');
+    if (cmd) cmd.addEventListener('click', function(){
+      var b = this, t = b.textContent;
+      var url = 'https://codedigger.leongao.me/appraise/?repo=' + encodeURIComponent(r.slug);
+      var mins = Math.round((r.coreLines || 0) / 40);
+      var first = (r.picks && r.picks[0] && r.picks[0].path) || (r.entry && r.entry.path) || '—';
+      var up = (r.pushDays != null) ? (r.pushDays + ' 天前有推送') : '推送时间未知';
+      var md = [
+        '**' + r.slug + '**' + (r.meta && r.meta.description ? '：' + r.meta.description : ''),
+        '',
+        '| 项 | 数 |',
+        '| --- | --- |',
+        '| 结论 | ' + LEVEL_LABEL[r.level] + ' |',
+        '| 核心代码 | ' + r.core + ' 个文件 / ' + nf(r.coreLines) + ' 行 |',
+        '| 读通要多久 | ' + hrs(mins) + ' |',
+        '| 先读 | `' + first + '` |',
+        '| 维护 | ' + up + ' |',
+        (r.truncated ? '| 注意 | 文件树被 GitHub 截断，以上是下限 |' : ''),
+        '',
+        url,
+        '',
+        '_行数按每行 33 字节折算，不含测试与文档；链接打开可以复核_'
+      ].filter(function(x){ return x !== ''; }).join('\n');
+      function done(){ b.textContent = '已复制，可以直接贴'; setTimeout(function(){ b.textContent = t; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(done, function(){ window.prompt('复制下面这段', md); b.textContent = t; });
+      } else { window.prompt('复制下面这段', md); b.textContent = t; }
+    });
+
     $('poster').addEventListener('click', function(){
       var b = this, t = b.textContent;
       b.textContent = '正在出图…';
