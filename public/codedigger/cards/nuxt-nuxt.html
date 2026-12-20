@@ -431,5 +431,15 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
 <script id="cd-shot-data" type="application/json">{"repo": "nuxt/nuxt", "slug": "nuxt-nuxt.html", "coreLines": 3984, "coreMinutes": 99.6, "keyPath": "packages/nuxt/src/app/nuxt.ts", "files": 2209, "movedTo": null}</script>
 <script src="./shot.js" defer></script>
 <script>(function(){try{var t=new Date(Date.now()+28800000).toISOString().slice(0,10);fetch("https://abacus.jasoncameron.dev/hit/codedigger-gaolimin/pv-"+t,{mode:"cors"}).catch(function(){})}catch(e){}})()</script>
+<script>
+(function(){var slug=location.pathname.split('/').pop().replace('.html','');
+fetch('../writing/rel.json').then(function(r){return r.ok?r.json():null}).then(function(m){
+if(!m||!m[slug]||!m[slug].length)return;
+var box=document.createElement('div');
+box.style.cssText='margin:34px 0 0;padding-top:16px;border-top:1px solid #243138;font-size:13.5px;color:#94a7ae';
+box.innerHTML='<div style="color:#6b7d84;margin-bottom:8px">关于这个仓库，写过：</div>'+
+m[slug].map(function(a){return '<a href="'+a.u+'" style="display:block;color:#3ddc97;text-decoration:none;padding:3px 0">'+a.t+'<span style="color:#6b7d84;font-size:12px"> · '+a.d+'</span></a>'}).join('');
+document.body.appendChild(box);}).catch(function(){});})();
+</script>
 </body>
 </html>
