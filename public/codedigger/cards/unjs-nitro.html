@@ -198,7 +198,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   a{color:#111}
 }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"unjs/nitro 的代码主体在哪？","acceptedAnswer":{"@type":"Answer","text":"主体在 src/，21,008 行。282 个文件 · 被 1 个模块引用 · 占全仓 100%（分母 21,058 行，只算代码，不含测试与文档）"}},{"@type":"Question","name":"unjs/nitro 的源码从哪个文件开始读？","acceptedAnswer":{"@type":"Answer","text":"先读 src/presets/vercel/utils.ts。1,049 行；被引用最多的是 src/utils/dep.ts（34 处），那是被复用的工具，不是骨架"}}]}</script>
-</head>
+<style>.moved-note{background:#20140f;border-left:3px solid #f5b453;padding:10px 14px;margin:14px 0;color:#f0d9b5;font-size:14px;line-height:1.6}.moved-note a{color:#f5b453}</style></head>
 <body>
 <div class="edge"></div>
 <div class="wrap">
@@ -211,6 +211,8 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <header class="hero">
     <div class="reponame"><b>unjs/nitro</b> · 多包仓库</div>
     <h1 class="headline">nitro 值不值得读？</h1>
+<p class="moved-note">地址已迁移（2026-12-20 核对）：GitHub 上现在叫 <a href="https://github.com/nitrojs/nitro" target="_blank" rel="noopener">nitrojs/nitro</a>。本卡读数记录的是迁移前抓取的那次快照。</p>
+
     <p class="verdict">unjs/nitro 是多包仓库，主体在 src/，最重的是 src/presets/vercel/utils.ts。整仓手写实现 23,969 行，约是这一块的 9.6 倍——接手通常只需要上面这一块，其余按需再看。</p>
     <p class="about">For the current stable release, see Nitro v2.</p>
     <div class="stats">
