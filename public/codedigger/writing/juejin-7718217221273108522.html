@@ -135,6 +135,8 @@ const IGNORE_TOP = new Set([
 <p>判定器现在有四层判断：哪些文件算代码 → 哪个目录是主体 → 哪个文件最重 → 值不值得读。</p>
 <p>这四层里，前三层都可能在“输入不对”的情况下给出正确答案形状的错误内容。一个人读代码会先建立“这个仓库大概长什么样”的全局印象，判定器没有这个直觉，它只有文件列表和行数。</p>
 <p>所以这套东西的真正价值不是“替你读代码”，是<strong>把它的判断理由一条条摆出来，让你能在三十秒内推翻它</strong>。它判错的地方，恰好就是你该先读的地方。</p>
+<div class="rel"><p class="rel-t">这篇里点到的仓库，站内有卡：</p><div class="rel-l"><a href="../cards/vitejs-vite.html">vitejs/vite<small>55,526 行 · 读通 275 分钟 · 先读 packages/vite/src/node/utils.ts</small></a><a href="../cards/gin-gonic-gin.html">gin-gonic/gin<small>8,043 行 · 读通 92 分钟 · 先读 context.go</small></a><a href="../cards/spf13-cobra.html">spf13/cobra<small>6,152 行 · 读通 107 分钟 · 先读 command.go</small></a><a href="../cards/BurntSushi-ripgrep.html">BurntSushi/ripgrep<small>51,359 行 · 读通 312 分钟 · 先读 crates/globset/src/glob.rs</small></a></div></div>
+<style>.rel{margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}.rel-t{font-size:13px;color:var(--faint);margin:0 0 10px}.rel-l{display:grid;gap:8px}.rel a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 12px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px}.rel a:hover{border-color:var(--green);text-decoration:none}.rel small{color:var(--faint);font-size:12px;font-family:var(--mono);text-align:right}</style>
 <div class="foot">
 <p>这篇最早发在掘金（<a href="https://juejin.cn/post/7718217221273108522" rel="nofollow">原链接</a>）。这里是同一篇的自存版本，站里所有数字都能在 <a href="../dataset/">数据集页</a> 或 <a href="../cards/">判定卡</a> 里对上。</p>
 </div>
