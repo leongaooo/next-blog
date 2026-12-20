@@ -491,6 +491,17 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     try { localStorage.setItem(CACHE_KEY + slug, JSON.stringify({ t: Date.now(), r: r })); } catch(e){}
   }
 
+  // 每日现算计数器：每跑一次真实现算，打一次 hits.sh 的日路径；不记录仓库、不记录个人
+  function countRun(){
+    try{
+      var d = new Date();
+      var day = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      var img = new Image();
+      img.referrerPolicy = 'no-referrer';
+      img.src = 'https://hits.sh/codedigger.leongao.me/run-' + day + '.svg?label=&color=3ddc97&r=' + Math.random().toString(36).slice(2);
+    }catch(e){}
+  }
+
   async function analyze(slug, opts){
     var p = parseRepo(slug);
     if (!p) throw new Error('parse:看不懂这个地址。要 owner/name，比如 lukeed/clsx');
@@ -506,6 +517,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     }
 
     resetSteps();
+    countRun();
     mark('meta','on');
     var meta = await getJSON('https://api.github.com/repos/' + p.owner + '/' + p.name);
     mark('meta','done');
