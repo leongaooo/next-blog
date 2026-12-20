@@ -1262,7 +1262,18 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
           segs.shift();
           t = '…/' + segs.join('/');
         }
-        while (c.measureText(t).width > cw - 52 && t.length > 6) t = t.slice(0, t.length - 2) + '…';
+        // 只剩文件名还放不下，就保住扩展名截中间，别把 .ts 的尾巴吃掉
+        if (c.measureText(t).width > cw - 52){
+          var base = segs[segs.length - 1];
+          var dot = base.lastIndexOf('.');
+          var ext = dot > 0 ? base.slice(dot) : '';
+          var stem = dot > 0 ? base.slice(0, dot) : base;
+          t = '…' + stem + ext;
+          while (c.measureText(t).width > cw - 52 && stem.length > 3){
+            stem = stem.slice(0, -1);
+            t = '…' + stem + '…' + ext;
+          }
+        }
         c.fillText(t, x, by + 82);
       } else {
         c.fillStyle = '#e7eef1'; c.font = '700 34px ' + F;
