@@ -603,7 +603,13 @@ tb.addEventListener('click', async (ev) => {
   b.textContent = '已复制'; b.classList.add('done');
   setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1200);
 });
-document.getElementById('cpall').addEventListener('click', async (ev) => {
+function cpFallback(t){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  document.body.removeChild(ta);return ok;
+}
+document.getElementById('cpall').addEventListener('click', (ev) => {
   const b = ev.currentTarget;
   const lines = ['| 仓库 | 先读这个文件 | 读通 | 行数 |', '| --- | --- | --- | --- |'];
   for (const r of rows) {
@@ -612,13 +618,15 @@ document.getElementById('cpall').addEventListener('click', async (ev) => {
     const path = r.querySelector('.c-path code').textContent.trim();
     const min = r.querySelector('.c-min b').textContent.trim();
     const ln = r.querySelector('.c-min span').textContent.trim();
-    lines.push(`| ${repo} | \`${path}\` | ${min} | ${ln} |`);
+    lines.push('| ' + repo + ' | `' + path + '` | ' + min + ' | ' + ln + ' |');
   }
   const txt = lines.join('\n');
-  try { await navigator.clipboard.writeText(txt); } catch { }
   const old = b.textContent;
   b.textContent = '已复制 ' + (lines.length - 2) + ' 行'; b.classList.add('done');
   setTimeout(() => { b.textContent = old; b.classList.remove('done'); }, 1600);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => cpFallback(txt));
+  } else { cpFallback(txt); }
 });
 </script>
 </body>
