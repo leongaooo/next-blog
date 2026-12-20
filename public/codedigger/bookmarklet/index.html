@@ -92,7 +92,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
 
   <h2>书签太长，也可以手动存</h2>
   <p>新建书签，名称随便写，地址栏粘这段：</p>
-  <pre id="src">javascript:(function(){var m=location.pathname.match(/^\/([^\/]+)\/([^\/?#]+)/);if(!m){alert('请在 GitHub 仓库页面使用');return}location.href='https://codedigger.leongao.me/appraise/?repo='+m[1]+'/'+m[2]})()</pre>
+  <pre id="src">javascript:(function(){var bad=/^\/(orgs|users|settings|topics|trending|collections|explore|notifications|pulls|issues|marketplace|features|enterprise|about|pricing|sponsors?|new|login|join|search|apps|codespaces|dashboard|stars|watching|sponsors)\//;var m=location.pathname.match(/^\/([^\/]+)\/([^\/?#]+)/);if(!m||bad.test(location.pathname)){alert('请打开一个 GitHub 仓库首页再用（现在这页不是仓库）');return}location.href='https://codedigger.leongao.me/appraise/?repo='+encodeURIComponent(m[1]+'/'+m[2])})()</pre>
 
   <div class="note">它只对 GitHub 仓库页有效。在 issue、pull request、个人主页上点，会提示你换页面，不会跳到错的地方。</div>
 
