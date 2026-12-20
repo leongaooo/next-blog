@@ -107,13 +107,13 @@ async function refDay(ch, d){
   const today = bjDate(0);
   const week = [];
   for (let i = 0; i < 7; i++) week.push(bjDate(i));
+  const grid = await Promise.all(CHANNELS.map(ch =>
+    Promise.all(week.map(d => refDay(ch, d)))));
   const rows = [];
-  for (const ch of CHANNELS){
-    const t = await refDay(ch, today);
-    let w = 0;
-    for (const d of week) w += await refDay(ch, d);
-    if (w > 0) rows.push([ch, t, w]);
-  }
+  CHANNELS.forEach((ch, i) => {
+    const w = grid[i].reduce((a, b) => a + b, 0);
+    if (w > 0) rows.push([ch, grid[i][0], w]);
+  });
   const tb2 = document.getElementById('ch');
   tb2.innerHTML = rows.length
     ? rows.map(r => '<tr><td>' + r[0] + '</td><td class="n">' + r[1] + '</td><td class="n">' + r[2] + '</td></tr>').join('')
