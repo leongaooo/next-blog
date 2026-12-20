@@ -221,6 +221,28 @@ footer{margin:64px 0 0;padding-top:20px;border-top:1px solid var(--line);
   <p>把仓库地址（<code>owner/name</code> 或 GitHub 链接）和用途（接手维护 / 二次开发 / 选型对比）发到微信 <b>Mintopia_</b>。</p>
   <p>收到先免费回你一句"这个仓库大概率会是什么结论"。不合适就不用买。确认之后再收款、出报告。</p>
 
+  <div class="cta" style="margin-top:18px">
+    <button class="btn" id="copy-order">复制下单格式（含微信号）</button>
+    <span id="copy-tip" class="fine" style="align-self:center"></span>
+  </div>
+
+  <script>
+  (function(){
+    var box = document.getElementById('copy-order');
+    var tip = document.getElementById('copy-tip');
+    var text = '码探报告下单\n仓库：（填 owner/name 或 GitHub 链接）\n用途：接手维护 / 二次开发 / 选型对比\n档位：标准 599 / 加急 999 / 对比 1499\n微信：Mintopia_';
+    function say(m){ tip.textContent = m; setTimeout(function(){ tip.textContent=''; }, 2600); }
+    box.addEventListener('click', function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ say('已复制，去微信粘贴给 Mintopia_'); },
+          function(){ window.prompt('复制下面这段发给 Mintopia_：', text); });
+      } else {
+        window.prompt('复制下面这段发给 Mintopia_：', text);
+      }
+    });
+  })();
+  </script>
+
   <h2>这份判定是怎么来的</h2>
   <p>底子是 <a href="../cards/">78 个真实仓库的判定卡</a>：同一套规则过一遍，指出主体目录、先读文件、引入代价、维护活跃度、风险面，每张卡下面贴着它读到的源码前 30 行，路径本身就是一条指向 GitHub 对应行的链接。</p>
   <p>这套东西每天在自己身上出错，也都记下来了。2026-12-20 那天量出三件事：78 个仓库里有 <b>6 个源头地址已经改了</b>（<code>facebook/react</code> 变成了 <code>react/react</code>，<code>prisma/prisma</code> 变成 <code>prisma/orm</code>）；<code>torvalds/linux</code> 的文件树一次只能拿到 <b>71,473 条</b>，7MB 就断；<code>react/react</code> 整仓实测 <b>1,444 个文件 / 323,198 行</b>，比按字节折算的估算法差了一大截。</p>
