@@ -214,6 +214,9 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
 
 .known{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 22px;margin:22px 0 0}
 .known .kt{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--faint);letter-spacing:.03em}
+.known .moved{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--muted);
+  border-left:2px solid var(--amber);padding-left:10px}
+.known .moved a{color:var(--amber)}
 .known h3{margin:8px 0 6px;font-size:20px;line-height:1.45}
 .known h3 em{color:var(--green);font-style:normal;font-family:ui-monospace,monospace}
 .known p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
@@ -296,7 +299,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   </div>
 
   <div class="foot">
-    <span>数据全部来自 GitHub 公开接口，结论由 <code>RULES_VERSION 94</code> 的判定规则算出。</span>
+    <span>数据全部来自 GitHub 公开接口，结论由 <code>RULES_VERSION 95</code> 的判定规则算出（判定卡库那一套是 v94，两套独立计数，所以同一个仓库两边数字会有差）。</span>
     <span class="hits">累计被查看 <img src="https://hits.sh/codedigger.leongao.me/appraise.svg?label=&color=3ddc97" alt="访问计数" loading="lazy" referrerpolicy="no-referrer"> 次（只记总数，不记个人）</span>
     <span>要三页正式文档？<a href="../appraisal/">人工报告</a></span>
   </div>
@@ -1148,8 +1151,14 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   function renderKnown(slug, k){
     var el = $('report');
     var pct = k.card ? k.card.replace(/^https?:\/\/codedigger\.leongao\.me\//, '../') : '';
+    // 数据集里这条 url 已经是新地址，但 slug 还是旧的——对不上就说明仓库搬过家
+    var nowName = (k.url || '').replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+    var movedNote = (nowName && nowName.toLowerCase() !== String(k.repo).toLowerCase())
+      ? '<div class="moved">地址已迁移：GitHub 上现在叫 <a href="https://github.com/' + nowName + '" target="_blank" rel="noopener">' + nowName + '</a>，卡片文件名还是旧的（' + k.repo + '）。2026-12-20 逐个核对过。</div>'
+      : '';
     el.innerHTML = '<div class="known">'
       + '<div class="kt">这个仓库我们量过 · 2026-12-13 实测</div>'
+      + movedNote
       + '<h3>' + k.repo + '：数据集口径下，一个人通读约 <em>' + hrs(k.mins) + '</em></h3>'
       + '<p>先读 ' + (k.kp || '（见判定卡）') + '。多包仓库的读数按主体子树算；要看全仓口径，点下面的「现算」，数字会换成整仓核心行数。</p>'
       + '<div class="ka">'

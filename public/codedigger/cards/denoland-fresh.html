@@ -23,7 +23,7 @@
 <meta property="og:description" content="主体在 packages/fresh/，10,512 行。58 个文件 · 被 3 个模块引用 · 占全仓 61%（分母 17,279 行，只算代码，不含测试与文档）">
 <meta property="og:url" content="https://codedigger.leongao.me/cards/denoland-fresh.html">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"denoland/fresh 源码怎么读","about":{"@type":"SoftwareSourceCode","name":"denoland/fresh","codeRepository":"https://github.com/denoland/fresh"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"},"dateModified":"2026-12-13","inLanguage":"zh-CN","keywords":"denoland,fresh,源码阅读,代码结构,架构"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"denoland/fresh 源码怎么读","about":{"@type":"SoftwareSourceCode","name":"denoland/fresh","codeRepository":"https://github.com/freshframework/fresh"},"datePublished":"2026-12-13","author":{"@type":"Organization","name":"码探 CodeDigger"},"publisher":{"@type":"Organization","name":"码探 CodeDigger","url":"https://codedigger.leongao.me"},"dateModified":"2026-12-13","inLanguage":"zh-CN","keywords":"denoland,fresh,源码阅读,代码结构,架构"}</script>
 <style>:root{
   --page:#070a0c;--bg:#0e1316;--panel:#111a1e;--panel2:#182329;
   --line:#243138;--soft:#1a242a;
@@ -244,7 +244,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">829 行；被引用最多的是 packages/fresh/src/test_utils.ts（26 处），那是被复用的工具，不是骨架</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <a class="ev ev-go" href="https://github.com/denoland/fresh/blob/56faed1/packages/fresh/src/runtime/server/preact_hooks.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/fresh/src/runtime/server/preact_hooks.ts ↗</a>
+            <a class="ev ev-go" href="https://github.com/freshframework/fresh/blob/56faed1/packages/fresh/src/runtime/server/preact_hooks.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/fresh/src/runtime/server/preact_hooks.ts ↗</a>
           </div>
             <details class="src">
               <summary>看它读到的原文 · packages/fresh/src/runtime/server/preact_hooks.ts</summary>
@@ -288,7 +288,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">没找到 package.json，依赖和安装方式都无从核对；先读 README 或找子目录里的包定义</p>
           <div class="meta">
             <span class="basis">推断</span>
-            <a class="ev ev-go" href="https://github.com/denoland/fresh/blob/56faed1/README.md#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">README.md ↗</a>
+            <a class="ev ev-go" href="https://github.com/freshframework/fresh/blob/56faed1/README.md#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">README.md ↗</a>
           </div>
         </div>
       </article>
@@ -310,7 +310,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
           <p class="detail">960 行，是最大的单文件；引用少不等于不重要——应用的文件是被路由和框架回调调起来的，静态图只看得见 import，改前先 grep 一遍调用点</p>
           <div class="meta">
             <span class="basis">代码事实</span>
-            <a class="ev ev-go" href="https://github.com/denoland/fresh/blob/56faed1/packages/plugin-vite/src/plugins/patches/commonjs.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/plugin-vite/src/plugins/patches/commonjs.ts ↗</a>
+            <a class="ev ev-go" href="https://github.com/freshframework/fresh/blob/56faed1/packages/plugin-vite/src/plugins/patches/commonjs.ts#L1-L30" target="_blank" rel="noopener noreferrer" title="在 GitHub 上看这个文件">packages/plugin-vite/src/plugins/patches/commonjs.ts ↗</a>
           </div>
             <details class="src">
               <summary>看它读到的原文 · packages/plugin-vite/src/plugins/patches/commonjs.ts</summary>
@@ -417,7 +417,7 @@ footer{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--soft);color:v
   <div class="cta">
     <p>这张卡是机器读代码读出来的，不是读后感：路径和行号来自检索命中并回读校验，读不到的地方写"不知道"。</p>
     <a class="btn" href="../appraise/?repo=denoland%2Ffresh">换个仓库再判一次 →</a>
-    <a class="btn ghost" href="https://github.com/denoland/fresh" rel="nofollow noopener">看源码</a>
+    <a class="btn ghost" href="https://github.com/freshframework/fresh" rel="nofollow noopener">看源码</a>
     <a class="btn ghost" href="./method.html">这些判断怎么算的</a>
   </div>
 
