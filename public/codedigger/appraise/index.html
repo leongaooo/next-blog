@@ -416,7 +416,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
   var hrs = function(m){
     if (!isFinite(m)) return '—';
     if (m < 5) return '不到 5 分钟';
-    if (m < 60) return '约 ' + Math.round(m) + ' 分钟';
+    if (m < 60) return Math.round(m) + ' 分钟';
     var h = m / 60;
     if (h >= 40) return '40 小时以上';
     return (h < 10 ? h.toFixed(1) : Math.round(h)) + ' 小时';
