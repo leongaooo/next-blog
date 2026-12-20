@@ -636,7 +636,8 @@ body.compact .stamp{margin-top:5px}
     el('body').innerHTML = '<div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div>';
     el('count').textContent = '';
     try {
-      var r = await fetch('api/board?tag=animation' + (force ? '&refresh=1' : ''));
+      var ac = new AbortController(); var tt = setTimeout(function(){ ac.abort(); }, 25000);
+      var r = await fetch('api/board?tag=animation' + (force ? '&refresh=1' : ''), { signal: ac.signal }).finally(function(){ clearTimeout(tt); });
       var d = await r.json();
       if (d.error) throw new Error(d.error);
       render(d);
