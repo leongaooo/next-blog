@@ -1087,7 +1087,10 @@ async function ask(question) {
   } catch (error) {
     pending.remove();
     const message = String(error?.message ?? '');
-    const human = /429|too many|频率/.test(message)
+    const offline = /404|Failed to fetch|NetworkError|Load failed/.test(message);
+    const human = offline
+      ? '线上主站跑在静态托管上，没有开索引后端，所以追问这一块用不了。要看一个仓库读通要多久，体检页在浏览器里现算，不需要后端。'
+      : /429|too many|频率/.test(message)
       ? '问得太快了，等十几秒再试一次'
       : /409|准备中/.test(message)
         ? '这个仓库还在建索引，几十秒后再问'
@@ -1096,14 +1099,22 @@ async function ask(question) {
           : `这次没跑通（${message.slice(0, 60)}），稍后重试`;
     const fail = el('div', 'card');
     const panel = el('div', 'miss-panel');
-    panel.append(el('div', 'big', '这次没有拿到结果'));
+    panel.append(el('div', 'big', offline ? '这一块线上没有开' : '这次没有拿到结果'));
     panel.append(el('div', null, human));
     fail.append(panel);
     const row = el('div', 'try');
-    const retry = el('button', 'sample small', '再试一次');
-    retry.type = 'button';
-    retry.onclick = () => { fail.remove(); ask(text); };
-    row.append(retry);
+    if (offline) {
+      const go = document.createElement('a');
+      go.className = 'sample small';
+      go.href = 'appraise/?repo=' + encodeURIComponent(state.activeId || '');
+      go.textContent = '去体检页现算这个仓库';
+      row.append(go);
+    } else {
+      const retry = el('button', 'sample small', '再试一次');
+      retry.type = 'button';
+      retry.onclick = () => { fail.remove(); ask(text); };
+      row.append(retry);
+    }
     fail.append(row);
     holder.append(fail);
   } finally {
