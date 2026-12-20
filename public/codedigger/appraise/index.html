@@ -1192,7 +1192,7 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
 
   // 已经量过的仓库也得出图：有些人只想拿走一张能转发的卡，不想读一整页
   function posterKnown(k){
-    var W = 1000, H = 620, PAD = 68;
+    var W = 1000, H = 596, PAD = 68;
     var cv = document.createElement('canvas');
     var c = cv.getContext('2d');
     var F = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
@@ -1261,10 +1261,10 @@ td.path{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px
     });
 
     c.fillStyle = '#93a6ad'; c.font = '17px ' + F;
-    c.fillText('按每分钟 40 行精读。同一把尺量了 78 个热门仓库，star 数只能解释约 12% 的差异。', PAD, 512);
+    c.fillText('按每分钟 40 行精读。同一把尺量了 78 个热门仓库，star 数只能解释约 12% 的差异。', PAD, 502);
 
     c.fillStyle = '#3ddc97'; c.font = '600 16px ' + M;
-    c.fillText('codedigger.leongao.me/appraise/?repo=' + encodeURIComponent(String(k.repo || '')), PAD, 556);
+    c.fillText('codedigger.leongao.me/appraise/?repo=' + String(k.repo || ''), PAD, 548);
 
     cv.toBlob(function(blob){
       if (!blob) return;
