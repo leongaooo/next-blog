@@ -3,20 +3,74 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from '@/components/Link'
 
-type StreamLine = {
-  kind: 'cmd' | 'out' | 'done'
-  text: string
-  meta?: string
-}
+type Tone = 'kw' | 'id' | 'num' | 'com' | 'hit' | 'dim'
+type Seg = { t: string; tone?: Tone }
+type CodeLine = { segs: Seg[] }
 
-const LINES: StreamLine[] = [
-  { kind: 'cmd', text: 'svg2three --input floorplan.svg' },
-  { kind: 'out', text: 'parse   paths=2431', meta: '41ms' },
-  { kind: 'out', text: 'extrude depth=42  walls=118', meta: '182ms' },
-  { kind: 'done', text: 'ready  → 60fps，拖拽能转' },
+// 首屏那块终端：不写构建日志，直接摆一段真在跑的 GLSL —— 四行画完一个球
+const CODE: CodeLine[] = [
+  {
+    segs: [
+      { t: 'uniform ', tone: 'kw' },
+      { t: 'float', tone: 'kw' },
+      { t: ' uTime', tone: 'id' },
+      { t: '; ' },
+      { t: 'uniform ', tone: 'kw' },
+      { t: 'vec2', tone: 'kw' },
+      { t: ' uRes', tone: 'id' },
+      { t: ';' },
+    ],
+  },
+  {
+    segs: [
+      { t: 'vec2', tone: 'kw' },
+      { t: ' p', tone: 'id' },
+      { t: ' = (gl_FragCoord.xy * ' },
+      { t: '2.0', tone: 'num' },
+      { t: ' - uRes) / uRes.y;' },
+    ],
+  },
+  {
+    segs: [
+      { t: 'float', tone: 'kw' },
+      { t: ' d', tone: 'id' },
+      { t: ' = length(p) - ' },
+      { t: '2.3', tone: 'num' },
+      { t: ';' },
+      { t: '   // SDF：一个球', tone: 'com' },
+    ],
+  },
+  {
+    segs: [
+      { t: 'out = ' },
+      { t: 'mix', tone: 'hit' },
+      { t: '(teal, ink, ' },
+      { t: 'smoothstep', tone: 'hit' },
+      { t: '(' },
+      { t: '0.02', tone: 'num' },
+      { t: ', ' },
+      { t: '0.0', tone: 'num' },
+      { t: ', d));' },
+    ],
+  },
+  {
+    segs: [{ t: '// 5,332 dots · 1 draw call · 60fps · 0 deps', tone: 'com' }],
+  },
 ]
 
-const TOTAL_CHARS = LINES.reduce((sum, line) => sum + line.text.length, 0)
+const TONE: Record<Tone, string> = {
+  kw: 'text-[#5be1c9]',
+  id: 'text-[#e9f4f1]',
+  num: 'text-[#e8b573]',
+  com: 'text-[#7e918e] italic',
+  hit: 'text-[#8ff2df]',
+  dim: 'text-[#b9c7c4]',
+}
+
+const TOTAL_CHARS = CODE.reduce(
+  (sum, line) => sum + line.segs.reduce((acc, seg) => acc + seg.t.length, 0),
+  0
+)
 
 export default function HeroStream() {
   const [typed, setTyped] = useState(TOTAL_CHARS)
@@ -66,40 +120,38 @@ export default function HeroStream() {
           <span className="bg-accent-500/70 h-2 w-2 rounded-full" />
           <span className="h-2 w-2 rounded-full bg-white/20" />
           <span className="h-2 w-2 rounded-full bg-white/10" />
-          <span className="text-mist-300 ml-2 font-mono text-xs">delivery.log</span>
+          <span className="text-mist-300 ml-2 font-mono text-xs">hero.frag</span>
+          <span className="text-mist-300/60 ml-auto font-mono text-[10px] tracking-[0.16em] uppercase">
+            glsl · 300 es
+          </span>
         </div>
-        <div className="px-4 py-3 font-mono text-[12.5px] leading-6">
-          {LINES.map((line, index) => {
+        <div className="hero-code px-4 py-3 font-mono">
+          {CODE.map((line, index) => {
             const start = cursor
-            cursor += line.text.length
-            const shown = Math.max(0, Math.min(line.text.length, typed - start))
-            if (shown <= 0 && line.kind === 'cmd' && index > 0) return null
-            const visible = line.text.slice(0, shown)
-            const complete = shown >= line.text.length
+            const len = line.segs.reduce((acc, seg) => acc + seg.t.length, 0)
+            cursor += len
+            const shown = Math.max(0, Math.min(len, typed - start))
+            if (shown <= 0) return null
+            let used = 0
+            const done = shown >= len
             return (
-              <div key={index} className="flex items-baseline gap-2">
-                {line.kind === 'cmd' ? (
-                  <span className="text-accent-500">$</span>
-                ) : (
-                  <span className="text-mist-300">›</span>
-                )}
-                <span
-                  className={
-                    line.kind === 'done'
-                      ? 'text-accent-400'
-                      : line.kind === 'cmd'
-                        ? 'text-mist-200'
-                        : 'text-mist-300'
-                  }
-                >
-                  {visible}
-                  {!complete && <span className="stream-caret ml-0.5" aria-hidden="true" />}
+              <div key={index} className="flex items-baseline gap-3">
+                <span className="text-mist-300/35 w-4 shrink-0 text-right text-[11px] tabular-nums select-none">
+                  {index + 1}
                 </span>
-                {complete && line.meta && (
-                  <span className="text-mist-300 ml-auto font-mono text-xs tabular-nums">
-                    {line.meta}
-                  </span>
-                )}
+                <span className="min-w-0 whitespace-pre">
+                  {line.segs.map((seg, i) => {
+                    const local = Math.max(0, Math.min(seg.t.length, shown - used))
+                    used += seg.t.length
+                    if (local <= 0) return null
+                    return (
+                      <span key={i} className={seg.tone ? TONE[seg.tone] : 'text-[#c3d0cd]'}>
+                        {seg.t.slice(0, local)}
+                      </span>
+                    )
+                  })}
+                  {!done && <span className="stream-caret ml-0.5" aria-hidden="true" />}
+                </span>
               </div>
             )
           })}

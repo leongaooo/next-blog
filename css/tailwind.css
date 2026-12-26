@@ -899,6 +899,19 @@ input:-webkit-autofill:focus {
   }
 }
 
+/* 首屏代码卡：一行一句，窄屏缩字号不折行 */
+.hero-code {
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+@media (max-width: 767px) {
+  .hero-code {
+    font-size: 10px;
+    line-height: 2;
+  }
+}
+
 /* ---------- 首屏：地球降为底子，右栏换成交付信号 ---------- */
 .hero-atlas-bg {
   position: absolute;
