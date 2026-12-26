@@ -2,11 +2,9 @@ import projectsData, { FEATURED_PROJECTS } from '@/data/projectsData'
 import siteMetadata from '@/data/siteMetadata'
 import Link from '@/components/Link'
 import ProjectCard from '@/components/projects/ProjectCard'
-import HeroAtlas from '@/components/home/HeroAtlas'
 import WeChatCopy from '@/components/WeChatCopy'
 import { genPageMetadata } from 'app/seo'
 import LionMarkTrad from '@/components/layout/LionMarkTrad'
-import { Suspense } from 'react'
 
 export const metadata = genPageMetadata({
   title: '作品与服务交付',
@@ -54,24 +52,6 @@ export default function Projects() {
             <span>起持续交付</span>
           </li>
         </ul>
-      </section>
-
-      <section className="proj-atlas" aria-label="Global Atlas 交互演示">
-        <div className="proj-atlas-copy">
-          <p className="proj-kicker">LIVE DEMO · WEBGL</p>
-          <p className="proj-atlas-note">
-            点阵地球，12 个枢纽、16
-            条航线；能拖、能缩、能点城市看坐标。海岸线、点阵和航线全在本地数据里，不拉外部瓦片。
-          </p>
-          <p className="proj-atlas-note proj-atlas-note--dim">
-            WebGL2 不可用时自动退回 Canvas 2D 静态球面，页面不会空。
-          </p>
-        </div>
-        <div className="proj-atlas-stage">
-          <Suspense fallback={<div className="hero2-poster atlas-poster" />}>
-            <HeroAtlas />
-          </Suspense>
-        </div>
       </section>
 
       {featured.length > 0 && (
