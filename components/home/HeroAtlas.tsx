@@ -1066,7 +1066,7 @@ const STEPS = [
   ['交付', '首屏不拉外部地图瓦片；WebGL2 不可用时退回 Canvas 2D 静态球面。'],
 ] as const
 
-export default function HeroAtlas() {
+export default function HeroAtlas({ variant = 'panel' }: { variant?: 'panel' | 'backdrop' }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<ReturnType<typeof createAtlasScene> | null>(null)
   const [ready, setReady] = useState(false)
@@ -1112,6 +1112,22 @@ export default function HeroAtlas() {
       engineRef.current = null
     }
   }, [palette])
+
+  // 背景版只留球体本身：工具栏、说明、HUD 这些「面板文案」在背后会变成噪点
+  if (variant === 'backdrop') {
+    return (
+      <div className="atlas-backdrop" aria-hidden="true">
+        {(!ready || fallback) && <AtlasFallback />}
+        <canvas
+          ref={canvasRef}
+          className="hero2-canvas"
+          data-ready={ready && !fallback}
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      </div>
+    )
+  }
 
   return (
     <section className="hero2-panel atlas-panel" aria-label="Global Atlas 演示">

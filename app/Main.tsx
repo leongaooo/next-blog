@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import Link from '@/components/Link'
 import HeroStream from '@/components/home/HeroStream'
 import HeroAtlas from '@/components/home/HeroAtlas'
+import DeliveryRail from '@/components/home/DeliveryRail'
 import HeroGlyph from '@/components/home/HeroGlyph'
 import EntryGrid from '@/components/home/EntryGrid'
 import FeaturedProjects from '@/components/home/FeaturedProjects'
@@ -21,14 +22,19 @@ export default function Home({ posts }) {
           aria-hidden="true"
         />
         <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        {/* 地球从右栏挪到整块面板背后：放大、压淡，只当底子 */}
+        <div className="hero-atlas-bg" aria-hidden="true">
+          <Suspense fallback={null}>
+            <HeroAtlas variant="backdrop" />
+          </Suspense>
+        </div>
+        <div className="hero-veil" aria-hidden="true" />
         <div className="hero2-layout relative grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-14">
           <div className="hero2-copy max-w-[560px] min-w-0">
             <HeroStream />
           </div>
           <div className="hero2-view min-w-0 md:order-last">
-            <Suspense fallback={<div className="hero2-poster atlas-poster" />}>
-              <HeroAtlas />
-            </Suspense>
+            <DeliveryRail />
           </div>
         </div>
 

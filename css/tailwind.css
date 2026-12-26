@@ -899,6 +899,200 @@ input:-webkit-autofill:focus {
   }
 }
 
+/* ---------- 首屏：地球降为底子，右栏换成交付信号 ---------- */
+.hero-atlas-bg {
+  position: absolute;
+  opacity: 0.18;
+  top: -8%;
+  right: -14%;
+  bottom: -30%;
+  left: 36%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 64% at 62% 46%,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 62% 64% at 62% 46%,
+    #000 0%,
+    rgba(0, 0, 0, 0.5) 46%,
+    transparent 78%
+  );
+}
+
+.dark .hero-atlas-bg {
+  opacity: 0.48;
+}
+
+/* 背景版地球只占满这一层，画布自己绝对定位 */
+.atlas-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+/* 正文一侧再压一层同色薄纱，字落在球体上也不吃力 */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, var(--a-hero-46) 0%, var(--a-hero-46) 30%, transparent 64%);
+}
+
+@media (max-width: 767px) {
+  .hero-atlas-bg {
+    top: -6%;
+    right: -18%;
+    bottom: auto;
+    left: -10%;
+    height: 76%;
+    opacity: 0.18;
+  }
+
+  .dark .hero-atlas-bg {
+    opacity: 0.24;
+  }
+
+  /* 右栏的交付信号是桌面信息，手机上收起来，首屏只留标题、终端和三条方向 */
+  .hero2-view {
+    display: none;
+  }
+}
+
+/* 右栏：最近交付，一条竖线跑光，条目本身就是证据 */
+@media (min-width: 768px) {
+  .hero2-view {
+    align-self: start;
+    padding-top: 2px;
+  }
+}
+
+.rail {
+  position: relative;
+  max-width: 320px;
+  padding-left: 20px;
+}
+
+.rail-kicker {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--home-subtle);
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  bottom: 6px;
+  left: 0;
+  width: 1px;
+  background: var(--home-border);
+}
+
+.rail::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 1px;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, var(--home-accent), transparent);
+  animation: rail-flow 6.2s ease-in-out infinite;
+}
+
+@keyframes rail-flow {
+  0% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  14%,
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(320%);
+    opacity: 0;
+  }
+}
+
+.rail-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-item {
+  position: relative;
+}
+
+.rail-item::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: -20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--home-border);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.rail-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 3px 10px;
+  padding: 10px 0 12px;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.rail-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--home-strong);
+  transition: color 0.25s ease;
+}
+
+.rail-meta {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--home-subtle);
+}
+
+.rail-note {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
+.rail-link:hover .rail-title {
+  color: var(--home-accent);
+}
+
+.rail-item:hover::before {
+  background: var(--home-accent);
+  box-shadow: 0 0 0 3px var(--a-accent-12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail::after {
+    animation: none;
+    opacity: 0.5;
+    transform: translateY(40%);
+  }
+}
+
 .hero2-panel {
   /* 亮色是默认：纸面底 + 墨绿信号；暗色在下面覆盖 */
   --h2-bg: #f4f8f7;
@@ -1589,6 +1783,43 @@ input:-webkit-autofill:focus {
   display: grid;
   gap: 18px;
   margin: 26px 0 18px;
+}
+
+/* 交互版地球在作品墙顶部：左边一段说明，右边原尺寸面板 */
+.proj-atlas {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 4px;
+}
+
+.proj-atlas-stage {
+  min-width: 0;
+}
+
+.proj-atlas-note {
+  max-width: 34ch;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--home-muted);
+}
+
+.proj-atlas-note--dim {
+  font-size: 12.5px;
+  color: var(--home-subtle);
+}
+
+@media (min-width: 1024px) {
+  .proj-atlas {
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  .proj-atlas-copy {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .proj-grid {
