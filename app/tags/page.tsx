@@ -20,9 +20,7 @@ export default async function Page() {
       <section className="tags-hero">
         <p className="proj-kicker">INDEX · {sortedTags.length} TAGS</p>
         <h1 className="proj-h1">标签</h1>
-        <p className="proj-lede">
-          按主题翻：部署与交付、前端与 3D、AI 产品，还有一路踩过的自动化。
-        </p>
+        <p className="proj-lede">我按自己记得住的方式分了类，找不到就翻全部。</p>
       </section>
 
       <ul className="tag-list">

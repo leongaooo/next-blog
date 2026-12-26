@@ -431,6 +431,8 @@ input:-webkit-autofill:focus {
   --home-hero: #f6f8f6;
   --home-hero-grid: rgba(15, 107, 94, 0.09);
   --home-hero-glow: rgba(47, 167, 154, 0.16);
+  /* 标题流光的峰值色：亮色底上比主色再亮一档，扫过去才看得见 */
+  --hero-flow-hi: #4fc4ac;
 
   /* 半透明色阶预先算好，不再依赖 color-mix()（Chrome 111 / iOS 16.2 起才有） */
   --a-accent-11: rgba(15, 107, 94, 0.11);
@@ -469,6 +471,7 @@ input:-webkit-autofill:focus {
   --home-hero: #0a1116;
   --home-hero-grid: rgba(154, 164, 178, 0.08);
   --home-hero-glow: rgba(91, 225, 201, 0.14);
+  --hero-flow-hi: #d9fff7;
   --a-accent-11: rgba(91, 225, 201, 0.11);
   --a-accent-12: rgba(91, 225, 201, 0.12);
   --a-accent-24: rgba(91, 225, 201, 0.24);
@@ -729,6 +732,171 @@ input:-webkit-autofill:focus {
 
 .hero2-copy h1 > span {
   white-space: normal;
+}
+
+/* 首屏：重音句上跑一道光。颜色先给实色，能裁剪文字才切成渐变，免得裁剪不支持时字看不见 */
+.hero-flow {
+  color: var(--home-accent);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-flow {
+    background-image: linear-gradient(
+      100deg,
+      var(--home-accent) 0 36%,
+      var(--hero-flow-hi) 47%,
+      var(--hero-flow-hi) 52%,
+      var(--home-accent) 62%,
+      var(--home-accent) 100%
+    );
+    background-size: 280% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hero-flow 6.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes hero-flow {
+  0%,
+  10% {
+    background-position: 122% 0;
+  }
+  55%,
+  100% {
+    background-position: -26% 0;
+  }
+}
+
+/* 标题下沿一条细线，光点从左跑到右，给首屏一个「还在动」的落点 */
+.hero-rule {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: min(100%, 420px);
+  height: 1px;
+  margin-top: 20px;
+  border-radius: 1px;
+  background: var(--home-border);
+}
+
+.hero-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--home-accent), transparent);
+  animation: hero-rule 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes hero-rule {
+  0% {
+    transform: translateX(-110%);
+  }
+  62%,
+  100% {
+    transform: translateX(266%);
+  }
+}
+
+/* 三条方向：一块一行，顶边各自跑一道光，像三条同时在推的线 */
+.lanes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.lane {
+  position: relative;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--home-border);
+}
+
+.lane::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 34%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--home-accent), transparent);
+  opacity: 0;
+  animation: lane-flow 6.4s linear infinite;
+}
+
+.lane:nth-child(2)::before {
+  animation-delay: 0.9s;
+}
+
+.lane:nth-child(3)::before {
+  animation-delay: 1.8s;
+}
+
+@keyframes lane-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(320%);
+    opacity: 0;
+  }
+}
+
+.lane-index {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--home-subtle);
+}
+
+.lane-title {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--home-strong);
+  transition: color 0.25s ease;
+}
+
+.lane-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--home-muted);
+}
+
+.lane:hover .lane-title {
+  color: var(--home-accent);
+}
+
+.lane:hover::before {
+  animation-duration: 2.4s;
+}
+
+@media (min-width: 768px) {
+  .lanes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flow,
+  .hero-rule::after,
+  .lane::before {
+    animation: none;
+  }
+
+  .hero-flow {
+    background-position: 0 0;
+  }
 }
 
 .hero2-panel {
@@ -1004,13 +1172,13 @@ input:-webkit-autofill:focus {
       'eyebrow'
       'heading'
       'description'
-      'actions'
       'toolbar'
       'explanation'
       'caption'
       'stage'
       'hud'
       'flow'
+      'actions'
       'terminal';
     gap: 0;
   }
@@ -1041,6 +1209,12 @@ input:-webkit-autofill:focus {
 
   .hero2-layout:has(.hero2-panel) .hero2-copy h1 + p {
     grid-area: description;
+  }
+
+  /* 标题下面那条细线也是独立一格，不然会被自动排版塞到别的行 */
+  .hero2-layout:has(.hero2-panel) .hero2-copy > div > span {
+    grid-area: description;
+    margin: 14px 0 2px;
   }
 
   .hero2-layout:has(.hero2-panel) .hero2-copy > div > div:nth-last-child(2) {
@@ -2115,7 +2289,7 @@ input:-webkit-autofill:focus {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 52px;
-  padding: 30px 0 44px;
+  padding: 22px 0 44px;
 }
 
 .about-side {
@@ -2191,69 +2365,67 @@ input:-webkit-autofill:focus {
   font-size: 12.5px;
 }
 
-/* 项目清单：一件一块，名字 + 类型 + 一句说明，读起来不再是一堵粗体墙 */
-.about-projects {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* 左栏也动起来：头像一圈很慢的呼吸光，名字和联系方式依次落下，不抢右栏时间线 */
+.about-side .about-avatar {
+  animation:
+    about-side-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    avatar-breathe 8s ease-in-out 0.9s infinite;
 }
 
-.about-project {
-  padding: 14px 16px 15px;
-  border: 1px solid var(--home-border);
-  border-radius: 12px;
-  background: var(--home-card);
+.about-side .about-name,
+.about-side .about-role,
+.about-side .about-icons,
+.about-side .about-links {
+  animation: about-side-in 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.about-project-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.about-side .about-name {
+  animation-delay: 0.1s;
+}
+.about-side .about-role {
+  animation-delay: 0.18s;
+}
+.about-side .about-icons {
+  animation-delay: 0.26s;
+}
+.about-side .about-links {
+  animation-delay: 0.34s;
 }
 
-.about-copy .about-project-name,
-.about-project-name {
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.4;
-  color: var(--home-strong);
-  text-decoration: none;
-  border-bottom: 0;
-  padding-bottom: 0;
+@keyframes about-side-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* .about-copy a 会给所有链接加下划线，项目名在卡片里不需要 */
-.about-copy a.about-project-name {
-  border-bottom: 0;
-  padding-bottom: 0;
-  text-decoration: none;
+@keyframes avatar-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px var(--a-accent-12),
+      0 0 0 0 var(--a-accent-08);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px var(--a-accent-30),
+      0 0 26px 2px var(--a-accent-24);
+  }
 }
 
-a.about-project-name:hover,
-.about-copy a.about-project-name:hover {
-  color: var(--home-accent);
-}
-
-.about-project-meta {
-  flex: 0 1 auto;
-  margin-left: auto;
-  padding-left: 14px;
-  text-align: right;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--home-subtle);
-  white-space: nowrap;
-}
-
-.about-project-desc > p {
-  margin: 7px 0 0;
-  font-size: 14.5px;
-  line-height: 1.8;
-  color: var(--home-muted);
+/* 减弱动效：所有动画压到一帧，终态照常可读 */
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
 /* 阅读列按「中文一行 40–45 字」收窄，避免整段铺满 800px */
@@ -2423,23 +2595,688 @@ a.about-project-name:hover,
   .about-copy p {
     margin-bottom: 12px;
   }
+}
 
-  .about-projects {
-    gap: 8px;
+/* ---------- About · 来时路（时间线） ---------- */
+:root {
+  --journey-now: #c8871f;
+  --journey-now-soft: rgba(200, 135, 31, 0.32);
+}
+
+.dark {
+  --journey-now: #f0b45c;
+  --journey-now-soft: rgba(240, 180, 92, 0.34);
+}
+
+.journey {
+  --journey-progress: 0;
+  position: relative;
+  margin: 14px 0 0;
+  padding: 0 0 8px;
+  list-style: none;
+}
+
+/* 主线：底轨常驻，填充跟随滚动进度长出来，末端留一枚光点 */
+.journey-rail {
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  bottom: 44px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--home-border);
+}
+
+.journey-fill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--journey-progress, 0) * 100%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--home-accent) 0%, var(--home-accent-soft) 100%);
+  transition: height 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 已点亮的那一段里跑一道光，像信号往下传 */
+.journey-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--a-accent-45) 45%,
+    var(--a-accent-55) 50%,
+    var(--a-accent-45) 55%,
+    transparent 100%
+  );
+  background-size: 100% 34%;
+  background-repeat: no-repeat;
+  background-position: 0 -50%;
+  animation: journey-comet 3.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes journey-comet {
+  0% {
+    background-position: 0 -50%;
+  }
+  70%,
+  100% {
+    background-position: 0 160%;
+  }
+}
+
+.journey-fill::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--home-accent-soft);
+  box-shadow:
+    0 0 0 3px var(--a-accent-12),
+    0 0 16px var(--a-accent-45);
+  animation: journey-tip 2.6s ease-in-out infinite;
+}
+
+@keyframes journey-tip {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px var(--a-accent-08),
+      0 0 12px var(--a-accent-38);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px var(--a-accent-08),
+      0 0 24px var(--a-accent-55);
+  }
+}
+
+.journey-item {
+  position: relative;
+  padding: 0 0 30px 42px;
+}
+
+.journey-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 节点：空心圈 + 中心点，进场时中心点亮 */
+.journey-node {
+  position: absolute;
+  left: 1px;
+  top: 2px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--home-border);
+  border-radius: 50%;
+  background: var(--home-bg);
+  transition: border-color 0.4s ease;
+}
+
+.journey-node::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--home-accent);
+  transform: scale(1);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s;
+}
+
+/* 有动效时，中心点等线长到这一站再亮：动效负责「走到哪」，静态负责「看得到」 */
+.journey--anim .journey-node::after {
+  transform: scale(0);
+}
+
+.journey--anim .journey-item.is-passed .journey-node::after {
+  transform: scale(1);
+}
+
+.journey--anim .journey-item--now .journey-node::after {
+  transform: scale(1);
+}
+
+.journey-item.is-in .journey-node {
+  border-color: var(--a-accent-55);
+}
+
+/* 年份水印：压在右上角，只提供年代感，不抢正文；滚动时略微视差，像贴着纸面 */
+.journey-ghost {
+  position: absolute;
+  top: -16px;
+  right: 0;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--home-strong);
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform: translate3d(0, var(--journey-shift, 0px), 0);
+}
+
+.dark .journey-ghost {
+  opacity: 0.06;
+}
+
+/* 进场时年份水印从右侧滑进来，和正文错开半拍 */
+.journey--anim .journey-item:not(.is-in) .journey-ghost {
+  opacity: 0;
+  --journey-shift: 0px;
+}
+
+.journey--anim .journey-item.is-in .journey-ghost {
+  animation: journey-ghost-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes journey-ghost-in {
+  from {
+    opacity: 0;
+    transform: translate3d(26px, var(--journey-shift, 0px), 0) scale(0.94);
+  }
+  to {
+    opacity: 0.05;
+    transform: translate3d(0, var(--journey-shift, 0px), 0) scale(1);
+  }
+}
+
+.dark .journey--anim .journey-item.is-in .journey-ghost {
+  animation-name: journey-ghost-in-dark;
+}
+
+@keyframes journey-ghost-in-dark {
+  from {
+    opacity: 0;
+    transform: translate3d(26px, var(--journey-shift, 0px), 0) scale(0.94);
+  }
+  to {
+    opacity: 0.07;
+    transform: translate3d(0, var(--journey-shift, 0px), 0) scale(1);
+  }
+}
+
+.journey-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.journey-year {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--home-accent);
+}
+
+/* 线还没走到的年份先淡着，走到哪一年哪一年才亮 */
+.journey--anim .journey-item:not(.is-passed) .journey-year {
+  color: var(--home-subtle);
+}
+
+.journey-phase {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--home-subtle);
+}
+
+.about-copy .journey-title {
+  margin: 7px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--home-strong);
+}
+
+.about-copy .journey-body {
+  max-width: 36em;
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--home-muted);
+}
+
+.journey-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-facts li {
+  padding: 3px 8px;
+  border: 1px solid var(--home-border);
+  border-radius: 999px;
+  background: var(--home-card);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--home-subtle);
+}
+
+.about-copy .journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--home-accent);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.about-copy .journey-link:hover {
+  color: var(--home-accent-soft);
+}
+
+/* 当前这一站：琥珀色常亮，节点带一圈呼吸光 */
+.journey-item--now .journey-node {
+  border-color: var(--journey-now);
+  animation: journey-now-pulse 2.8s ease-out infinite;
+}
+
+.journey-item--now .journey-node::after {
+  background: var(--journey-now);
+}
+
+.journey-item--now .journey-year {
+  color: var(--journey-now);
+}
+
+@keyframes journey-now-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--journey-now-soft);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 进场：只有 JS 挂了 .journey--anim 才隐藏，默认静态可读 */
+.journey--anim .journey-item:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.journey--anim .journey-item.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.journey--anim .journey-item:not(.is-in) .journey-node::after {
+  transform: scale(0);
+}
+
+/* 正文分四拍进场：年份行 → 标题 → 说明 → 标签，一段接一段，不是整块蹦出来 */
+.journey--anim .journey-item.is-in .journey-meta,
+.journey--anim .journey-item.is-in .journey-title,
+.journey--anim .journey-item.is-in .journey-body,
+.journey--anim .journey-item.is-in .journey-facts,
+.journey--anim .journey-item.is-in .journey-link {
+  animation: journey-part-in 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.journey--anim .journey-item.is-in .journey-meta {
+  animation-delay: 0.04s;
+}
+.journey--anim .journey-item.is-in .journey-title {
+  animation-delay: 0.11s;
+}
+.journey--anim .journey-item.is-in .journey-body {
+  animation-delay: 0.18s;
+}
+.journey--anim .journey-item.is-in .journey-facts {
+  animation-delay: 0.26s;
+}
+.journey--anim .journey-item.is-in .journey-link {
+  animation-delay: 0.32s;
+}
+
+@keyframes journey-part-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 线长到这一站时，节点向外放一圈光，然后收住 */
+.journey--anim .journey-item.is-passed:not(.journey-item--now) .journey-node {
+  animation: journey-pass 1.1s ease-out 1;
+}
+
+@keyframes journey-pass {
+  0% {
+    box-shadow: 0 0 0 0 var(--a-accent-45);
+  }
+  60% {
+    box-shadow: 0 0 0 9px var(--a-accent-08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 鼠标停在一站上：标签和链接轻轻亮一下，给个可点的暗示 */
+.journey-item:hover .journey-facts li {
+  border-color: var(--a-accent-38);
+  color: var(--home-text);
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ---------- About · 一行身份 ---------- */
+.about-copy .about-roles {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-subtle);
+}
+
+/* 这一行只当引子，下面紧接成长路程，中间不再插分隔线 */
+.about-copy p.about-roles + h2 {
+  margin-top: 10px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------- About · 作品池（一圈圆片的节点图） ---------- */
+.pool {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  margin: 6px auto 2px;
+  border-bottom: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  isolation: isolate;
+  /* 轨道在转，方形轨道框的角会顶到外面把整页撑出横向滚动条，这里直接裁掉 */
+  overflow: hidden;
+}
+
+.pool::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 46%, var(--a-accent-12), transparent 66%);
+}
+
+.pool:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 6px;
+}
+
+/* 用 margin 对中，不用 -50% 位移：外圈要自己转，transform 得留给动画 */
+.pool-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px dashed var(--a-accent-24);
+  border-radius: 50%;
+}
+
+/* 外圈不做虚线，改成一段贴着自己跑的亮弧：背景和遮罩都在同一个盒子上，
+   半径天然对齐，转起来不会跑出轨道 */
+.pool-ring--outer {
+  width: 84cqw;
+  height: 84cqw;
+  margin: -42cqw 0 0 -42cqw;
+  border: 0;
+  background: conic-gradient(
+    from 0deg,
+    var(--a-accent-08) 0 62%,
+    var(--a-accent-24) 82%,
+    var(--a-accent-55) 96%,
+    var(--a-accent-08) 100%
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: pool-spin 9s linear infinite;
+}
+
+.pool-ring--inner {
+  width: 52cqw;
+  height: 52cqw;
+  margin: -26cqw 0 0 -26cqw;
+}
+
+/* 中心往外推的一圈光，像池子在有节奏地呼吸；推到外圈就收，不压到圆片 */
+.pool-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34cqw;
+  height: 34cqw;
+  margin: -17cqw 0 0 -17cqw;
+  border: 1px solid var(--a-accent-30);
+  border-radius: 50%;
+  animation: pool-pulse 5.2s ease-out infinite;
+}
+
+@keyframes pool-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.pool-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 32cqw;
+  height: 32cqw;
+  margin: -16cqw 0 0 -16cqw;
+  border: 1px solid var(--a-accent-30);
+  border-radius: 50%;
+  background: var(--home-card);
+  box-shadow:
+    0 0 0 6px var(--a-accent-08),
+    0 10px 26px rgba(8, 20, 24, 0.1);
+}
+
+.pool-core b {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--home-strong);
+}
+
+.pool-core i {
+  margin-top: 1.6cqw;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 2.9cqw;
+  font-style: normal;
+  letter-spacing: 0.18em;
+  color: var(--home-subtle);
+}
+
+.pool-orbit {
+  position: absolute;
+  inset: 0;
+}
+
+.pool-orbit--outer {
+  animation: pool-spin 56s linear infinite;
+}
+
+.pool-orbit--inner {
+  animation: pool-spin 38s linear infinite reverse;
+}
+
+.pool-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 12.6cqw;
+  height: 12.6cqw;
+  margin: -6.3cqw 0 0 -6.3cqw;
+  transform: rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
+}
+
+/* 字母反向自转，跟着轨道跑的时候字始终是正的 */
+.pool-node em {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--a-accent-38);
+  border-radius: 50%;
+  background: var(--home-card);
+  box-shadow: 0 6px 16px rgba(8, 20, 24, 0.08);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 3.5cqw;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--home-text);
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pool-orbit--outer .pool-node em {
+  animation: pool-spin 56s linear infinite reverse;
+}
+
+.pool-orbit--inner .pool-node em {
+  animation: pool-spin 38s linear infinite;
+}
+
+@keyframes pool-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 指针放上去：整池停住，好让人看清是哪几个项目 */
+.pool:hover .pool-orbit,
+.pool:hover .pool-node em,
+.pool:hover .pool-ring--outer,
+.pool:hover .pool-pulse {
+  animation-play-state: paused;
+}
+
+.pool:hover .pool-node em {
+  border-color: var(--a-accent-38);
+  color: var(--home-accent);
+  box-shadow: 0 0 0 3px var(--a-accent-08);
+}
+
+.pool:hover .pool-core {
+  border-color: var(--a-accent-45);
+}
+
+/* ---------- About · 跑在哪 ---------- */
+.platform-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--home-border);
+  border-radius: 999px;
+  background: var(--home-card);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--home-text);
+}
+
+.about-copy .platform-note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--home-subtle);
+}
+
+/* 竖屏：线往左收，水印缩小，三块定位竖着排 */
+@media (max-width: 767px) {
+  .journey {
+    margin-top: 10px;
   }
 
-  .about-project {
-    padding: 13px 14px 14px;
+  .journey-rail {
+    left: 7px;
+    bottom: 36px;
   }
 
-  .about-copy .about-project-name,
-  .about-project-name {
-    font-size: 15px;
+  .journey-item {
+    padding: 0 0 24px 34px;
   }
 
-  .about-project-desc > p {
-    font-size: 14.5px;
-    line-height: 1.8;
+  .journey-node {
+    left: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  .journey-ghost {
+    top: -10px;
+    font-size: 38px;
+  }
+
+  .journey-meta {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .journey-title {
+    font-size: 16px;
   }
 }
 

@@ -32,7 +32,7 @@ export default function Projects() {
         <p className="proj-kicker">EVIDENCE WALL · 2021 — 2026</p>
         <h1 className="proj-h1">作品与服务交付</h1>
         <p className="proj-lede">
-          每个项目只写三件事：解决什么问题、我负责哪一段、最后能验证到什么。入口和源码都挂在卡片上，点得开、核得了。
+          有的是养家的活，有的是半夜想起来非做不可的。做废的也留着——哪一步没过，我写在卡片里。
         </p>
         <ul className="proj-stats">
           <li>

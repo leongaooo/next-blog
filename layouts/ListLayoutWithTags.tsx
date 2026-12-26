@@ -147,8 +147,8 @@ export default function ListLayoutWithTags({
         </h1>
         <p className="proj-lede">
           {activeTag
-            ? `按 #${activeTag} 归档的文章。`
-            : '写工程取舍、交付复盘和踩过的坑。先在本地跑通，再写成一页能被人验证的记录。'}
+            ? `跟 #${activeTag} 有关的都堆在这儿，早的晚的混着放。`
+            : '写得不多，差不多都是踩完坑回来补的。怕下次再踩，也怕你踩。'}
         </p>
       </section>
 

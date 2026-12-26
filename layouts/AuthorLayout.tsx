@@ -20,7 +20,7 @@ export default function AuthorLayout({ children, content }: Props) {
         <p className="proj-kicker">PROFILE · 前端 / 3D / 全栈</p>
         <h1 className="proj-h1">关于</h1>
         <p className="proj-lede">
-          做过的东西都尽量留了可点开的入口。这里是我现在在做什么、怎么联系。
+          这页没什么包装：走过的路、手上的东西、怎么联系我。想核对的都能点开，包括没做成的那些。
         </p>
       </section>
 

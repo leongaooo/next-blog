@@ -32,21 +32,31 @@ export default function Home({ posts }) {
           </div>
         </div>
 
-        <dl className="relative mt-10 grid grid-cols-2 gap-4 border-t border-[var(--home-border)] pt-6 md:grid-cols-4">
+        <div className="lanes relative mt-10">
           {[
-            ['交付形态', '静态构建 + SSR'],
-            ['首屏脚本', 'SSR 直出'],
-            ['运行环境', 'Vercel · 托管'],
-            ['最近交付', '门禁 + OCR'],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt className="font-mono text-xs tracking-[0.18em] text-[var(--home-muted)] uppercase">
-                {k}
-              </dt>
-              <dd className="mt-1 text-[13px] font-medium text-[var(--home-strong)]">{v}</dd>
+            {
+              n: '01',
+              title: 'AI 产品 · Agent',
+              note: '模型接成能交付的产品，不是演示。',
+            },
+            {
+              n: '02',
+              title: '前端工程 · Design Engineer',
+              note: '设计稿到能跑的界面，中间不丢。',
+            },
+            {
+              n: '03',
+              title: '3D · 数据可视化',
+              note: 'Three.js、Cesium、大屏，都能上手。',
+            },
+          ].map((lane) => (
+            <div key={lane.n} className="lane">
+              <span className="lane-index">{lane.n}</span>
+              <p className="lane-title">{lane.title}</p>
+              <p className="lane-note">{lane.note}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section className="mt-4">
@@ -62,13 +72,13 @@ export default function Home({ posts }) {
               href: '/about',
               label: '关于',
               count: '经历与做法',
-              detail: '前端工程师出身，3D 交互、AI 编排到自运维交付，一个人跑完整条链路。',
+              detail: '前端出身，OA、设备、3D、AI 都自己趟过一遍，现在还在趟。',
             },
             {
               href: '/blog',
               label: '文章',
               count: `${posts.length} 篇`,
-              detail: '工程决策为主：为什么这么选、放弃了什么、代价在哪。',
+              detail: '多是踩完坑回来写的：选了什么，又放弃了什么。',
             },
           ]}
         />

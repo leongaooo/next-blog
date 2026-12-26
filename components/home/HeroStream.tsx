@@ -13,8 +13,7 @@ const LINES: StreamLine[] = [
   { kind: 'cmd', text: 'svg2three --input floorplan.svg' },
   { kind: 'out', text: 'parse   paths=2431', meta: '41ms' },
   { kind: 'out', text: 'extrude depth=42  walls=118', meta: '182ms' },
-  { kind: 'out', text: 'render  60fps  tris=312k' },
-  { kind: 'done', text: 'ready  → 可交互，拖拽旋转试试' },
+  { kind: 'done', text: 'ready  → 60fps，拖拽能转' },
 ]
 
 const TOTAL_CHARS = LINES.reduce((sum, line) => sum + line.text.length, 0)
@@ -56,13 +55,11 @@ export default function HeroStream() {
         <span>
           直接变成
           <br className="hidden xl:inline" />
-          <span className="text-[var(--home-accent)]">能跑的东西</span>。
+          <span className="hero-flow">能跑的东西</span>。
         </span>
       </h1>
 
-      <p className="mt-5 max-w-xl text-base leading-7 text-[var(--home-muted)]">
-        前端体验、3D 交互、AI 编排、自运维交付 —— 从画出来到跑起来，一个人闭环。
-      </p>
+      <span className="hero-rule" aria-hidden="true" />
 
       <div className="bg-ink-950/80 mt-7 overflow-hidden rounded-xl border border-white/10 shadow-[0_0_0_1px_rgba(91,225,201,0.06)]">
         <div className="flex items-center gap-2 border-b border-white/8 px-4 py-2">
@@ -106,9 +103,6 @@ export default function HeroStream() {
               </div>
             )
           })}
-        </div>
-        <div className="border-t border-white/5 px-4 py-2">
-          <p className="text-mist-300 text-xs">示意动画 · 数据取自一次真实的构建与交付记录</p>
         </div>
       </div>
 
